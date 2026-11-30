@@ -1,0 +1,15 @@
+AVALIACAO DOS MODELOS DE OCUPACAO DO SOLO NA FOLHA 113 - total da folha
+Data: 2026-11-18 15:03 | referencia: D:\Users\Cap_Almeida\Projeto\113\113_OcupacaoSolo\rotulos_ocupacao\rotulos_ocupacao.shp
+Ortomosaico original, sem calibracao radiometrica.
+
+AGRUPAMENTO: completa  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+--------------------------------------------------------------------------------------------------------------------------------------------
+samlora_v1_tta          0.670  0.537  0.325  0.543  0.430 |      0.749     0.000     0.000     0.742     0.077     0.529     0.162     0.748
+
+AGRUPAMENTO: generalizada  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+----------------------------------------------------------------------------------------------------------------------------------
+samlora_v1_tta          0.671  0.537  0.319  0.540  0.425 |      0.715     0.000     0.742     0.077     0.529     0.162     0.748
+
+OA: exatidao global. kappa: coeficiente kappa. mIoU: IoU medio das classes. fwIoU: IoU ponderado pela area de cada classe. F1mac: F1 medio das classes. Excluidos da avaliacao: pixeis da referencia com [0, 8].

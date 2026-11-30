@@ -1,0 +1,5 @@
+modelo;agrupamento;orto;pixeis;exatidao_global;exatidao_media;kappa;mIoU;fwIoU;F1_macro;F1_ponderado;pct_previsoes_fora
+samlora_v1_tta;completa;teste_janela;8594291;0.6704;0.4234;0.5373;0.3249;0.5429;0.4296;0.6909;3.2041
+samlora_v1_tta;generalizada;teste_janela;8594291;0.6707;0.424;0.5374;0.3189;0.5398;0.4248;0.6884;3.2041
+samlora_v1_tta;completa;TOTAL;8594291;0.6704;0.4234;0.5373;0.3249;0.5429;0.4296;0.6909;3.2041
+samlora_v1_tta;generalizada;TOTAL;8594291;0.6707;0.424;0.5374;0.3189;0.5398;0.4248;0.6884;3.2041

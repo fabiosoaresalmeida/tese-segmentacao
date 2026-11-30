@@ -1,0 +1,168 @@
+[2026-11-20 00:59:39] ============================================================
+[2026-11-20 00:59:39] Avaliacao numa area nova | modo_teste=False
+[2026-11-20 00:59:39] PROCESSADOR: GPU (15.6 GB livres)
+[2026-11-20 00:59:39] Ortomosaico novo: D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113.tif
+[2026-11-20 00:59:39]    4 bandas | sistema: 90032629_WGS_84_WGS84_Militares_IgeoE (Projected) | pixel: 0.5 x 0.5 Meter
+[2026-11-20 00:59:39]    OK: sistema projetado em metros e pixel de 0.5 m; usado sem alteracoes
+[2026-11-20 00:59:39] Sistemas de referencia dos vetores:
+[2026-11-20 00:59:39] Limpeza da referencia (regra do 03_Limpar_Constr_Projt.py: ['campo', 'limite', 'piscina', 'electrica']):
+[2026-11-20 00:59:39]    mantida  A_Azenha: 5
+[2026-11-20 00:59:39]    mantida  A_Bombeiros: 1
+[2026-11-20 00:59:39]    mantida  A_Camara_municipal: 1
+[2026-11-20 00:59:39]    EXCLUIDA (campo)  A_Campo_de_futebol: 2
+[2026-11-20 00:59:39]    EXCLUIDA (campo)  A_Campo_de_jogos: 93
+[2026-11-20 00:59:39]    mantida  A_Capela: 49
+[2026-11-20 00:59:39]    mantida  A_Casa: 21273
+[2026-11-20 00:59:39]    mantida  A_Cemiterio: 23
+[2026-11-20 00:59:39]    mantida  A_Construcoes_desportivas: 6
+[2026-11-20 00:59:39]    mantida  A_Cruz_vermelha_portuguesa: 1
+[2026-11-20 00:59:39]    mantida  A_Estufa: 94
+[2026-11-20 00:59:39]    mantida  A_GNR: 1
+[2026-11-20 00:59:39]    mantida  A_Grande_construcao: 80
+[2026-11-20 00:59:39]    mantida  A_Igreja: 6
+[2026-11-20 00:59:39]    mantida  A_Igreja_matriz: 24
+[2026-11-20 00:59:39]    mantida  A_Junta_de_freguesia: 15
+[2026-11-20 00:59:39]    EXCLUIDA (limite)  A_Limite_de_ETAR: 2
+[2026-11-20 00:59:39]    EXCLUIDA (limite)  A_Limite_de_tanque: 2
+[2026-11-20 00:59:39]    mantida  A_Moinho_em_ruinas: 1
+[2026-11-20 00:59:39]    EXCLUIDA (piscina)  A_Piscina: 6
+[2026-11-20 00:59:39]    mantida  A_Ruinas: 764
+[2026-11-20 00:59:39]    mantida  A_Subestacao: 2
+[2026-11-20 00:59:39]    mantida  A_Tribunal: 1
+[2026-11-20 00:59:41]    referencia limpa: 22347 de 22452 poligonos -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_limpa
+[2026-11-20 00:59:41]    AVISO: referencia esta em Portuguese_National_Grid; a projetar para 90032629_WGS_84_WGS84_Militares_IgeoE -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_projetada
+[2026-11-20 00:59:41]       transformacoes possiveis: ['Lisbon_Lisbon_To_WGS_1984_2', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_4', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_1', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_3', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_5']; usada: Lisbon_Lisbon_To_WGS_1984_2
+[2026-11-20 01:00:06] Area avaliada: 1 poligono(s), 160.0 km2
+[2026-11-20 01:00:09] Referencia: 22279 edificios dentro da area, 64 nas margens
+[2026-11-20 01:00:09] 4 modelos a avaliar: ['deeplab_resnet101_b8_20261021_231023', 'samlora_vit_l_b8_20261023_134009', 'unet_resnet152_b8_20261024_050812', 'unet_resnet50_b8_20261022_112403']
+[2026-11-20 01:00:09] Estimativa de tempo (GPU, 4 modelos, 160.0 km2): cerca de 7.3 h (valores medidos na folha 126; so indicativo)
+[2026-11-20 01:00:55]    zona ortomosaico: 22279 edificios de referencia, 64 nas margens
+[2026-11-20 01:00:56] Blocos: 16 (4x4, bloco de leitura 4096 px) -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\grelha_blocos
+[2026-11-20 01:00:56]    blocos fora da variacao radiometrica da 126: ['113_bloco_L1C4', '113_bloco_L4C3']
+[2026-11-20 01:00:56] MODELO deeplab_resnet101_b8_20261021_231023
+[2026-11-20 01:18:45]    ortomosaico: classificacao em 17.8 min (GPU)
+[2026-11-20 01:22:44]    ortomosaico: pixel F1=0.675 | objeto F1=0.441 | desl=1.80 m | concluida em 21.8 min
+[2026-11-20 01:28:17]    metricas por bloco em 5.6 min
+[2026-11-20 01:28:17]    TOTAL deeplab_resnet101_b8_20261021_231023: pixel F1=0.675 | objeto F1=0.441 | desl=1.80 m
+[2026-11-20 01:28:17] MODELO samlora_vit_l_b8_20261023_134009
+[2026-11-20 02:23:01]    ortomosaico: classificacao em 54.7 min (GPU)
+[2026-11-20 02:27:46]    ortomosaico: pixel F1=0.695 | objeto F1=0.423 | desl=1.82 m | concluida em 59.5 min
+[2026-11-20 02:33:24]    metricas por bloco em 5.6 min
+[2026-11-20 02:33:24]    TOTAL samlora_vit_l_b8_20261023_134009: pixel F1=0.695 | objeto F1=0.423 | desl=1.82 m
+[2026-11-20 02:33:24] MODELO unet_resnet152_b8_20261024_050812
+[2026-11-20 03:16:16]    ortomosaico: classificacao em 42.9 min (GPU)
+[2026-11-20 03:20:54]    ortomosaico: pixel F1=0.699 | objeto F1=0.481 | desl=1.76 m | concluida em 47.5 min
+[2026-11-20 03:26:36]    metricas por bloco em 5.7 min
+[2026-11-20 03:26:36]    TOTAL unet_resnet152_b8_20261024_050812: pixel F1=0.699 | objeto F1=0.481 | desl=1.76 m
+[2026-11-20 03:26:36] MODELO unet_resnet50_b8_20261022_112403
+[2026-11-20 04:05:47]    ortomosaico: classificacao em 39.2 min (GPU)
+[2026-11-20 04:10:12]    ortomosaico: pixel F1=0.719 | objeto F1=0.489 | desl=1.74 m | concluida em 43.6 min
+[2026-11-20 04:15:50]    metricas por bloco em 5.6 min
+[2026-11-20 04:15:50]    TOTAL unet_resnet50_b8_20261022_112403: pixel F1=0.719 | objeto F1=0.489 | desl=1.74 m
+[2026-11-20 04:15:50] AVALIACAO NUMA AREA NOVA - total da area
+Data: 2026-11-20 04:15
+Ortomosaico: D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113.tif
+Referencia: D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_projetada
+
+modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+---------------------------------------------------------------------------------------------------------------------------------------------
+unet_resnet50_b8_20261022_112403        0.746  0.695  0.9890  0.714  0.719  0.716 |  0.557 0.436  0.489 0.649 1150 0.667    -3.6  1.74   1.16
+unet_resnet152_b8_20261024_050812       0.685  0.714  0.9875  0.693  0.699  0.696 |  0.531 0.439  0.481 0.679 1289 0.666    -2.0  1.76   1.17
+deeplab_resnet101_b8_20261021_231023    0.668  0.683  0.9867  0.668  0.675  0.671 |  0.539 0.373  0.441 0.627 1480 0.657     1.6  1.80   1.28
+samlora_vit_l_b8_20261023_134009        0.645  0.753  0.9866  0.688  0.695  0.692 |  0.423 0.423  0.423 0.741 1871 0.664     7.8  1.82   1.22
+
+Mesmas metricas do 09_avaliar_modelos.py (poligonos regularizados, IoU >= 0.5).
+Ortomosaico original, sem calibracao radiometrica.
+
+RADIOMETRIA vs DESEMPENHO POR BLOCO (blocos com edificios de referencia)
+modelo                                 rho_F1px rho_F1obj F1obj_dentro F1obj_fora n_dentro n_fora
+deeplab_resnet101_b8_20261021_231023     -0.053    -0.185        0.409      0.410       14      2
+samlora_vit_l_b8_20261023_134009         -0.350    -0.371        0.392      0.205       14      2
+unet_resnet152_b8_20261024_050812        -0.132    -0.291        0.445      0.362       14      2
+unet_resnet50_b8_20261022_112403         -0.218    -0.171        0.453      0.440       14      2
+rho = correlacao de Spearman entre o EMD medio do bloco (vs 126) e o F1;
+negativa = blocos radiometricamente mais diferentes da 126 tem pior desempenho.
+Com 16 blocos e indicativo; ver metricas_por_bloco.csv (e a paisagem de cada bloco).
+[2026-11-20 04:15:50] Avaliacao terminada
+[2026-11-20 04:26:32] ============================================================
+[2026-11-20 04:26:32] Avaliacao numa area nova | modo_teste=False
+[2026-11-20 04:26:32] PROCESSADOR: GPU (15.6 GB livres)
+[2026-11-20 04:26:32] Ortomosaico novo: D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113.tif
+[2026-11-20 04:26:32]    4 bandas | sistema: 90032629_WGS_84_WGS84_Militares_IgeoE (Projected) | pixel: 0.5 x 0.5 Meter
+[2026-11-20 04:26:32]    OK: sistema projetado em metros e pixel de 0.5 m; usado sem alteracoes
+[2026-11-20 04:26:32] Sistemas de referencia dos vetores:
+[2026-11-20 04:26:32] Limpeza da referencia (regra do 03_Limpar_Constr_Projt.py: ['campo', 'limite', 'piscina', 'electrica']):
+[2026-11-20 04:26:32]    mantida  A_Azenha: 5
+[2026-11-20 04:26:32]    mantida  A_Bombeiros: 1
+[2026-11-20 04:26:32]    mantida  A_Camara_municipal: 1
+[2026-11-20 04:26:32]    EXCLUIDA (campo)  A_Campo_de_futebol: 2
+[2026-11-20 04:26:32]    EXCLUIDA (campo)  A_Campo_de_jogos: 93
+[2026-11-20 04:26:32]    mantida  A_Capela: 49
+[2026-11-20 04:26:32]    mantida  A_Casa: 21273
+[2026-11-20 04:26:32]    mantida  A_Cemiterio: 23
+[2026-11-20 04:26:32]    mantida  A_Construcoes_desportivas: 6
+[2026-11-20 04:26:32]    mantida  A_Cruz_vermelha_portuguesa: 1
+[2026-11-20 04:26:32]    mantida  A_Estufa: 94
+[2026-11-20 04:26:32]    mantida  A_GNR: 1
+[2026-11-20 04:26:32]    mantida  A_Grande_construcao: 80
+[2026-11-20 04:26:32]    mantida  A_Igreja: 6
+[2026-11-20 04:26:32]    mantida  A_Igreja_matriz: 24
+[2026-11-20 04:26:32]    mantida  A_Junta_de_freguesia: 15
+[2026-11-20 04:26:32]    EXCLUIDA (limite)  A_Limite_de_ETAR: 2
+[2026-11-20 04:26:32]    EXCLUIDA (limite)  A_Limite_de_tanque: 2
+[2026-11-20 04:26:32]    mantida  A_Moinho_em_ruinas: 1
+[2026-11-20 04:26:32]    EXCLUIDA (piscina)  A_Piscina: 6
+[2026-11-20 04:26:32]    mantida  A_Ruinas: 764
+[2026-11-20 04:26:32]    mantida  A_Subestacao: 2
+[2026-11-20 04:26:32]    mantida  A_Tribunal: 1
+[2026-11-20 04:26:34]    referencia limpa: 22347 de 22452 poligonos -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_limpa
+[2026-11-20 04:26:34]    AVISO: referencia esta em Portuguese_National_Grid; a projetar para 90032629_WGS_84_WGS84_Militares_IgeoE -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_projetada
+[2026-11-20 04:26:34]       transformacoes possiveis: ['Lisbon_Lisbon_To_WGS_1984_2', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_4', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_1', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_3', 'Lisbon_Lisbon_To_Lisbon + Lisbon_To_WGS_1984_5']; usada: Lisbon_Lisbon_To_WGS_1984_2
+[2026-11-20 04:26:58] Area avaliada: 1 poligono(s), 160.0 km2
+[2026-11-20 04:27:01] Referencia: 22279 edificios dentro da area, 64 nas margens
+[2026-11-20 04:27:01] 4 modelos a avaliar: ['deeplab_resnet101_b8_20261021_231023', 'samlora_vit_l_b8_20261023_134009', 'unet_resnet152_b8_20261024_050812', 'unet_resnet50_b8_20261022_112403']
+[2026-11-20 04:27:01] Estimativa de tempo (GPU, 4 modelos, 160.0 km2): cerca de 7.3 h (valores medidos na folha 126; so indicativo)
+[2026-11-20 04:27:47]    zona ortomosaico: 22279 edificios de referencia, 64 nas margens
+[2026-11-20 04:27:49] Blocos: 16 (4x4, bloco de leitura 4096 px) -> D:\DL\Avaliacao\113_construcoes\poligonos.gdb\grelha_blocos
+[2026-11-20 04:27:49]    blocos fora da variacao radiometrica da 126: ['113_bloco_L1C4', '113_bloco_L4C3']
+[2026-11-20 04:27:49] MODELO deeplab_resnet101_b8_20261021_231023
+[2026-11-20 04:31:35]    ortomosaico: pixel F1=0.675 | objeto F1=0.441 | desl=1.80 m | concluida em 3.8 min
+[2026-11-20 04:32:53]    metricas por bloco em 1.3 min
+[2026-11-20 04:32:53]    TOTAL deeplab_resnet101_b8_20261021_231023: pixel F1=0.675 | objeto F1=0.441 | desl=1.80 m
+[2026-11-20 04:32:53] MODELO samlora_vit_l_b8_20261023_134009
+[2026-11-20 04:37:24]    ortomosaico: pixel F1=0.695 | objeto F1=0.423 | desl=1.82 m | concluida em 4.5 min
+[2026-11-20 04:38:49]    metricas por bloco em 1.4 min
+[2026-11-20 04:38:49]    TOTAL samlora_vit_l_b8_20261023_134009: pixel F1=0.695 | objeto F1=0.423 | desl=1.82 m
+[2026-11-20 04:38:49] MODELO unet_resnet152_b8_20261024_050812
+[2026-11-20 04:43:10]    ortomosaico: pixel F1=0.699 | objeto F1=0.481 | desl=1.76 m | concluida em 4.3 min
+[2026-11-20 04:44:34]    metricas por bloco em 1.4 min
+[2026-11-20 04:44:34]    TOTAL unet_resnet152_b8_20261024_050812: pixel F1=0.699 | objeto F1=0.481 | desl=1.76 m
+[2026-11-20 04:44:34] MODELO unet_resnet50_b8_20261022_112403
+[2026-11-20 04:48:45]    ortomosaico: pixel F1=0.719 | objeto F1=0.489 | desl=1.74 m | concluida em 4.2 min
+[2026-11-20 04:50:09]    metricas por bloco em 1.4 min
+[2026-11-20 04:50:09]    TOTAL unet_resnet50_b8_20261022_112403: pixel F1=0.719 | objeto F1=0.489 | desl=1.74 m
+[2026-11-20 04:50:09] AVALIACAO NUMA AREA NOVA - total da area
+Data: 2026-11-20 04:50
+Ortomosaico: D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113.tif
+Referencia: D:\DL\Avaliacao\113_construcoes\poligonos.gdb\referencia_projetada
+
+modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+---------------------------------------------------------------------------------------------------------------------------------------------
+unet_resnet50_b8_20261022_112403        0.746  0.695  0.9890  0.714  0.719  0.716 |  0.557 0.436  0.489 0.649 1150 0.667    -3.6  1.74   1.16
+unet_resnet152_b8_20261024_050812       0.685  0.714  0.9875  0.693  0.699  0.696 |  0.531 0.439  0.481 0.679 1289 0.666    -2.0  1.76   1.17
+deeplab_resnet101_b8_20261021_231023    0.668  0.683  0.9867  0.668  0.675  0.671 |  0.539 0.373  0.441 0.627 1480 0.657     1.6  1.80   1.28
+samlora_vit_l_b8_20261023_134009        0.645  0.753  0.9866  0.688  0.695  0.692 |  0.423 0.423  0.423 0.741 1871 0.664     7.8  1.82   1.22
+
+Mesmas metricas do 09_avaliar_modelos.py (poligonos regularizados, IoU >= 0.5).
+Ortomosaico original, sem calibracao radiometrica.
+
+RADIOMETRIA vs DESEMPENHO POR BLOCO (blocos com edificios de referencia)
+modelo                                 rho_F1px rho_F1obj F1obj_dentro F1obj_fora n_dentro n_fora
+deeplab_resnet101_b8_20261021_231023     -0.053    -0.185        0.409      0.410       14      2
+samlora_vit_l_b8_20261023_134009         -0.350    -0.371        0.392      0.205       14      2
+unet_resnet152_b8_20261024_050812        -0.132    -0.291        0.445      0.362       14      2
+unet_resnet50_b8_20261022_112403         -0.218    -0.171        0.453      0.440       14      2
+rho = correlacao de Spearman entre o EMD medio do bloco (vs 126) e o F1;
+negativa = blocos radiometricamente mais diferentes da 126 tem pior desempenho.
+Com 16 blocos e indicativo; ver metricas_por_bloco.csv (e a paisagem de cada bloco).
+[2026-11-20 04:50:09] Avaliacao terminada

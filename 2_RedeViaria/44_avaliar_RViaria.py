@@ -46,13 +46,14 @@ Saídas:
   pixel_tolerancia_<corrida>.csv, metricas_eixos_<corrida>.csv,
   completeness_classes_<corrida>.csv (CSV com a coluna 'versao')
 
-Modelos treinados noutro ortomosaico (nDSM: 5 bandas; RGB: 3 bandas): a entrada não é
+Modelos treinados noutro ortomosaico (nDSM: 5 bandas; RGB: 3 bandas; RGB + nDSM: 4 bandas): a entrada não é
 a ortofoto de 4 bandas de PASTA_ORTOS, mas um recorte desse ortomosaico (cfg 'mosaico')
 com a extensão e a grelha exatas da ortofoto, criado uma vez em PASTA_AVAL/ortos_mosaicos.
 AVALIAR escolhe os modelos desta corrida (as inferências já feitas são reutilizadas).
-Para cada par de COMPARAR (modelo de 4 bandas, modelo a comparar) avaliado na corrida,
+Para cada par de COMPARAR (modelo de base, modelo a comparar) avaliado na corrida,
 grava comparacao_<corrida>.csv com as métricas sobre os eixos (TOTAL) dos dois modelos
-e a diferença (modelo a comparar - 4 bandas), por versão e tolerância.
+e a diferença (modelo a comparar - modelo de base), por versão e tolerância. O modelo de
+base fica na coluna modelo_4b (é o de 4 bandas, salvo no par RGB vs RGB + nDSM).
 
 Executar na linha de comandos (arcgispro-py3). Requer Image Analyst e Spatial Analyst;
 a versão 'centerline' requer a extensão do Polygon to Centerline (Topographic Production).
@@ -109,6 +110,9 @@ PASTA_MODELOS_NDSM = r"D:\DL\Modelos\126_RViaria_nDSM"
 # Ortomosaico RGB de 3 bandas (6_RGB_vs_NIR/1_preparar_ortos.py) e modelos treinados com ele (MTRE_RGB/43)
 ORTO_RGB = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"
 PASTA_MODELOS_RGB = r"D:\DL\Modelos\126_RViaria_RGB"
+# Ortomosaico RGB + nDSM de 4 bandas (0_Ortomosaico/04b) e modelos treinados com ele (MTRE_RGB_nDSM/43)
+ORTO_RGB_NDSM = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126_ndsm\126_RGB_nDSM.tif"
+PASTA_MODELOS_RGB_NDSM = r"D:\DL\Modelos\126_RViaria_RGB_nDSM"
 
 # pasta=None: usa o modelo mais recente (com .emd, sem '_teste_') de 'procurar' que
 # comece por 'prefixo'. mosaico: raster de entrada em vez das ortos de 4 bandas.
@@ -129,6 +133,12 @@ MODELOS = {
         mosaico=ORTO_RGB,
         referencia=VIAS,
     ),
+    # MTRE com RGB + nDSM (sem NIR): mesmos parâmetros e etiquetas, 4 bandas
+    "mtre_rede_viaria_rgb_ndsm": dict(
+        pasta=None, procurar=PASTA_MODELOS_RGB_NDSM, prefixo="mtre_rede_viaria_rgb_ndsm_resnet50_",
+        mosaico=ORTO_RGB_NDSM,
+        referencia=VIAS,
+    ),
     # U-Net binário (chips 256, backbone congelado): mesma tarefa e referência do MTRE
     "unet_rede_viaria": dict(
         pasta=r"D:\DL\Modelos\126_RViaria_Resnet50\unet_resnet50_rede_binario_b8_binario_lrlim_treino_20261102_1429",
@@ -146,19 +156,28 @@ MODELOS = {
         mosaico=ORTO_RGB,
         referencia=FERROVIA,
     ),
+    # MTRE da ferrovia com RGB + nDSM (sem NIR): mesmos parâmetros e etiquetas, 4 bandas
+    "mtre_ferrovia_rgb_ndsm": dict(
+        pasta=None, procurar=PASTA_MODELOS_RGB_NDSM, prefixo="mtre_ferrovia_rgb_ndsm_resnet50_",
+        mosaico=ORTO_RGB_NDSM,
+        referencia=FERROVIA,
+    ),
     "mtre_ferrovia": dict(
         pasta=r"D:\DL\Modelos\126_RViaria\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
         referencia=FERROVIA,
     ),
 }
 
-# Pares (modelo de 4 bandas, modelo a comparar) comparados no fim da corrida
+# Pares (modelo de base, modelo a comparar) comparados no fim da corrida
 COMPARAR = [("mtre_rede_viaria", "mtre_rede_viaria_ndsm"), ("mtre_ferrovia", "mtre_ferrovia_ndsm"),
-            ("mtre_rede_viaria", "mtre_rede_viaria_rgb"), ("mtre_ferrovia", "mtre_ferrovia_rgb")]
-# Modelos desta corrida (None = todos). Os modelos com nDSM ou RGB ainda não treinados
-# são saltados (com aviso).
-AVALIAR = ["mtre_rede_viaria", "mtre_rede_viaria_ndsm", "mtre_rede_viaria_rgb",
-           "mtre_ferrovia", "mtre_ferrovia_ndsm", "mtre_ferrovia_rgb"]
+            ("mtre_rede_viaria", "mtre_rede_viaria_rgb"), ("mtre_ferrovia", "mtre_ferrovia_rgb"),
+            # RGB + nDSM: contra o de 4 bandas (NIR -> nDSM) e contra o só RGB (efeito do nDSM)
+            ("mtre_rede_viaria", "mtre_rede_viaria_rgb_ndsm"), ("mtre_ferrovia", "mtre_ferrovia_rgb_ndsm"),
+            ("mtre_rede_viaria_rgb", "mtre_rede_viaria_rgb_ndsm"), ("mtre_ferrovia_rgb", "mtre_ferrovia_rgb_ndsm")]
+# Modelos desta corrida (None = todos). Os modelos com nDSM, RGB ou RGB + nDSM ainda não
+# treinados são saltados (com aviso).
+AVALIAR = ["mtre_rede_viaria", "mtre_rede_viaria_ndsm", "mtre_rede_viaria_rgb", "mtre_rede_viaria_rgb_ndsm",
+           "mtre_ferrovia", "mtre_ferrovia_ndsm", "mtre_ferrovia_rgb", "mtre_ferrovia_rgb_ndsm"]
 
 MARGEM_ESPELHO_M = 32.0  # metros de imagem espelhada à volta da orto (usar o mesmo dos edifícios)
 APAGAR_ESPELHO = True   # apagar a orto espelhada temporária depois da inferência

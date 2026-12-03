@@ -2,7 +2,7 @@
 
 Scripts e resultados da segmentação semântica da ocupação do solo (vegetação e água) por deep learning no ArcGIS Pro 3.6, para a produção da carta topográfica 1:25 000.
 
-Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inferência com e sem *test-time augmentation* (TTA), a adição de uma banda de alturas (nDSM), a remoção do infravermelho próximo (só RGB) e vários métodos de *ensemble*:
+Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inferência com e sem *test-time augmentation* (TTA), a adição de uma banda de alturas (nDSM), a remoção do infravermelho próximo (só RGB e RGB + nDSM) e vários métodos de *ensemble*:
 
 | Experiência | Imagem de entrada | Modelos |
 |---|---|---|
@@ -12,6 +12,8 @@ Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inf
 | **5 bandas + TTA** | Ortofotografia + nDSM | os mesmos 2 modelos |
 | **3 bandas (RGB)** | Ortofotografia R, G, B (sem o NIR) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) — em curso |
 | **3 bandas + TTA** | Ortofotografia R, G, B | os mesmos 2 modelos — em curso |
+| **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) — em curso |
+| **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 2 modelos — em curso |
 | **Ensemble** | classificações dos modelos de 4 bandas | maioria, ponderado, especialista, maioria + especialista |
 
 ## Classes
@@ -45,6 +47,7 @@ Dois agrupamentos são avaliados sem novo treino:
 | v2 – 4 bandas | `UNET/` | 9 (polígonos explícitos) | `[0,8]` | U-Net, DeepLabV3 e PSPNet v2 |
 | v2 – 5 bandas | `nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA nDSM |
 | v2 – 3 bandas | `RGB/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB |
+| v2 – RGB + nDSM | `RGB_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB + nDSM |
 
 Na v1, as redes com codificador ResNet do ArcGIS tratam o valor 0 como NoData e nunca aprendiam o sem representação; o SAMLoRA aprendia-o. A v2 passou o sem representação para a classe 9 e as redes ResNet foram treinadas de novo. Para o SAMLoRA as duas versões são equivalentes (a mesma área, com outro código), por isso foi mantido o SAMLoRA v1, avaliado com a conversão das previsões 0 → 9.
 
@@ -84,6 +87,10 @@ A pasta `UNET/` contém os scripts de **todos** os modelos v2 de 4 bandas (não 
 │   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA
 │   ├── 33_comparar_bandas.py                comparação RGB × 4 bandas × nDSM
 │   └── 99_cadeia_rgb.py                     cadeia chips → treino → avaliação → comparação
+├── RGB_nDSM/                                versão 2, 4 bandas R, G, B + nDSM (sem o NIR)
+│   ├── 23 … 30_avaliar_ocupacao_TTA.py      como em RGB/, com o mosaico RGB + nDSM
+│   ├── 33_comparar_bandas.py                comparação RGB × RGB + nDSM × 4 bandas × 5 bandas
+│   └── 99_cadeia_rgb_ndsm.py                cadeia chips → treino → avaliação → comparação
 └── Resultados/
     ├── 4Bandas/                             avaliação e ensemble, 4 bandas
     ├── 4Bandas_TTA/                         avaliação com TTA, 4 bandas
@@ -91,7 +98,7 @@ A pasta `UNET/` contém os scripts de **todos** os modelos v2 de 4 bandas (não 
     └── 5Bandas_nDSM_TTA/                    avaliação com TTA, 5 bandas
 ```
 
-As versões com nDSM e só com RGB usam os scripts 21 e 22 de `UNET/` (os mesmos rótulos, a mesma máscara e as mesmas ortos de teste); só muda a imagem.
+As versões com nDSM, só com RGB e com RGB + nDSM usam os scripts 21 e 22 de `UNET/` (os mesmos rótulos, a mesma máscara e as mesmas ortos de teste); só muda a imagem.
 
 ## Cadeia de processamento
 

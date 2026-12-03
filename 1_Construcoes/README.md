@@ -2,21 +2,23 @@
 
 Scripts, resultados e figuras da extração automática de edifícios por segmentação semântica (deep learning) no ArcGIS Pro 3.6, para a produção da carta topográfica 1:25 000.
 
-Foram comparadas três arquiteturas (U-Net, DeepLabV3 e SAMLoRA) com três combinações de bandas:
+Foram comparadas três arquiteturas (U-Net, DeepLabV3 e SAMLoRA) com várias combinações de bandas:
 
 | Fase | Pasta | Imagem de entrada | Modelos |
 |---|---|---|---|
 | **A** | `1_4bandas_NIR` | Ortofotografia com 4 bandas (R, G, B, NIR), 0,5 m | 9 (U-Net ResNet-34/50/101/152, DeepLabV3 ResNet-34/50/101, SAMLoRA ViT-B/L) |
 | **B** | `2_5bandas_nDSM` | Ortofotografia + nDSM LiDAR (5 bandas) | 4 (U-Net ResNet-50 e 152, DeepLabV3 ResNet-101, SAMLoRA ViT-L) |
-| **C** | `3_3bandas_RGB` | Só R, G, B (3 bandas) | os 4 da fase B (em curso) |
+| **C** | `3_3bandas_RGB` | Só R, G, B (3 bandas) | os 4 da fase B |
+| **D** | `5_5bandas_MDS` | R, G, B, NIR + MDS (altitude absoluta, 8 bits) | U-Net ResNet-50 |
+| **E** | `6_4bandas_RGB_nDSM` | R, G, B + nDSM (4 bandas, sem NIR) | os 4 da fase B |
 
-Em todas as fases, os vetores de edifícios são usados na **posição original** da restituição (ao nível do telhado), e a avaliação é feita contra essa posição. Os chips (16 508, 256 × 256 px, passo 128) são os mesmos nas três fases; só mudam as bandas.
+Em todas as fases, os vetores de edifícios são usados na **posição original** da restituição (ao nível do telhado), e a avaliação é feita contra essa posição. Os chips (16 508, 256 × 256 px, passo 128) são os mesmos em todas as fases; só mudam as bandas.
 
 ## Estrutura
 
 ```
 1_Construcoes/
-├── 0_Preparacao/                    comum às três fases
+├── 0_Preparacao/                    comum a todas as fases
 │   ├── 03_Limpar_Constr_Projt.py    limpeza e projeção dos edifícios (+ campo classe = 1)
 │   └── 06_separar_treino_teste.py   separação treino/teste, máscara e zona de teste
 ├── 1_4bandas_NIR/                   fase A
@@ -33,16 +35,26 @@ Em todas as fases, os vetores de edifícios são usados na **posição original*
 │   ├── 07_exportar_chips_RGB.py     ortomosaico RGB e chips (usa o 07 da fase A)
 │   ├── 08_treinar_modelos_RGB.py    treino dos 4 modelos (usa o 08 da fase B)
 │   └── 09_avaliar_modelos_RGB.py    avaliação (usa o 09)
-└── 4_Avaliacao_Figuras/             comum às três fases
-    ├── 09_avaliar_modelos.py        avaliação na zona de teste (píxel e objeto), por grupos
-    ├── 10_figuras.py                mapas de erros e comparação fase A × fase B
-    ├── 11_figuras_2.py              figuras da tese com arcpy (2, 3, 4, 5, 7, 13)
-    ├── 12_figuras_sem_arcpy.py      figuras da tese sem arcpy (1, 6, 8, 9, 12)
-    ├── 13_comparar_fases.py         tabela A × B × C (lê os CSV do 09)
-    └── figuras/                     figuras geradas pelo 10_figuras.py
+├── 4_Avaliacao_Figuras/             comum a todas as fases
+│   ├── 09_avaliar_modelos.py        avaliação na zona de teste (píxel e objeto), por grupos
+│   ├── 10_figuras.py                mapas de erros e comparação fase A × fase B
+│   ├── 11_figuras_2.py              figuras da tese com arcpy (2, 3, 4, 5, 7, 13)
+│   ├── 12_figuras_sem_arcpy.py      figuras da tese sem arcpy (1, 6, 8, 9, 12)
+│   ├── 13_comparar_fases.py         tabela A × B × C (lê os CSV do 09)
+│   ├── 14_comparar_MDS.py           tabela A × B × D
+│   ├── 15_comparar_RGB_nDSM.py      tabela A × B × C × E
+│   └── figuras/                     figuras geradas pelo 10_figuras.py
+├── 5_5bandas_MDS/                   fase D (comum_MDS, 07/08/09 _MDS)
+└── 6_4bandas_RGB_nDSM/              fase E
+    ├── comum_RGB_nDSM.py            configuração da fase E (ortomosaico, pastas, épocas, modelos)
+    ├── 07_exportar_chips_RGB_nDSM.py   verifica o 126_RGB_nDSM.tif e exporta os chips (usa o 07 da fase A)
+    ├── 08_treinar_modelos_RGB_nDSM.py  treino dos 4 modelos (usa o 08 da fase B)
+    └── 09_avaliar_modelos_RGB_nDSM.py  avaliação (usa o 09)
 ```
 
-Os scripts da fase C não copiam código: carregam o 07, o 08 e o 09 originais (procurados nas subpastas de `1_Construcoes`), mudam só a configuração e chamam o `main()` de cada um. Assim os chips, o treino e as métricas são exatamente os das fases A e B.
+O ortomosaico da fase E (`126_RGB_nDSM.tif`) é criado pelo `0_Ortomosaico/04b_Adiciona_nDSM_RGB.py`: as bandas R, G, B do ortomosaico RGB e a banda do nDSM copiada da 5.ª banda da fase B, por isso o nDSM é idêntico ao dos treinos da fase B.
+
+Os scripts das fases C, D e E não copiam código: carregam o 07, o 08 e o 09 originais (procurados nas subpastas de `1_Construcoes`), mudam só a configuração e chamam o `main()` de cada um. Assim os chips, o treino e as métricas são exatamente os das fases A e B.
 
 ## Cadeia de processamento
 
@@ -55,14 +67,16 @@ Os scripts da fase C não copiam código: carregam o 07, o 08 e o 09 originais (
 | 09 | `09_avaliar_modelos[_RGB].py` | modelos, ortomosaico, `a_constr_Limpa.shp`, `zona_teste.shp` | `metricas_*.csv`, `tabela_comparativa.txt`, classificações, polígonos regularizados |
 | 10–12 | `10_figuras.py`, `11_figuras_2.py`, `12_figuras_sem_arcpy.py` | pastas de avaliação, logs de treino, vetores | figuras PNG |
 | 11 | `11_teste_ndsm_zero.py` | um modelo da fase B e a sua avaliação | comparação com o nDSM substituído por zeros |
-| 13 | `13_comparar_fases.py` | `metricas_*.csv` das três fases | `comparacao_fases_ABC.txt` / `.csv` |
+| 13 | `13_comparar_fases.py` | `metricas_*.csv` das fases A, B e C | `comparacao_fases_ABC.txt` / `.csv` |
+| 14 | `14_comparar_MDS.py` | `metricas_*.csv` das fases A, B e D | `comparacao_fases_ABD.txt` / `.csv` |
+| 15 | `15_comparar_RGB_nDSM.py` | `metricas_*.csv` das fases A, B, C e E | `comparacao_fases_ABCE.txt` / `.csv` |
 
 ### Descrição dos passos
 
 1. **Limpeza (03)** – projeta os edifícios para o sistema do ortomosaico (se necessário), elimina os polígonos fora do ortomosaico e os que não são edifícios visíveis (campos de jogos, limites, piscinas, infraestruturas elétricas). As ruínas são mantidas.
 2. **Treino/teste (06)** – reserva três ortofotos para teste (126-I-3 urbana, 126-II-3 mista, 126-IV-1 dispersa) e usa as restantes 13 no treino. Os edifícios que atravessam o limite (margens) ficam no treino; a máscara impede que os chips entrem na zona de teste.
 3. **Chips (07)** – 256 × 256 px a 0,5 m, passo de 128 px, só chips com edifícios; verifica que nenhum chip interseta a zona de teste.
-4. **Treino (08)** – parâmetros iguais para todos os modelos: lote 8, 10 % de validação, taxa de aprendizagem fixa de 2 × 10⁻⁴, codificador pré-treinado e congelado, `class_balancing`. Fases A e B: 20 épocas sem paragem antecipada. Fase C: até 50 épocas com paragem antecipada (`EPOCAS` e `PARAGEM` no `comum_RGB.py`); em todos os casos é gravado o modelo da melhor época. Os scripts das fases B e C saltam os modelos já concluídos (`SALTAR_CONCLUIDOS`).
+4. **Treino (08)** – parâmetros iguais para todos os modelos: lote 8, 10 % de validação, taxa de aprendizagem fixa de 2 × 10⁻⁴, codificador pré-treinado e congelado, `class_balancing`. Fases A e B: 20 épocas sem paragem antecipada. Fases C e E: até 50 épocas com paragem antecipada (`EPOCAS` e `PARAGEM` no `comum_RGB.py` e no `comum_RGB_nDSM.py`); fase D: 20 épocas fixas; em todos os casos é gravado o modelo da melhor época. Os scripts das fases B e C saltam os modelos já concluídos (`SALTAR_CONCLUIDOS`).
 5. **Avaliação (09)** – classifica cada ortofoto de teste com 256 m de contexto (bordas exteriores espelhadas), vectoriza, limpa (buracos < 20 m², manchas < 10 m²) e regulariza (*Regularize Building Footprint*). Calcula:
    - **ao píxel**: matriz de confusão, UA, PA, OA, kappa, F1 e IoU, para a classificação e para os polígonos regularizados;
    - **por objeto**: correspondência 1:1 com IoU ≥ 0,5, precisão, sensibilidade, F1, cobertura (≥ 50 %), fusões, IoU médio, erro de área, deslocamento do centroide, distância entre contornos e deteção por classe de área.

@@ -79,11 +79,16 @@ def main():
     if not igual:
         raise SystemExit("As grelhas diferem; a banda do nDSM nao pode ser copiada sem realinhar")
 
-    banda = os.path.join(c["orto_5bandas"], f"Band_{c['banda_ndsm']}")
+    arcpy.CheckOutExtension("Spatial")
+    banda = os.path.join(c["pasta_saida"], "nDSM_banda.tif")
     saida = os.path.join(c["pasta_saida"], c["nome_saida"])
-    print("A juntar R, G, B + nDSM (composite bands)...")
     with arcpy.EnvManager(snapRaster=c["orto_rgb"], cellSize=c["orto_rgb"], extent=c["orto_rgb"],
                           compression="LZW"):
+        print(f"A extrair a banda {c['banda_ndsm']} do ficheiro de 5 bandas (copia exata, 8 bits)...")
+        ext = arcpy.sa.ExtractBand(c["orto_5bandas"], [c["banda_ndsm"]])
+        arcpy.management.CopyRaster(ext, banda, pixel_type="8_BIT_UNSIGNED",
+                                    nodata_value="", scale_pixel_value="NONE")
+        print("A juntar R, G, B + nDSM (composite bands)...")
         arcpy.management.CompositeBands([c["orto_rgb"], banda], saida)
 
     # ---- verificacao
@@ -117,6 +122,8 @@ def main():
             print(f"  DIFERENTE em ({x:.1f}, {y:.1f}): esperado {ref} obtido {out}")
     print(f"Pontos iguais a origem (R, G, B e nDSM): {n_ok}/{n_ok + n_dif} "
           f"[{'OK' if n_dif == 0 and n_ok > 0 else 'FALHA'}]")
+    if c["apagar_intermedios"]:
+        arcpy.management.Delete(banda)
     print(f"\nConcluido: {saida}")
 
 

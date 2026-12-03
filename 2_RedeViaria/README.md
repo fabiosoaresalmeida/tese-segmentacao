@@ -25,6 +25,10 @@ ambos com backbone ResNet-50.
 │   ├── 42_Export_RViaria_rgb.py   ver MTRE_RGB/README.md
 │   ├── 43_Treino_RViaria_rgb.py
 │   └── README.md
+├── MTRE_RGB_nDSM/                 MTRE com o ortomosaico RGB + nDSM (4 bandas, sem NIR)
+│   ├── 42_Export_RViaria_rgb_ndsm.py  ver MTRE_RGB_nDSM/README.md
+│   ├── 43_Treino_RViaria_rgb_ndsm.py
+│   └── README.md
 ├── unet/
 │   ├── 42_Export_RViaria_unet.py  exportação e treino do U-Net
 │   ├── 43_Treino_RViaria.py         (1.ª tentativa, LR automático: não aprendeu)

@@ -26,10 +26,10 @@ Os scripts confirmam esta equivalência a partir do `parametros.json` do registo
 |---|---|---|---|
 | 1 | `MTRE_RGB/42_Export_RViaria_rgb.py` | Verifica o ortomosaico RGB contra o `126.tif` (bandas, célula, sistema, grelha e bandas 1-3 iguais numa amostra) e exporta os chips dos dois conjuntos | `Training\rede_viaria_chip512_binario_rgb`, `Training\ferrovia_chip512_binario_rgb` |
 | 2 | `MTRE_RGB/43_Treino_RViaria_rgb.py` | Treino dos dois modelos, um a seguir ao outro (`MODO_TESTE = True` para 1 época de teste) | `D:\DL\Modelos\126_RViaria_RGB\mtre_*_rgb_resnet50_b8_lrauto_treino_*` |
-| 3 | `44_avaliar_RViaria.py` | Avalia os MTRE de 4 bandas, com nDSM e RGB e compara-os | CSV em `D:\DL\Avaliacao\126_RViaria`, incluindo `comparacao_<corrida>.csv` |
+| 3 | `44_avaliar_RViaria.py` | Avalia os MTRE de 4 bandas e RGB e compara-os (`PASTA_AVAL = 126_RViaria_RGB`) | CSV em `D:\DL\Avaliacao\126_RViaria_RGB`, incluindo `comparacao_<corrida>.csv` |
 
 A exportação corre no processador e pode ser feita com outro treino a decorrer; o treino só deve começar com a GPU livre.
 
 ## Avaliação
 
-No 44, para os modelos RGB, a entrada da inferência é um recorte do ortomosaico RGB com a extensão e a grelha exatas de cada ortofoto de teste, criado uma vez em `D:\DL\Avaliacao\126_RViaria\ortos_mosaicos`. O resto do processo é igual. No fim, o `comparacao_<corrida>.csv` inclui os pares 4 bandas vs RGB.
+No 44, para os modelos RGB, a entrada da inferência é um recorte do ortomosaico RGB com a extensão e a grelha exatas de cada ortofoto de teste, criado uma vez em `D:\DL\Avaliacao\126_RViaria_RGB\ortos_mosaicos`. As avaliações RGB ficam todas em `D:\DL\Avaliacao\126_RViaria_RGB`; as inferências dos modelos de 4 bandas já feitas em `126_RViaria` são reutilizadas de lá (`PASTAS_REUTILIZAR`), sem as repetir. O resto do processo é igual. No fim, o `comparacao_<corrida>.csv` inclui os pares 4 bandas vs RGB.

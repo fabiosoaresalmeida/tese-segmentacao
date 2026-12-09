@@ -34,8 +34,10 @@ Para cada modelo, ortofoto e versão:
   - métricas sobre os eixos (completeness, correctness, quality) por tolerância
   - completeness por classe de origem
 
-Saídas:
-  PASTA_AVAL/<modelo>/<folha>_classificado.tif   (inferência, partilhada entre corridas)
+Saídas (PASTA_AVAL escolhe a pasta de cada conjunto de avaliações, ex.: 126_RViaria para
+os modelos de 4 bandas e com nDSM, 126_RViaria_RGB para a comparação com os modelos RGB):
+  PASTA_AVAL/<modelo>/<folha>_classificado.tif   (inferência, partilhada entre corridas;
+      se já existir numa pasta de PASTAS_REUTILIZAR, é usada de lá e não é repetida)
   PASTA_AVAL/<modelo>/corrida_<data_hora>/       (uma pasta por corrida: evita bloqueios
       <folha>_mascara_pos.tif                       de ficheiros abertos no ArcGIS, e as
       <folha>_eixos_<versao>.shp (bruto, pos,       corridas com parâmetros diferentes
@@ -98,7 +100,11 @@ TESTE = ["126-I-2", "126-III-4", "126-IV-1"]
 
 EIXOS_REF = r"D:\Users\Cap_Almeida\Projeto\126\126_RedeViaria\SHP\l_vias_IGeoE.shp"
 CAMPO_SOURCE = "source"
-PASTA_AVAL = r"D:\DL\Avaliacao\126_RViaria"
+# Pasta desta avaliação (CSV, pastas das corridas e inferências novas)
+PASTA_AVAL = r"D:\DL\Avaliacao\126_RViaria_RGB"
+# Pastas de avaliações anteriores onde se procuram inferências (<modelo>\<folha>_classificado.tif)
+# e recortes de ortomosaicos (ortos_mosaicos) já feitos, para não os repetir. Só são lidas.
+PASTAS_REUTILIZAR = [r"D:\DL\Avaliacao\126_RViaria"]
 
 VIAS = ["Auto_estrada", "Estrada_larga", "Estrada_estreita", "Arruamento",
         "Acesso_auto", "Caminho_carreteiro", "Caminho_a_pe_posto"]
@@ -176,8 +182,10 @@ COMPARAR = [("mtre_rede_viaria", "mtre_rede_viaria_ndsm"), ("mtre_ferrovia", "mt
             ("mtre_rede_viaria_rgb", "mtre_rede_viaria_rgb_ndsm"), ("mtre_ferrovia_rgb", "mtre_ferrovia_rgb_ndsm")]
 # Modelos desta corrida (None = todos). Os modelos com nDSM, RGB ou RGB + nDSM ainda não
 # treinados são saltados (com aviso).
-AVALIAR = ["mtre_rede_viaria", "mtre_rede_viaria_ndsm", "mtre_rede_viaria_rgb", "mtre_rede_viaria_rgb_ndsm",
-           "mtre_ferrovia", "mtre_ferrovia_ndsm", "mtre_ferrovia_rgb", "mtre_ferrovia_rgb_ndsm"]
+# Avaliação RGB (PASTA_AVAL = 126_RViaria_RGB): modelos de 4 bandas e só com RGB.
+# Para os outros conjuntos, mudar PASTA_AVAL e AVALIAR, ex.: 126_RViaria com os modelos com nDSM.
+AVALIAR = ["mtre_rede_viaria", "mtre_rede_viaria_rgb",
+           "mtre_ferrovia", "mtre_ferrovia_rgb"]
 
 MARGEM_ESPELHO_M = 32.0  # metros de imagem espelhada à volta da orto (usar o mesmo dos edifícios)
 APAGAR_ESPELHO = True   # apagar a orto espelhada temporária depois da inferência
@@ -287,6 +295,16 @@ def pasta_modelo(cfg):
     return max(cand, key=os.path.getmtime)
 
 
+def existente(*partes):
+    """Caminho de um ficheiro já criado em PASTA_AVAL ou numa pasta de PASTAS_REUTILIZAR
+    (None se não existir em nenhuma)."""
+    for raiz in [PASTA_AVAL] + PASTAS_REUTILIZAR:
+        caminho = os.path.join(raiz, *partes)
+        if arcpy.Exists(caminho):
+            return caminho
+    return None
+
+
 def orto_entrada(cfg, folha):
     """Raster de entrada para a inferência: a orto de 4 bandas ou, com cfg['mosaico'], um
     recorte do mosaico com a extensão e a grelha exatas da orto (criado uma vez)."""
@@ -295,11 +313,12 @@ def orto_entrada(cfg, folha):
         return orto4
     # pasta própria por mosaico: pasta-mãe + nome (o RGB chama-se também 126.tif)
     base = os.path.basename(os.path.dirname(cfg["mosaico"])) + "_" + os.path.splitext(os.path.basename(cfg["mosaico"]))[0]
+    feito = existente("ortos_mosaicos", base, folha + ".tif")
+    if feito:
+        return feito
     pasta = os.path.join(PASTA_AVAL, "ortos_mosaicos", base)
     os.makedirs(pasta, exist_ok=True)
     saida = os.path.join(pasta, folha + ".tif")
-    if arcpy.Exists(saida):
-        return saida
     r4 = arcpy.Raster(orto4)
     e = r4.extent
     with arcpy.EnvManager(snapRaster=orto4, cellSize=orto4, extent=e,
@@ -810,6 +829,7 @@ PARAMETROS = dict(
     angulo_travessa=ANGULO_TRAVESSA, colinear_min=COLINEAR_MIN, suave_m=SUAVE_M,
     extender_m=EXTENDER_M, simplificar_m=SIMPLIFICAR_M,
     batch_inferencia=BATCH_INFERENCIA, padding_max=PADDING_MAX,
+    pasta_aval=PASTA_AVAL, pastas_reutilizar=PASTAS_REUTILIZAR,
     modelos={n: {"pasta": pasta_modelo(c), "mosaico": c.get("mosaico")}
              for n, c in MODELOS.items() if not AVALIAR or n in AVALIAR},
 )
@@ -853,6 +873,10 @@ for nome, cfg in MODELOS.items():
         log(f"  {folha}")
         tif = orto_entrada(cfg, folha)
         ras = os.path.join(pasta_m, f"{folha}_classificado.tif")
+        anterior = None if REFAZER_INFERENCIA else existente(nome, f"{folha}_classificado.tif")
+        if anterior and anterior != ras:
+            log(f"    inferência reutilizada de {anterior}")
+            ras = anterior
         try:
             inferir(emd, tif, ras)
         except arcpy.ExecuteError:

@@ -6,7 +6,7 @@ Compara os modelos de OCUPACAO DO SOLO treinados com tres combinacoes de bandas:
   RGB     3 bandas (R, G, B)                  pasta RGB    (esta experiencia)
   4B      4 bandas (R, G, B, NIR)             pasta UNET   (versao 2; SAMLoRA v1)
   nDSM    5 bandas (R, G, B, NIR, nDSM)       pasta nDSM
-para os dois modelos treinados nas tres versoes (DeepLabV3 ResNet-50 e SAMLoRA), sem e com
+para os modelos treinados nas tres versoes (DeepLabV3 ResNet-50 e SAMLoRA), sem e com
 TTA, no TOTAL das 3 ortos de teste. Le so os CSV das avaliacoes (30_avaliar_ocupacao*.py).
 
 Saidas em PASTA_SAIDA:
@@ -28,15 +28,15 @@ PASTA_SAIDA = os.path.join(AVAL, "126_ocupacao_RGB")
 
 # (bandas, TTA) -> (pasta da avaliacao, {modelo: rotulo na avaliacao})
 AVALIACOES = {
-    ("RGB", False):  ("126_ocupacao_RGB",      {"DeepLabV3": "deeplabv3_r50_rgb",    "SAMLoRA": "samlora_rgb"}),
-    ("4B", False):   ("126_ocupacao",          {"DeepLabV3": "deeplabv3_r50_v2",     "SAMLoRA": "samlora_v1"}),
+    ("RGB", False):  ("126_ocupacao_RGB",      {"DeepLabV3": "deeplabv3_r50_rgb",    "SAMLoRA": "samlora_rgb", "U-Net": "unet_r50_rgb"}),
+    ("4B", False):   ("126_ocupacao",          {"DeepLabV3": "deeplabv3_r50_v2",     "SAMLoRA": "samlora_v1", "U-Net": "unet_r50_v2"}),
     ("nDSM", False): ("126_ocupacao_nDSM",     {"DeepLabV3": "deeplabv3_r50_ndsm",   "SAMLoRA": "samlora_ndsm"}),
-    ("RGB", True):   ("126_ocupacao_RGB_TTA",  {"DeepLabV3": "deeplabv3_r50_rgb_tta", "SAMLoRA": "samlora_rgb_tta"}),
-    ("4B", True):    ("126_ocupacao_TTA",      {"DeepLabV3": "deeplabv3_r50_v2_tta", "SAMLoRA": "samlora_v1_tta"}),
+    ("RGB", True):   ("126_ocupacao_RGB_TTA",  {"DeepLabV3": "deeplabv3_r50_rgb_tta", "SAMLoRA": "samlora_rgb_tta", "U-Net": "unet_r50_rgb_tta"}),
+    ("4B", True):    ("126_ocupacao_TTA",      {"DeepLabV3": "deeplabv3_r50_v2_tta", "SAMLoRA": "samlora_v1_tta", "U-Net": "unet_r50_v2_tta"}),
     ("nDSM", True):  ("126_ocupacao_nDSM_TTA", {"DeepLabV3": "deeplabv3_r50_ndsm",   "SAMLoRA": "samlora_ndsm"}),
 }
 BANDAS = ["RGB", "4B", "nDSM"]
-MODELOS = ["DeepLabV3", "SAMLoRA"]
+MODELOS = ["DeepLabV3", "SAMLoRA", "U-Net"]   # a U-Net so tem versoes RGB e 4 bandas
 AGRUPAMENTOS = ["completa", "generalizada"]
 METRICAS = [("exatidao_global", "OA"), ("kappa", "kappa"), ("mIoU", "mIoU"), ("fwIoU", "fwIoU"),
             ("F1_macro", "F1mac")]

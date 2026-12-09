@@ -95,6 +95,10 @@ ARGS_V2_TTA = "padding 64;batch_size 4;predict_background False;test_time_augmen
 MODELOS = [
     ("deeplabv3_r50_rgb_tta", r"D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50", {}, ARGS_V2_TTA),
     ("samlora_rgb_tta",       r"D:\DL\Modelos\126_ocupacao_RGB\samlora", {}, ARGS_V2_TTA),
+    ("unet_r50_rgb_tta",      r"D:\DL\Modelos\126_ocupacao_RGB\unet_r50", {}, ARGS_V2_TTA),
+    # DeepLabV3 do 1.o treino (parou na epoca 8), para comparar com o novo; corrigir a data
+    # da pasta (<nome>_anterior_AAAAMMDD) se for diferente:
+    # ("deeplabv3_r50_rgb_ep8_tta", r"D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50_anterior_20261205", {}, ARGS_V2_TTA),
 ]
 
 # Classificacoes a REFAZER sempre (apagadas antes de classificar). Normalmente vazio:

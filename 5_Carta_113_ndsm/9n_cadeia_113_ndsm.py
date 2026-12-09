@@ -22,7 +22,8 @@ Copia do 9_cadeia_113.py; tambem verifica que o ortomosaico tem 5 bandas.
 Tudo fica registado em log_cadeia_113_ndsm.txt (nesta pasta) e nos logs de cada script.
 
 Correr numa SEGUNDA janela do Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
-    cd D:\Users\Cap_Almeida\Projeto\Python\5_Carta_113
+    cd D:\Users\Cap_Almeida\Projeto\Python\5_Carta_113_ndsm
+(o comum_113.py e lido da pasta irma 5_Carta_113)
     python 9n_cadeia_113_ndsm.py
 NAO fechar essa janela. Numa maquina virtual por ambiente remoto: DESLIGAR a ligacao
 (fechar a janela do Ambiente de Trabalho Remoto), NUNCA "Terminar sessao".
@@ -36,6 +37,8 @@ import subprocess
 from datetime import datetime
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
+# o comum_113.py (usado pelo 2n e pelo 3n) esta na pasta irma 5_Carta_113
+PASTA_113 = os.path.join(os.path.dirname(PASTA), "5_Carta_113")
 
 # =============================== CONFIGURACAO ===============================
 ORTO_5BANDAS = r"D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113_ndsm\113_nDSM_5bandas.tif"
@@ -56,7 +59,7 @@ TENTATIVAS = 2              # cada script corre no maximo 2 vezes se falhar
 
 # ficheiros que tem de existir antes de arrancar
 FICHEIROS_NECESSARIOS = [
-    os.path.join(PASTA, "comum_113.py"),
+    os.path.join(PASTA_113, "comum_113.py"),
     ORTO_5BANDAS,
     r"D:\Users\Cap_Almeida\Projeto\M888_SHP\113_2018_5\a_constr.shp",
     r"D:\Users\Cap_Almeida\Projeto\M888_SHP\113_2018_5\l_vias.shp",
@@ -134,7 +137,7 @@ def main():
     erros = verificacoes()
     if erros:
         print("A CADEIA NAO ARRANCOU:\n  - " + "\n  - ".join(erros))
-        return
+        return 1
     acordado = manter_acordado(True)
     log("=" * 60)
     log(f"Cadeia 113 nDSM | {len(SCRIPTS)} scripts: {SCRIPTS} | python: {sys.executable}")
@@ -167,7 +170,8 @@ def main():
 
     log("Cadeia terminada:\n  " + "\n  ".join(resumo))
     manter_acordado(False)
+    return 0 if all(": OK" in r for r in resumo) else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -13,7 +13,8 @@ configuração (ortomosaico, modelos e pasta de avaliação), para comparar com 
 | `9n_cadeia_113_ndsm.py` | `9_cadeia_113.py` | corre 1n, 2n, 3n e 3c sem vigilância | `log_cadeia_113_ndsm.txt` |
 
 Notas:
-- Os scripts precisam do `comum_113.py` (em `5_Carta_113`): no PC correm na mesma pasta que ele.
+- O 2n e o 3n leem o `comum_113.py` da pasta irmã `5_Carta_113` (não é preciso copiá-lo para aqui).
+- O 9n devolve código de saída 1 se não arrancar ou se algum script falhar, para a cadeia de fora não o dar como OK.
 - O 2n usa o `medir()` corrigido do `44_avaliar_RViaria.py` (recorte robusto das linhas extraídas),
   com que foram avaliados os MTRE com nDSM na 126; o `2_avaliar_rviaria_113.py` ainda tem a versão antiga.
 - O 9n verifica, antes de arrancar, que o ortomosaico tem 5 bandas e que as pastas dos modelos MTRE têm o `.emd`.

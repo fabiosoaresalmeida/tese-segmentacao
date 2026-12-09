@@ -58,6 +58,8 @@ import traceback
 import numpy as np
 from datetime import datetime
 
+# o comum_113.py esta na pasta irma 5_Carta_113 (ou nesta, se for copiado para aqui)
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "5_Carta_113"))
 import comum_113 as comum
 
 # ============================================================

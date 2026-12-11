@@ -24,6 +24,7 @@ ambos com backbone ResNet-50.
 ├── MTRE_RGB/                      MTRE só com o ortomosaico RGB (3 bandas)
 │   ├── 42_Export_RViaria_rgb.py   ver MTRE_RGB/README.md
 │   ├── 43_Treino_RViaria_rgb.py
+│   ├── verificar_chips.py         verifica uma exportação (pares, map.txt repetido, pares trocados)
 │   └── README.md
 ├── MTRE_RGB_nDSM/                 MTRE com o ortomosaico RGB + nDSM (4 bandas, sem NIR)
 │   ├── 42_Export_RViaria_rgb_ndsm.py  ver MTRE_RGB_nDSM/README.md
@@ -36,6 +37,7 @@ ambos com backbone ResNet-50.
 ├── 44_avaliar_RViaria.py          avaliação de todos os modelos
 ├── 45_figuras_RViaria.py          figuras de comparação visual
 ├── 46_uniao_MTRE_Unet_RViaria.py  avaliação da união MTRE + U-Net
+├── 47_ilustracoes_RViaria.py    ilustrações do texto da tese (esquemas, gráficos e mapas)
 ├── Resultados/                    CSV e parâmetros das corridas oficiais
 │   └── MTRE_nDSM/                 corrida do 44: MTRE de 4 bandas vs MTRE com nDSM
 └── figuras/                       figuras geradas pelo 45
@@ -56,6 +58,7 @@ ambos com backbone ResNet-50.
 | 9 | `44_avaliar_RViaria.py` | Inferência nas ortos de teste, vetorização em 3 versões e métricas | `Resultados/*_<corrida>.csv` |
 | 10 | `45_figuras_RViaria.py` | Figuras A, B, B2 e C | `figuras/*.png` |
 | 11 | `46_uniao_MTRE_Unet_RViaria.py` | União das máscaras do MTRE e do U-Net, avaliada como no 44 | `Resultados/uniao_*_<corrida>.csv` |
+| 12 | `47_ilustracoes_RViaria.py` | Ilustrações do texto da tese: esquemas das métricas, gráficos a partir dos CSV e mapas (estes com arcpy). `python 47_ilustracoes_RViaria.py 2.4 2.6` gera só as figuras indicadas | `D:\DL\Avaliacao\126_RViaria_figuras` |
 
 Os passos 5–6 e 7–8 são independentes. Os caminhos (`D:\...`) estão na secção
 CONFIGURAÇÃO no início de cada script.

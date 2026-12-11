@@ -1,20 +1,20 @@
 # -*- coding: utf-8 -*-
 r"""
-MTRE_RGB/43_Treino_RViaria_rgb.py
+2_5bandas_nDSM/43_Treino_RViaria_ndsm.py
 Train Deep Learning Model - Multi-Task Road Extractor (linknet), ResNet-50, chips 512,
-learning rate automático (LR Finder), com os chips RGB de 3 bandas exportados pelo
-MTRE_RGB/42_Export_RViaria_rgb.py. Dois modelos binários:
+learning rate automático (LR Finder), com os chips de 5 bandas (R, G, B, NIR, nDSM)
+exportados pelo 2_5bandas_nDSM/42_Export_RViaria_ndsm.py. Dois modelos binários:
   - rede viária (pavimentada + não pavimentada)
   - ferrovia
 
-Os parâmetros são IGUAIS aos dos MTRE de 4 bandas (MTRE/43_Treino_RViaria.py:
+Os parâmetros são IGUAIS aos dos MTRE de 4 bandas (1_4bandas_NIR/MTRE/43_Treino_RViaria.py:
 mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137 e
 mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209), para que a única diferença
-seja a falta do NIR. Com 3 bandas, os pesos pré-treinados do ResNet-50 (RGB) são
-usados sem adaptação da primeira camada.
+seja a banda do nDSM. Os pesos pré-treinados do ResNet-50 só existem para as bandas
+RGB; os da banda do nDSM são inicializados pelo arcgis.learn sem pré-treino.
 
-MODO_TESTE = True faz 1 época por modelo (verifica a memória da GPU e o tempo por
-época); com RGB o MTRE corre como no caso normal, pelo que o teste é opcional.
+Antes do treino real, correr com MODO_TESTE = True: confirma que o MTRE aceita as
+5 bandas, a memória da GPU e o tempo por época.
 
 MODO_TESTE = True  -> 1 época por modelo, sem paragem automática, para validar
                       o fluxo, o LR encontrado, a memória da GPU e o tempo por época.
@@ -29,7 +29,7 @@ pasta do modelo, para não interferir com a escrita do modelo):
 E um resumo de todas as experiências em <PASTA_MODELOS>\\resumo_treinos.csv
 
 Executar no Python Command Prompt do ArcGIS Pro (arcgispro-py3):
-    python 43_Treino_RViaria_rgb.py
+    python 43_Treino_RViaria_ndsm.py
 """
 import os
 # Antes de qualquer import gráfico: matplotlib sem janelas (evita o erro
@@ -56,10 +56,10 @@ arcpy.env.gpuId = 0
 MODO_TESTE = False       # True = 1 época por modelo; False = treino real
 
 TRAINING = r"D:\Users\Cap_Almeida\Projeto\126\126_RedeViaria\Training"
-PASTA_REDE_RGB = os.path.join(TRAINING, "rede_viaria_chip512_binario_rgb")   # 3 bandas (MTRE_RGB/42)
-PASTA_FERRO_RGB = os.path.join(TRAINING, "ferrovia_chip512_binario_rgb")      # 3 bandas (MTRE_RGB/42)
-PASTA_MODELOS = r"D:\DL\Modelos\126_RViaria_RGB"
-N_BANDAS = 3
+PASTA_REDE_NDSM = os.path.join(TRAINING, "rede_viaria_chip512_binario_ndsm")   # 5 bandas (2_5bandas_nDSM/42)
+PASTA_FERRO_NDSM = os.path.join(TRAINING, "ferrovia_chip512_binario_ndsm")      # 5 bandas (2_5bandas_nDSM/42)
+PASTA_MODELOS = r"D:\DL\Modelos\126_RViaria_nDSM"
+N_BANDAS = 5
 
 EPOCAS = 50
 VALIDACAO = 10          # % de validação, como no baseline dos edifícios
@@ -74,23 +74,24 @@ MTRE_ARGS = "gaussian_thresh 0.76;orient_bin_size 20;mtl_model linknet"
 # learning_rate=None -> taxa ótima estimada automaticamente (LR Finder).
 # batches: tentados por ordem; se faltar memória na GPU passa ao seguinte.
 EXPERIENCIAS = {
-    # MTRE binário da rede viária (pavimentada + não pavimentada), só RGB.
+    # MTRE binário da rede viária (pavimentada + não pavimentada), com o nDSM.
     # Mesmos parâmetros do MTRE de 4 bandas (mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137)
-    "mtre_rede_viaria_rgb_resnet50": dict(
-        ativo=True,
-        pasta=PASTA_REDE_RGB,
+    # ativo=False: já em treino (lançado a 26/11/2026)
+    "mtre_rede_viaria_ndsm_resnet50": dict(
+        ativo=False,
+        pasta=PASTA_REDE_NDSM,
         model_type="MULTITASK_ROADEXTRACTOR",
         backbone_model="RESNET50",
         arguments=MTRE_ARGS,
         learning_rate=None,
         batches=[8, 4],
     ),
-    # MTRE binário da ferrovia, só RGB.
+    # MTRE binário da ferrovia, com o nDSM.
     # Mesmos parâmetros do MTRE de 4 bandas (mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209)
-    "mtre_ferrovia_rgb_resnet50": dict(
+    "mtre_ferrovia_ndsm_resnet50": dict(
         ativo=True,
         epocas=100,   # poucos chips: mais épocas para atualizações suficientes (como no de 4 bandas)
-        pasta=PASTA_FERRO_RGB,
+        pasta=PASTA_FERRO_NDSM,
         model_type="MULTITASK_ROADEXTRACTOR",
         backbone_model="RESNET50",
         arguments=MTRE_ARGS,
@@ -100,10 +101,10 @@ EXPERIENCIAS = {
 }
 
 # Modelos MTRE de 4 bandas equivalentes: o parametros.json do seu registo de treino
-# (<modelo>_registo) dá o n.º de chips, que tem de ser igual ao da exportação RGB
+# (<modelo>_registo) dá o n.º de chips, que tem de ser igual ao da exportação com nDSM
 MODELOS_4B = {
-    "mtre_rede_viaria_rgb_resnet50": r"D:\DL\Modelos\126_RViaria\mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137",
-    "mtre_ferrovia_rgb_resnet50": r"D:\DL\Modelos\126_RViaria\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
+    "mtre_rede_viaria_ndsm_resnet50": r"D:\DL\Modelos\126_RViaria\mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137",
+    "mtre_ferrovia_ndsm_resnet50": r"D:\DL\Modelos\126_RViaria\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
 }
 
 ERROS_MEMORIA = ("out of memory", "cuda error", "cudnn_status_alloc_failed")

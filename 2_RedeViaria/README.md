@@ -7,61 +7,77 @@ ambos com backbone ResNet-50.
 
 ## Estrutura
 
+A organização segue a de `1_Construcoes`: preparação, uma pasta por combinação de bandas
+(com os scripts de exportação, treino e avaliação e os resultados em `2_Avaliacao/`) e uma
+pasta com o código comum da avaliação e as figuras. A numeração dos scripts (40 a 47) é a
+mesma de antes.
+
 ```
 2_RedeViaria/
-├── 40a_Sondagem_RViaria.py        preparação dos dados
-├── 40b_Area_Treino_Teste.py
-├── 41_Classificar_RViaria.py
-├── 41b_Binario_RViaria.py
-├── MTRE/
-│   ├── 42_Export_RViaria.py       exportação e treino do Multi-Task Road Extractor
-│   └── 43_Treino_RViaria.py
-├── MTRE_nDSM/                     MTRE com o ortomosaico de 5 bandas (R, G, B, NIR, nDSM)
-│   ├── 42_Export_RViaria_ndsm.py  ver MTRE_nDSM/README.md
-│   ├── 43_Treino_RViaria_ndsm.py
-│   ├── 99_esperar_e_correr_ferrovia.py
-│   └── README.md
-├── MTRE_RGB/                      MTRE só com o ortomosaico RGB (3 bandas)
-│   ├── 42_Export_RViaria_rgb.py   ver MTRE_RGB/README.md
-│   ├── 43_Treino_RViaria_rgb.py
-│   ├── verificar_chips.py         verifica uma exportação (pares, map.txt repetido, pares trocados)
-│   └── README.md
-├── MTRE_RGB_nDSM/                 MTRE com o ortomosaico RGB + nDSM (4 bandas, sem NIR)
-│   ├── 42_Export_RViaria_rgb_ndsm.py  ver MTRE_RGB_nDSM/README.md
-│   ├── 43_Treino_RViaria_rgb_ndsm.py
-│   └── README.md
-├── unet/
-│   ├── 42_Export_RViaria_unet.py  exportação e treino do U-Net
-│   ├── 43_Treino_RViaria.py         (1.ª tentativa, LR automático: não aprendeu)
-│   └── 43_Treino_RViaria_LR_fixo.py (versão usada: LR do LR Finder limitado)
-├── 44_avaliar_RViaria.py          avaliação de todos os modelos
-├── 45_figuras_RViaria.py          figuras de comparação visual
-├── 46_uniao_MTRE_Unet_RViaria.py  avaliação da união MTRE + U-Net
-├── 47_ilustracoes_RViaria.py    ilustrações do texto da tese (esquemas, gráficos e mapas)
-├── Resultados/                    CSV e parâmetros das corridas oficiais
-│   └── MTRE_nDSM/                 corrida do 44: MTRE de 4 bandas vs MTRE com nDSM
-└── figuras/                       figuras geradas pelo 45
+├── README.md
+├── 0_Preparacao/                       eixos, áreas de treino e teste, etiquetas
+│   ├── 40a_Sondagem_RViaria.py
+│   ├── 40b_Area_Treino_Teste.py
+│   ├── 41_Classificar_RViaria.py
+│   ├── 41b_Binario_RViaria.py
+│   └── verificar_chips.py              verifica uma exportação de chips (pares, map.txt, pares trocados)
+├── 1_4bandas_NIR/                      R, G, B, NIR (modelos de referência)
+│   ├── MTRE/
+│   │   ├── 42_Export_RViaria.py
+│   │   └── 43_Treino_RViaria.py
+│   ├── UNet/
+│   │   ├── 42_Export_RViaria_unet.py
+│   │   └── 43_Treino_RViaria_LR_fixo.py
+│   ├── 44_avaliar_4bandas.py           MTRE e U-Net -> D:\DL\Avaliacao\126_RViaria
+│   ├── 46_uniao_MTRE_Unet_RViaria.py   união MTRE + U-Net
+│   └── 2_Avaliacao/                    corridas 20261103_101943 (44) e 20261103_150702 (46)
+├── 2_5bandas_nDSM/                     R, G, B, NIR, nDSM
+│   ├── 42_Export_RViaria_ndsm.py, 43_Treino_RViaria_ndsm.py, README.md
+│   ├── 44_avaliar_nDSM.py              4 bandas vs nDSM -> 126_RViaria
+│   └── 2_Avaliacao/                    corrida 20261127_111650
+├── 3_3bandas_RGB/                      R, G, B
+│   ├── 42_Export_RViaria_rgb.py, 43_Treino_RViaria_rgb.py, README.md
+│   ├── 44_avaliar_RGB.py               4 bandas vs RGB -> 126_RViaria_RGB
+│   └── 2_Avaliacao/
+├── 4_4bandas_RGB_nDSM/                 R, G, B, nDSM (sem NIR)
+│   ├── 42_Export_RViaria_rgb_ndsm.py, 43_Treino_RViaria_rgb_ndsm.py, README.md
+│   ├── 44_avaliar_RGB_nDSM.py          4 bandas e RGB vs RGB + nDSM -> 126_RViaria_RGB_nDSM
+│   └── 2_Avaliacao/
+├── 5_Avaliacao_Figuras/
+│   ├── comum_avaliacao.py              código da avaliação usado por todos os 44 (antigo 44_avaliar_RViaria.py)
+│   ├── 45_figuras_RViaria.py           figuras de comparação visual
+│   ├── 47_ilustracoes_RViaria.py       ilustrações do texto da tese
+│   └── figuras/                        figuras geradas pelo 45
+└── _arquivo/                           versões antigas, guardadas só como histórico
+    ├── 44_Avaliacao_MTRE_RViaria.py, _v2, _v3, _v4   avaliações anteriores ao 44
+    ├── 43_Treino_RViaria_unet_LRauto.py              1.ª tentativa do U-Net (não aprendeu)
+    └── 99_esperar_e_correr_ferrovia.py               encadeou o treino da ferrovia com nDSM
 ```
 
 ## Ordem de execução
 
 | Passo | Script | O que faz | Cria |
 |---|---|---|---|
-| 1 | `40a_Sondagem_RViaria.py` | Projeta os eixos (Datum Lisboa → sistema das ortos, `Lisbon_Lisbon_To_WGS_1984_2`), mede os km por classe em cada orto e ordena as combinações de 3 ortos de teste pela diversidade | `l_vias_IGeoE.shp`, `folhas_ortos.shp`, `sondagem_vias.csv` |
-| 2 | `40b_Area_Treino_Teste.py` | Separa as áreas de treino e de teste | `area_treino.shp`, `area_teste.shp` |
-| 3 | `41_Classificar_RViaria.py` | Etiquetas de 3 classes: buffer dos eixos com a largura de cada tipo de via, recortado à área de treino | `etiquetas_vias.shp` |
-| 4 | `41b_Binario_RViaria.py` | Etiquetas binárias (rede viária; ferrovia) | `etiquetas_rede_viaria_binario.shp`, `etiquetas_ferrovia_binario.shp` |
-| 5 | `MTRE/42_Export_RViaria.py` | Chips 512 × 512 (stride 256) para o MTRE | `rede_viaria_chip512_binario`, `ferrovia_chip512_binario` |
-| 6 | `MTRE/43_Treino_RViaria.py` | Treino dos dois MTRE | modelos `mtre_rede_viaria_…`, `mtre_ferrovia_…` |
-| 7 | `unet/42_Export_RViaria_unet.py` | Chips 256 × 256 (stride 128) para o U-Net (só CPU) | `rede_viaria_chip256_unet_binario` |
-| 8 | `unet/43_Treino_RViaria_LR_fixo.py` | Treino do U-Net binário | modelo `unet_resnet50_rede_binario_…` |
-| 9 | `44_avaliar_RViaria.py` | Inferência nas ortos de teste, vetorização em 3 versões e métricas | `Resultados/*_<corrida>.csv` |
-| 10 | `45_figuras_RViaria.py` | Figuras A, B, B2 e C | `figuras/*.png` |
-| 11 | `46_uniao_MTRE_Unet_RViaria.py` | União das máscaras do MTRE e do U-Net, avaliada como no 44 | `Resultados/uniao_*_<corrida>.csv` |
-| 12 | `47_ilustracoes_RViaria.py` | Ilustrações do texto da tese: esquemas das métricas, gráficos a partir dos CSV e mapas (estes com arcpy). `python 47_ilustracoes_RViaria.py 2.4 2.6` gera só as figuras indicadas | `D:\DL\Avaliacao\126_RViaria_figuras` |
+| 1 | `0_Preparacao/40a_Sondagem_RViaria.py` | Projeta os eixos (Datum Lisboa → sistema das ortos, `Lisbon_Lisbon_To_WGS_1984_2`), mede os km por classe em cada orto e ordena as combinações de 3 ortos de teste pela diversidade | `l_vias_IGeoE.shp`, `folhas_ortos.shp`, `sondagem_vias.csv` |
+| 2 | `0_Preparacao/40b_Area_Treino_Teste.py` | Separa as áreas de treino e de teste | `area_treino.shp`, `area_teste.shp` |
+| 3 | `0_Preparacao/41_Classificar_RViaria.py` | Etiquetas de 3 classes: buffer dos eixos com a largura de cada tipo de via, recortado à área de treino | `etiquetas_vias.shp` |
+| 4 | `0_Preparacao/41b_Binario_RViaria.py` | Etiquetas binárias (rede viária; ferrovia) | `etiquetas_rede_viaria_binario.shp`, `etiquetas_ferrovia_binario.shp` |
+| 5 | `1_4bandas_NIR/MTRE/42_Export_RViaria.py` | Chips 512 × 512 (stride 256) para o MTRE | `rede_viaria_chip512_binario`, `ferrovia_chip512_binario` |
+| 6 | `1_4bandas_NIR/MTRE/43_Treino_RViaria.py` | Treino dos dois MTRE | modelos `mtre_rede_viaria_…`, `mtre_ferrovia_…` |
+| 7 | `1_4bandas_NIR/UNet/42_Export_RViaria_unet.py` | Chips 256 × 256 (stride 128) para o U-Net (só CPU) | `rede_viaria_chip256_unet_binario` |
+| 8 | `1_4bandas_NIR/UNet/43_Treino_RViaria_LR_fixo.py` | Treino do U-Net binário | modelo `unet_resnet50_rede_binario_…` |
+| 9 | `1_4bandas_NIR/44_avaliar_4bandas.py` | Inferência nas ortos de teste, vetorização em 3 versões e métricas | CSV em `D:\DL\Avaliacao\126_RViaria` |
+| 10 | `1_4bandas_NIR/46_uniao_MTRE_Unet_RViaria.py` | União das máscaras do MTRE e do U-Net, avaliada como no 44 | `uniao_*_<corrida>.csv` |
+| 11 | `2_5bandas_nDSM/42…`, `43…`, `44_avaliar_nDSM.py` | MTRE com nDSM (ver o README da pasta) | `126_RViaria` |
+| 12 | `3_3bandas_RGB/42…`, `43…`, `44_avaliar_RGB.py` | MTRE só com RGB (ver o README da pasta) | `126_RViaria_RGB` |
+| 13 | `4_4bandas_RGB_nDSM/42…`, `43…`, `44_avaliar_RGB_nDSM.py` | MTRE com RGB + nDSM (ver o README da pasta) | `126_RViaria_RGB_nDSM` |
+| 14 | `5_Avaliacao_Figuras/45_figuras_RViaria.py` | Figuras A, B, B2 e C | `figuras/*.png` |
+| 15 | `5_Avaliacao_Figuras/47_ilustracoes_RViaria.py` | Ilustrações do texto da tese: esquemas das métricas, gráficos a partir dos CSV e mapas (estes com arcpy). `python 47_ilustracoes_RViaria.py 2.4 2.6` gera só as figuras indicadas | `D:\DL\Avaliacao\126_RViaria_figuras` |
 
-Os passos 5–6 e 7–8 são independentes. Os caminhos (`D:\...`) estão na secção
-CONFIGURAÇÃO no início de cada script.
+Os passos 5–6 e 7–8 são independentes, e as variantes 11 a 13 também. Os caminhos (`D:\...`)
+estão na secção CONFIGURAÇÃO no início de cada script. Os scripts 44 só têm a configuração
+de cada avaliação (pasta, modelos e pares a comparar); o código está no
+`5_Avaliacao_Figuras/comum_avaliacao.py`, por isso uma correção é feita num só sítio.
 
 ## Dados e classes
 
@@ -77,7 +93,7 @@ CONFIGURAÇÃO no início de cada script.
   ferrovia) e um U-Net binário (rede viária). O U-Net multiclasse não aprendeu em
   3 tentativas e foi abandonado.
 
-## Avaliação (44 e 46)
+## Avaliação (44 e 46; código em `5_Avaliacao_Figuras/comum_avaliacao.py`)
 
 Para evitar o ruído nas margens, a inferência é feita sobre a orto com 32 m espelhados
 à volta e depois recortada à extensão original. O padding da inferência é 1/4 do chip
@@ -116,8 +132,8 @@ A versão `centerline` precisa da licença do Polygon to Centerline. O script pe
 
 Corridas oficiais:
 
-- `Resultados/*_20261103_101943.*`: 44, com os três modelos;
-- `Resultados/uniao_*_20261103_150702.*`: 46, com o MTRE, o U-Net e a união.
+- `1_4bandas_NIR/2_Avaliacao/*_20261103_101943.*`: 44, com os três modelos;
+- `1_4bandas_NIR/2_Avaliacao/uniao_*_20261103_150702.*`: 46, com o MTRE, o U-Net e a união.
 
 Na corrida da união, o MTRE e o U-Net têm exatamente os mesmos valores da corrida do 44.
 
@@ -138,12 +154,12 @@ Eixos, TOTAL das 3 ortos de teste, tolerância de 3 m:
 | MTRE ferrovia ¹ | pos | 0,559 | 0,179 | 0,157 |
 | MTRE ferrovia ¹ | centerline | 0,572 | 0,152 | 0,137 |
 
-¹ Valores da corrida corrigida `MTRE_nDSM/*_20261127_111650.*` (ver abaixo). Na corrida
+¹ Valores da corrida corrigida `2_5bandas_nDSM/2_Avaliacao/*_20261127_111650.*` (ver abaixo). Na corrida
 `20261103_101943` a correctness da ferrovia em `bruto` e `pos` estava subestimada (0,077 e
 0,069), por causa da falha do `PairwiseClip` corrigida no 44. A rede viária não foi afetada:
 os valores do MTRE são iguais nas duas corridas.
 
-### MTRE com nDSM (`Resultados/MTRE_nDSM/*_20261127_111650.*`)
+### MTRE com nDSM (`2_5bandas_nDSM/2_Avaliacao/*_20261127_111650.*`)
 
 Corrida do 44 com os MTRE de 4 bandas e os MTRE com nDSM (5 bandas), para a rede viária e
 para a ferrovia, já com a correção do recorte em `medir()`. `comparacao_<corrida>.csv` tem a
@@ -173,11 +189,11 @@ Eixos, TOTAL das 3 ortos de teste, tolerância de 3 m:
 - Ferrovia: sem diferença relevante (+0,4 a +0,8 pp de quality). A melhor versão é `pos`.
 - Correção do recorte: o `PairwiseClip` da extração perdia, sem erro, parte das linhas do
   Raster to Polyline (`bruto` e `pos`), o que dava correctness = 0 ou subestimada na
-  ferrovia. Com `RepairGeometry` antes do recorte (`recortar_linhas()` no 44, 46 e nas
+  ferrovia. Com `RepairGeometry` antes do recorte (`recortar_linhas()` no `comum_avaliacao.py`, no 46 e nas
   avaliações das cartas 113 e 235), os valores ficam corretos. A rede viária não mudou.
   Pequenas diferenças no `centerline` entre corridas (≤ 0,002) vêm do Polygon to Centerline.
 
-## Figuras (45)
+## Figuras (`5_Avaliacao_Figuras/45_figuras_RViaria.py`)
 
 As figuras são feitas com a corrida `20261103_101943` e os eixos da versão `bruto`, com
 uma tolerância de 3 m. Há cinco recortes: zona urbana, zona mista, zona dispersa,

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-MTRE/43_Treino_RViaria.py
+1_4bandas_NIR/MTRE/43_Treino_RViaria.py
 Train Deep Learning Model - Multi-Task Road Extractor (linknet), ResNet-50, chips 512,
 learning rate automático (LR Finder). Dois modelos binários, cada um com a sua
-exportação (MTRE/42):
+exportação (1_4bandas_NIR/MTRE/42):
   - rede viária (pavimentada + não pavimentada)
   - ferrovia
-O U-Net é treinado pelos scripts da pasta unet/.
+O U-Net é treinado pelos scripts da pasta 1_4bandas_NIR/UNet/.
 
 MODO_TESTE = True  -> 1 época por modelo, sem paragem automática, para validar
                       o fluxo, o LR encontrado, a memória da GPU e o tempo por época.

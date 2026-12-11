@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-MTRE_RGB/42_Export_RViaria_rgb.py
+3_3bandas_RGB/42_Export_RViaria_rgb.py
 Export Training Data For Deep Learning (Classified Tiles), chips 512, a partir do
 ortomosaico RGB de 3 bandas (bandas 1-3 do 126.tif, criado pelo
 6_RGB_vs_NIR/1_preparar_ortos.py), para treinar o Multi-Task Road Extractor só com RGB
@@ -8,7 +8,7 @@ e comparar com o MTRE de 4 bandas (RGB + NIR). Dois conjuntos binários:
   - rede_viaria: via pavimentada + não pavimentada
   - ferrovia:    caminho de ferro
 
-Tudo o resto é IGUAL ao MTRE/42_Export_RViaria.py (etiquetas, máscara, chips 512,
+Tudo o resto é IGUAL ao 1_4bandas_NIR/MTRE/42_Export_RViaria.py (etiquetas, máscara, chips 512,
 passo 256), para que a única diferença entre os dois modelos seja a falta do NIR.
 
 Antes de exportar, verifica o ortomosaico RGB contra o de 4 bandas:

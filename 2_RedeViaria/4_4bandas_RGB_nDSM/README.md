@@ -10,9 +10,9 @@ Com esta variante ficam quatro combinações de bandas, todas com os mesmos par�
 | Modelo | Bandas | Pasta |
 |---|---|---|
 | `mtre_*_resnet50_b8_lrauto_treino_…` | R, G, B, NIR | `MTRE` |
-| `mtre_*_rgb_resnet50_…` | R, G, B | `MTRE_RGB` |
-| `mtre_*_ndsm_resnet50_…` | R, G, B, NIR, nDSM | `MTRE_nDSM` |
-| `mtre_*_rgb_ndsm_resnet50_…` | R, G, B, nDSM | `MTRE_RGB_nDSM` |
+| `mtre_*_rgb_resnet50_…` | R, G, B | `3_3bandas_RGB` |
+| `mtre_*_ndsm_resnet50_…` | R, G, B, NIR, nDSM | `2_5bandas_nDSM` |
+| `mtre_*_rgb_ndsm_resnet50_…` | R, G, B, nDSM | `4_4bandas_RGB_nDSM` |
 
 Comparações possíveis:
 
@@ -40,9 +40,9 @@ sobreponham, mas da mesma forma em todas as exportações: os conjuntos de chips
 | Passo | Script | O que faz | Saída |
 |---|---|---|---|
 | 0 | `0_Ortomosaico/04b_Adiciona_nDSM_RGB.py` | Cria o ortomosaico RGB + nDSM (já feito) | `126_RGB_nDSM.tif` |
-| 1 | `MTRE_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py` | Verifica o ortomosaico (4 bandas, célula, sistema, grelha, bandas 1-3 iguais ao `126.tif` e banda 4 igual ao nDSM do ficheiro de 5 bandas, numa amostra) e exporta os chips dos dois conjuntos | `Training\rede_viaria_chip512_binario_rgb_ndsm`, `Training\ferrovia_chip512_binario_rgb_ndsm` |
-| 2 | `MTRE_RGB_nDSM/43_Treino_RViaria_rgb_ndsm.py` | Treino dos dois modelos, um a seguir ao outro (`MODO_TESTE = True` para 1 época de teste) | `D:\DL\Modelos\126_RViaria_RGB_nDSM\mtre_*_rgb_ndsm_resnet50_b8_lrauto_treino_*` |
-| 3 | `44_avaliar_RViaria.py` | Avalia os MTRE e compara-os | CSV em `D:\DL\Avaliacao\126_RViaria`, incluindo `comparacao_<corrida>.csv` |
+| 1 | `4_4bandas_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py` | Verifica o ortomosaico (4 bandas, célula, sistema, grelha, bandas 1-3 iguais ao `126.tif` e banda 4 igual ao nDSM do ficheiro de 5 bandas, numa amostra) e exporta os chips dos dois conjuntos | `Training\rede_viaria_chip512_binario_rgb_ndsm`, `Training\ferrovia_chip512_binario_rgb_ndsm` |
+| 2 | `4_4bandas_RGB_nDSM/43_Treino_RViaria_rgb_ndsm.py` | Treino dos dois modelos, um a seguir ao outro (`MODO_TESTE = True` para 1 época de teste) | `D:\DL\Modelos\126_RViaria_RGB_nDSM\mtre_*_rgb_ndsm_resnet50_b8_lrauto_treino_*` |
+| 3 | `4_4bandas_RGB_nDSM/44_avaliar_RGB_nDSM.py` | Avalia os MTRE de 4 bandas, RGB e RGB + nDSM e compara-os | CSV em `D:\DL\Avaliacao\126_RViaria_RGB_nDSM`, incluindo `comparacao_<corrida>.csv` |
 
 A exportação corre no processador e pode ser feita com outro treino a decorrer; o treino só deve
 começar com a GPU livre.
@@ -53,8 +53,10 @@ de treino (pasta `<modelo>_registo`): o **42** compara o número de chips no fim
 
 ## Avaliação
 
-No 44, para os modelos RGB + nDSM, a entrada da inferência é um recorte do `126_RGB_nDSM.tif` com a
+No 44 (`44_avaliar_RGB_nDSM.py`, código em `5_Avaliacao_Figuras/comum_avaliacao.py`), para os modelos RGB + nDSM, a entrada da inferência é um recorte do `126_RGB_nDSM.tif` com a
 extensão e a grelha exatas de cada ortofoto de teste, criado uma vez em
-`D:\DL\Avaliacao\126_RViaria\ortos_mosaicos\126_ndsm_126_RGB_nDSM`. Os modelos ainda não treinados
-são saltados. No fim, o `comparacao_<corrida>.csv` inclui os pares 4 bandas vs RGB + nDSM e
-RGB vs RGB + nDSM (o modelo de base fica na coluna `modelo_4b`).
+`D:\DL\Avaliacao\126_RViaria_RGB_nDSM\ortos_mosaicos\126_ndsm_126_RGB_nDSM`. As inferências de 4 bandas e
+RGB são reutilizadas de `126_RViaria` e `126_RViaria_RGB` (`PASTAS_REUTILIZAR`). Os modelos ainda não
+treinados são saltados. No fim, o `comparacao_<corrida>.csv` inclui os pares 4 bandas vs RGB + nDSM e
+RGB vs RGB + nDSM (o modelo de base fica na coluna `modelo_4b`). Os CSV da corrida oficial ficam em
+`2_Avaliacao/`.

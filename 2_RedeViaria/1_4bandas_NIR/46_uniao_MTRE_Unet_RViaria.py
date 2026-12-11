@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 46_uniao_MTRE_Unet_RViaria.py - Avaliação da UNIÃO das previsões do Multi-Task Road
-Extractor e do U-Net (rede viária), com as mesmas métricas do 44_avaliar_RViaria.py.
+Extractor e do U-Net (rede viária), com as mesmas métricas do 44_avaliar_4bandas.py
+(código em 5_Avaliacao_Figuras/comum_avaliacao.py).
 
 União: em cada ortofoto de teste, uma via é prevista se QUALQUER um dos modelos
 a previu (máscara MTRE OU máscara U-Net). A união é feita sobre as máscaras

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-MTRE/42_Export_RViaria.py
+1_4bandas_NIR/MTRE/42_Export_RViaria.py
 Export Training Data For Deep Learning - rede viária (Classified Tiles), chips 512.
 Conjuntos:
   - rede_viaria: binário, via pavimentada + não pavimentada (Multi-Task Road Extractor)
   - ferrovia:    binário, ferrovia (Multi-Task Road Extractor)
   - multiclasse: Via pavimentada / Via não pavimentada / Ferrovia, para o U-Net
                  (abandonado: com chips 512 o U-Net esgotava a memória da GPU; o U-Net
-                 usa chips 256, exportados pelo unet/42_Export_RViaria_unet.py)
+                 usa chips 256, exportados pelo 1_4bandas_NIR/UNet/42_Export_RViaria_unet.py)
 Executar na janela Python ou num Notebook do ArcGIS Pro 3.6.
 Requer a extensão Image Analyst.
 """

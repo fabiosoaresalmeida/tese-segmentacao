@@ -1,0 +1,20 @@
+AVALIACAO DOS MODELOS - total das ortos de teste, referencias na posicao original
+Data: 2026-12-10 01:22
+
+REFERENCIA: edicao  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\a_constr_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseC_rgb       unet_resnet50_b8_20261127_182626        0.804  0.755  0.9902  0.774  0.779  0.775 |  0.637 0.560  0.596 0.774  215 0.674    -5.3  1.80   1.20
+faseC_rgb       samlora_vit_l_b8_20261128_103246        0.750  0.825  0.9897  0.780  0.786  0.783 |  0.566 0.550  0.558 0.864  307 0.669    10.4  1.94   1.26
+faseC_rgb       unet_resnet152_b8_20261129_121435       0.798  0.700  0.9891  0.740  0.746  0.742 |  0.559 0.494  0.524 0.738  200 0.655    -7.0  1.98   1.31
+faseC_rgb       deeplab_resnet101_b8_20261127_150815    0.774  0.723  0.9888  0.742  0.747  0.743 |  0.554 0.451  0.497 0.746  278 0.646    -3.6  2.12   1.42
+
+REFERENCIA: fotogrametria  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\construcoes_fotogrametria_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseC_rgb       unet_resnet50_b8_20261127_182626        0.803  0.755  0.9902  0.773  0.778  0.775 |  0.631 0.557  0.592 0.773  208 0.675    -5.4  1.78   1.19
+faseC_rgb       samlora_vit_l_b8_20261128_103246        0.750  0.825  0.9897  0.780  0.786  0.783 |  0.563 0.549  0.556 0.864  298 0.672    10.0  1.92   1.25
+faseC_rgb       unet_resnet152_b8_20261129_121435       0.798  0.700  0.9891  0.740  0.746  0.742 |  0.552 0.490  0.519 0.736  190 0.658    -7.2  1.95   1.29
+faseC_rgb       deeplab_resnet101_b8_20261127_150815    0.773  0.723  0.9888  0.741  0.747  0.743 |  0.551 0.450  0.496 0.740  268 0.647    -3.9  2.11   1.41
+
+UA, PA, OA, kappa, F1px: ao pixel, classificacao, classe edificio. F1pg: F1 ao pixel dos poligonos regularizados (produto final). P, R, F1obj: por objeto, poligonos regularizados (IoU >= 0.5). cob: cobertura >= 50 %. fus: fusoes. erroA%: erro de area medio. desl: deslocamento do centroide (m). dcont: distancia media entre contornos (m).

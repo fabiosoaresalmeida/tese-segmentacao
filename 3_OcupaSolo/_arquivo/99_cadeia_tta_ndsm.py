@@ -113,13 +113,13 @@ def verificar_avaliacao():
     if nomes_args_tta and not modelos_tta:
         erros.append(f"no 30 nenhum modelo ativo da lista MODELOS usa {sorted(nomes_args_tta)}")
 
-    # modelos da versao 1 (mapa {0: 9}) tem de prever o fundo, que e o sem representacao
+    # modelos treinados com o sem representacao = 0 (mapa {0: 9}) tem de prever o fundo, que e o sem representacao
     args_valores = {m.group(1): m.group(2) for l in ativas
                     for m in [re.match(r'\s*(\w+)\s*=\s*"(.*)"', l)] if m}
     for l in ativas:
         m = re.match(r'\s*\(\s*"([^"]+)"\s*,.*\{\s*0\s*:\s*9\s*\}\s*,\s*(\w+)\s*\)', l)
         if m and "predict_background True" not in args_valores.get(m.group(2), ""):
-            erros.append(f"no 30 o modelo {m.group(1)} (mapa {{0: 9}}, versao 1) usa {m.group(2)} sem "
+            erros.append(f"no 30 o modelo {m.group(1)} (mapa {{0: 9}}, sem representacao = 0) usa {m.group(2)} sem "
                          "'predict_background True': nunca preveria o sem representacao")
 
     # classificacoes ja existentes seriam reutilizadas (sem TTA)

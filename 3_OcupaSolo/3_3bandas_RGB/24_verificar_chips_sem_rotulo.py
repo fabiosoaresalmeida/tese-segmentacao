@@ -9,10 +9,10 @@ MODO:
   "relatorio"     só analisa e cria chips_sem_rotulo.shp para ver no ArcGIS (por defeito)
   "rotulos_zero"  cria um rótulo todo com o valor VALOR_SEM_ROTULO para os chips SEM
                   nenhum polígono por baixo; os que têm polígonos são movidos para fora.
-                  Versão 2 (sem representação = classe 9): VALOR_SEM_ROTULO = 9.
-                  (Na versão 1 era 0; na versão 2 o 0 é ignorado no treino, por isso um
+                  Sem representação = classe 9: VALOR_SEM_ROTULO = 9.
+                  (No 1.º treino era 0; agora o 0 é ignorado no treino, por isso um
                   rótulo a 0 ficava sem efeito.)
-Na versão 2 a classe 9 cobre toda a área sem outros rótulos, por isso não deve haver
+A classe 9 cobre toda a área sem outros rótulos, por isso não deve haver
 imagens sem rótulo: se houver, é sinal de um problema na exportação.
   "mover"         move todas as imagens sem rótulo para a pasta images_sem_rotulo
 
@@ -27,7 +27,7 @@ import arcpy
 CHIPS = r"D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\33_Training_RGB\chips_ocupacao_256_128"
 ROTULOS_TREINO = r"D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet\rotulos_treino.shp"
 MODO = "relatorio"        # "relatorio" | "rotulos_zero" | "mover"
-VALOR_SEM_ROTULO = 9      # valor dos rótulos criados no modo "rotulos_zero" (v2: 9 = sem representação)
+VALOR_SEM_ROTULO = 9      # valor dos rótulos criados no modo "rotulos_zero" (9 = sem representação)
 # ==========================================================================
 
 arcpy.env.overwriteOutput = True
@@ -163,4 +163,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main()

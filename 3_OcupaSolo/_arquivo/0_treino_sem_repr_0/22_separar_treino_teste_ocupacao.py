@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 r"""
-VERSÃO 1 (histórica): sem representação = 0 (fundo), ignore_classes [8], disco E:.
-Só o SAMLoRA desta versão continua em uso (samlora_v1). Os scripts atuais estão na pasta UNET.
+1.º TREINO (histórico): os mesmos rótulos, com o sem representação = 0 (fundo, sem polígonos),
+ignore_classes [8], disco E:. Só o SAMLoRA deste treino continua em uso (rótulo samlora_v1).
+Os scripts atuais estão em 0_Preparacao e 1_4bandas_NIR.
 
 22_separar_treino_teste_ocupacao.py  (ArcGIS Pro 3.6)
 

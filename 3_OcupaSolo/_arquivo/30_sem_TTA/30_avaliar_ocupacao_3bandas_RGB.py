@@ -21,7 +21,7 @@ Para cada modelo x orto:
      os mesmos argumentos e o mesmo ortomosaico: cada class_<orto>.tif tem ao lado um
      class_<orto>.json com essa informacao; se algo mudou, a classificacao e refeita;
   3. converte as previsoes para os codigos da referencia (MAPA_PREVISOES; ex.: o
-     SAMLoRA da versao 1 preve o sem representacao como 0 -> 9);
+     SAMLoRA de 4 bandas, treinado com o sem representacao como 0, preve-o como 0 -> 9);
   4. calcula a matriz de confusao, so dentro da zona de teste e sem os pixeis
      Ignorar (8) e sem poligono (0) da referencia. Os pixeis previstos com um valor
      fora das classes avaliadas (ex.: 8, que o SAMLoRA chega a prever) contam como
@@ -76,15 +76,15 @@ from datetime import datetime
 # ============================================================
 ORTOMOSAICO = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"   # 3 bandas (R, G, B)
 SEP = r"D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet"
-REFERENCIA = os.path.join(SEP, "rotulos_teste.shp")     # versao 2: sem representacao = 9
+REFERENCIA = os.path.join(SEP, "rotulos_teste.shp")     # sem representacao = 9
 CAMPO_CLASSE = "classe"
 ZONA_TESTE = os.path.join(SEP, "zona_teste.shp")         # um poligono por orto
 CAMPO_NOME = "NOME"
 ORTOS_TESTE = ["126-I-3", "126-II-4", "126-IV-3"]
 
 # Argumentos de inferencia
-# v1: o fundo (0) e o sem representacao -> tem de ser previsto (predict_background True)
-# v2: o sem representacao e a classe 9 e o 0 foi ignorado no treino -> nao prever o 0
+# ARGS_V1: modelo treinado com o sem representacao como 0 (fundo) -> prever o fundo (predict_background True)
+# ARGS_V2: sem representacao como classe 9 e o 0 ignorado no treino -> nao prever o 0
 ARGS_V1 = "padding 64;batch_size 4;predict_background True;test_time_augmentation False"
 ARGS_V2 = "padding 64;batch_size 4;predict_background False;test_time_augmentation False"
 ARGS_V1_TTA = "padding 64;batch_size 4;predict_background True;test_time_augmentation True"
@@ -565,7 +565,7 @@ def main():
                 else:
                     log(f"   {o}: classificacao ja existente, reutilizada")
 
-                # NoData da classificacao -> 0 (o SAMLoRA v1 preve o sem representacao como 0)
+                # NoData da classificacao -> 0 (o SAMLoRA de 4 bandas preve o sem representacao como 0)
                 pred = ler_grelha(cl_tif, P["orto"], 0).astype(np.int64)
                 if mapa_pred:
                     pred_m = pred.copy()

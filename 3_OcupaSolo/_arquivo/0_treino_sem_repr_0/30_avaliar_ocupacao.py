@@ -16,7 +16,7 @@ Para cada modelo x orto:
   2. classifica a orto (Classify Pixels Using Deep Learning), reutilizando
      classificacoes ja feitas;
   3. converte as previsoes para os codigos da referencia (MAPA_PREVISOES; ex.: o
-     SAMLoRA da versao 1 preve o sem representacao como 0 -> 9);
+     SAMLoRA de 4 bandas, treinado com o sem representacao como 0, preve-o como 0 -> 9);
   4. calcula a matriz de confusao, so dentro da zona de teste e sem os pixeis
      Ignorar (8) e sem poligono (0) da referencia;
   5. calcula as metricas:
@@ -55,15 +55,15 @@ from datetime import datetime
 # ============================================================
 ORTOMOSAICO = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif"
 SEP = r"D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet"
-REFERENCIA = os.path.join(SEP, "rotulos_teste.shp")     # versao 2: sem representacao = 9
+REFERENCIA = os.path.join(SEP, "rotulos_teste.shp")     # sem representacao = 9
 CAMPO_CLASSE = "classe"
 ZONA_TESTE = os.path.join(SEP, "zona_teste.shp")         # um poligono por orto
 CAMPO_NOME = "NOME"
 ORTOS_TESTE = ["126-I-3", "126-II-4", "126-IV-3"]
 
 # Modelos: (rotulo, pasta do modelo ou caminho do .dlpk, mapa previsao -> codigo da referencia)
-# O SAMLoRA da versao 1 foi treinado com o sem representacao como 0 (sem poligono);
-# na versao 2 da referencia essa classe e a 9.
+# O SAMLoRA foi treinado com o sem representacao como 0 (sem poligono);
+# na referencia essa classe e a 9.
 MODELOS = [
     #("samlora_v1", r"D:\DL\Modelos\modelos_ocupacao_fase1\samlora", {0: 9}),
     ("unet_r50_v2", r"D:\DL\Modelos\126_modelos_ocupacao_2v\unet_r50", {}),
@@ -420,7 +420,7 @@ def main():
                 else:
                     log(f"   {o}: classificacao ja existente, reutilizada")
 
-                # NoData da classificacao -> 0 (o SAMLoRA v1 preve o sem representacao como 0)
+                # NoData da classificacao -> 0 (o SAMLoRA de 4 bandas preve o sem representacao como 0)
                 pred = ler_grelha(cl_tif, P["orto"], 0).astype(np.int64)
                 if mapa_pred:
                     pred_m = pred.copy()

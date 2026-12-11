@@ -30,8 +30,8 @@ Os rótulos vêm da edição cartográfica da série M888 (shapefiles de 2018); 
 | 6 | Mato denso ou arbustos | `A_Mato_denso_ou_arbustos` | |
 | 7 | Água | `A_Albufeira`, `A_Rio_de_duas_margens`, `A_Lagoa` | |
 | 8 | Ignorar | construções (`a_constr`) e estradas (`l_vias` com buffer) | não entra na *loss* nem nas métricas |
-| 9 | Sem representação | área da folha sem nenhum outro rótulo (sobretudo solo nu) | polígonos explícitos (versão 2) |
-| 0 | NoData / sem polígono | – | ignorado no treino (versão 2) e na avaliação |
+| 9 | Sem representação | área da folha sem nenhum outro rótulo (sobretudo solo nu) | polígonos explícitos (no SAMLoRA de 4 bandas era 0, ver abaixo) |
+| 0 | NoData / sem polígono | – | ignorado no treino e na avaliação |
 
 As vias são convertidas em polígonos com um buffer de meia largura: auto-estrada 11 m, estrada larga 7 m, estrada estreita 4 m, arruamento 5 m, acesso auto 3 m, caminho carreteiro 2,5 m, caminho de pé posto 1,5 m, caminho de ferro 3,5 m (outras: 3 m). Nas sobreposições, a precedência é **Ignorar > Água > Vegetação** (as pontes ficam como Ignorar).
 
@@ -39,21 +39,20 @@ Dois agrupamentos são avaliados sem novo treino:
 - **completa** – as 8 classes avaliadas (1–7 e 9);
 - **generalizada** – Pomar e vinha (2) junto com a Vinha (1).
 
-## Versões dos rótulos
+## Codificação do sem representação
 
-| Versão | Pasta | Sem representação | `ignore_classes` | Modelos em uso |
-|---|---|---|---|---|
-| v1 | `_arquivo/0_Samlora_v1/` | 0 (fundo, sem polígonos) | `[8]` | SAMLoRA v1 |
-| v2 – 4 bandas | `1_4bandas_NIR/` | 9 (polígonos explícitos) | `[0,8]` | U-Net, DeepLabV3 e PSPNet v2 |
-| v2 – 5 bandas | `2_5bandas_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA nDSM |
-| v2 – 3 bandas | `3_3bandas_RGB/` | 9 | `[0,8]` | DeepLabV3, SAMLoRA e U-Net RGB |
-| v2 – RGB + nDSM | `4_4bandas_RGB_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB + nDSM |
+Todos os modelos usam o mesmo conjunto de rótulos: as mesmas shapefiles, as mesmas regras, a mesma máscara de treino, as mesmas ortos de teste e os mesmos 30 892 chips. Muda só a forma como o sem representação foi codificado no treino:
 
-Os rótulos v2 (scripts 21 e 22) estão em `0_Preparacao/` e servem as quatro versões de bandas.
+| Treino | Sem representação | `ignore_classes` | Modelos em uso |
+|---|---|---|---|
+| 1.º treino (4 bandas) | 0 (fundo, sem polígonos) | `[8]` | SAMLoRA de 4 bandas |
+| 2.º treino e seguintes | 9 (polígonos explícitos) | `[0,8]` | U-Net, DeepLabV3 e PSPNet de 4 bandas; todos os modelos de 5 bandas, RGB e RGB + nDSM |
 
-Na v1, as redes com codificador ResNet do ArcGIS tratam o valor 0 como NoData e nunca aprendiam o sem representação; o SAMLoRA aprendia-o. A v2 passou o sem representação para a classe 9 e as redes ResNet foram treinadas de novo. Para o SAMLoRA as duas versões são equivalentes (a mesma área, com outro código), por isso foi mantido o SAMLoRA v1, avaliado com a conversão das previsões 0 → 9.
+No 1.º treino, as redes com codificador ResNet tratavam o 0 como NoData e nunca aprendiam o sem representação; o SAMLoRA aprendia-o. Por isso a classe passou ao código 9 e as redes ResNet foram treinadas de novo. Para o SAMLoRA a mudança era só de código (a mesma área), por isso não foi treinado de novo: o 30 converte as suas previsões de 0 para 9. Na avaliação, todos os modelos são comparados com a mesma referência (sem representação = 9).
 
-O SAMLoRA v1 continua a ser avaliado, pelo 30 de `1_4bandas_NIR/`; os seus scripts de preparação e treino ficam em `_arquivo/` só como registo.
+Os scripts 21 e 22 estão em `0_Preparacao/` e servem as quatro combinações de bandas. Os do 1.º treino ficam em `_arquivo/0_treino_sem_repr_0/`, só como registo.
+
+Os nomes internos `samlora_v1`, `*_v2` e a pasta `D:\DL\Modelos\126_ocupacao_2v` são do tempo em que se falava de versões e mantêm-se. Mudá-los obrigaria a refazer as classificações e a alterar os CSV já produzidos. Aqui, `_v1` quer dizer sem representação = 0 e `_v2` sem representação = 9.
 
 ## Estrutura
 
@@ -61,15 +60,15 @@ A organização segue a das pastas `1_Construcoes/` e `2_RedeViaria/`: uma pasta
 
 ```
 3_OcupaSolo/
-├── 0_Preparacao/                            comum às quatro versões (rótulos v2)
+├── 0_Preparacao/                            comum às quatro combinações de bandas
 │   ├── 21_rotulos_ocupacao.py               rótulos sem sobreposições e classe 9
 │   └── 22_separar_treino_teste_ocupacao.py  zona de teste, máscara de treino, rótulos recortados
 ├── 1_4bandas_NIR/                           R, G, B, NIR
 │   ├── 23_exportar_chips_ocupacao.py        chips de treino (Classified Tiles)
 │   ├── 24_verificar_chips_sem_rotulo.py     diagnóstico de chips sem rótulo
 │   ├── 25_treinar_fase1_ocupacao.py         treino U-Net, DeepLabV3, PSPNet
-│   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA (inclui o SAMLoRA v1)
-│   ├── 1_Resultados_Treino/                 relatórios dos treinos v1 e v2
+│   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA (inclui o SAMLoRA)
+│   ├── 1_Resultados_Treino/                 relatórios do 1.º e do 2.º treino
 │   └── 2_Avaliacao/                         resultados com TTA; sem_TTA/ = avaliação antiga
 ├── 2_5bandas_nDSM/                          R, G, B, NIR, nDSM
 │   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3 e SAMLoRA
@@ -92,11 +91,11 @@ A organização segue a das pastas `1_Construcoes/` e `2_RedeViaria/`: uma pasta
 │   ├── 33_comparar_bandas.py                RGB × RGB + nDSM × 4 bandas × 5 bandas
 │   └── ensemble_4bandas/                    resultados do 31 (4 bandas)
 └── _arquivo/
-    ├── 0_Samlora_v1/                        scripts da versão 1 dos rótulos (21–25 e o 30 v1)
+    ├── 0_treino_sem_repr_0/                 scripts do 1.º treino, sem representação = 0 (21–25 e o seu 30)
     ├── 30_sem_TTA/                          os 30 sem TTA das quatro versões
     ├── 33_comparar_bandas_RGB.py            33 antigo, só RGB × 4 bandas × nDSM
     ├── 99_cadeia_tta_ndsm.py                cadeia avaliação TTA → treino nDSM (já executada)
-    └── 99_esperar_e_correr_outro.py         espera pelo fim da U-Net v2 e avalia no CPU (já executado)
+    └── 99_esperar_e_correr_outro.py         espera pelo fim da U-Net e avalia no CPU (já executado)
 ```
 
 A avaliação passou a ser feita só **com TTA**: melhorou as métricas globais de todos os modelos. Os 30 sem TTA ficam em `_arquivo/30_sem_TTA/` para reproduzir os resultados antigos, que continuam em `2_Avaliacao/sem_TTA/` e em `D:\DL\Avaliacao\126_ocupacao*` (sem `_TTA`). O ensemble 4 bandas e o 32 usam essas classificações sem TTA, que já existem no disco.
@@ -120,7 +119,7 @@ Os 31 importam as funções do `1_4bandas_NIR/30_avaliar_ocupacao_TTA.py` por ca
 1. **Rótulos (21)** – projeta as shapefiles para o sistema do ortomosaico, atribui a classe pelo campo `source`, converte os eixos das vias em polígonos com a meia largura de cada tipo e junta-os às construções na classe Ignorar. Aplica a precedência Ignorar > Água > Vegetação e cria os polígonos de sem representação (9) como a área da folha sem nenhum outro rótulo. No fim verifica que não há sobreposições.
 2. **Treino/teste (22)** – cria a grelha das 16 ortofotos e reserva três para teste: **126-I-3, 126-II-4 e 126-IV-3** (diferentes das usadas nos edifícios e na rede viária). As restantes 13 formam a máscara de treino. Os polígonos que atravessam o limite são **recortados**, para que nenhum píxel da zona de teste entre no treino.
 3. **Chips (23)** – *Export Training Data For Deep Learning* com *Classified Tiles*, 256 × 256 px a 0,5 m (128 m), passo de 128 px (50 % de sobreposição), `ALL_TILES`, só dentro da máscara de treino: **30 892 chips**, iguais nas versões de 4 e 5 bandas. O relatório conta os píxeis por classe e calcula pesos de referência (*median frequency balancing*).
-4. **Verificação (24)** – encontra chips com imagem e sem rótulo e verifica se têm polígonos por baixo (na v2 não deve haver nenhum, porque a classe 9 cobre toda a área).
+4. **Verificação (24)** – encontra chips com imagem e sem rótulo e verifica se têm polígonos por baixo (não deve haver nenhum, porque a classe 9 cobre toda a área).
 5. **Treino (25)** – modelos treinados em sequência, com os mesmos parâmetros (ver tabela abaixo); se faltar memória na GPU, repete com um lote menor; salta os modelos já treinados.
 6. **Avaliação (30)** – recorta cada ortofoto de teste com 256 m de contexto (bordas exteriores da folha espelhadas), rasteriza a máscara e a referência na mesma grelha, classifica com *Classify Pixels Using Deep Learning* (`padding 64`, `batch_size 4`) e calcula, por ortofoto e no total:
    - **por classe**: precisão (exatidão do utilizador), sensibilidade (exatidão do produtor), F1, IoU, suporte e píxeis previstos;
@@ -145,10 +144,10 @@ Os 31 importam as funções do `1_4bandas_NIR/30_avaliar_ocupacao_TTA.py` por ca
 | Validação | 10 % dos chips, escolhidos ao acaso |
 | Épocas | máximo 50, com paragem antecipada (`STOP_TRAINING`, monitor `VALID_LOSS`) |
 | Taxa de aprendizagem | 2 × 10⁻⁴ (fixa) |
-| Lote | 8 (v1: 16 na DeepLabV3 e na PSPNet, 8 na U-Net e no SAMLoRA) |
+| Lote | 8 (no 1.º treino, 16 na DeepLabV3 e na PSPNet, que já não se usam) |
 | Codificador | pré-treinado e congelado (`FREEZE_MODEL`); a 1.ª camada é treinável para as bandas extra (NIR, nDSM) |
 | Inicialização das bandas extra | por defeito (aleatória) |
-| Argumentos | `class_balancing True;ignore_classes [0,8]` (v1: `[8]`) |
+| Argumentos | `class_balancing True;ignore_classes [0,8]` (SAMLoRA de 4 bandas: `[8]`) |
 | Codificadores | ResNet-50 (U-Net, DeepLabV3, PSPNet); ViT-B (SAMLoRA) |
 
 A lista em `ignore_classes` tem de ser escrita **sem espaços** (`[0,8]`): a ferramenta separa os argumentos por espaços e `[0, 8]` não é lido corretamente.
@@ -178,7 +177,7 @@ Total das três ortofotos de teste, agrupamento "completa".
 
 | Modelo | Bandas | TTA | OA | Kappa | mIoU | fwIoU | F1 macro |
 |---|---|---|---|---|---|---|---|
-| SAMLoRA ViT-B (v1) | 4 | não | 0,775 | 0,715 | 0,538 | 0,650 | 0,656 |
+| SAMLoRA ViT-B ¹ | 4 | não | 0,775 | 0,715 | 0,538 | 0,650 | 0,656 |
 | | 4 | sim | 0,780 | 0,721 | 0,541 | 0,655 | 0,657 |
 | | **5** | não | 0,786 | 0,727 | 0,542 | 0,658 | 0,658 |
 | | **5** | **sim** | **0,789** | **0,731** | **0,544** | **0,661** | 0,660 |
@@ -191,16 +190,18 @@ Total das três ortofotos de teste, agrupamento "completa".
 | PSPNet ResNet-50 | 4 | não | 0,723 | 0,660 | 0,499 | 0,586 | 0,640 |
 | | 4 | sim | 0,728 | 0,667 | 0,505 | 0,593 | 0,645 |
 
+¹ Treinado com o sem representação = 0 (1.º treino); os outros com 9. Ver "Codificação do sem representação".
+
 F1 por classe (sem TTA):
 
 | Modelo | Vinha | Pomar e vinha | Pomar | Arv. denso | Arv. esparso | Mato denso | Água | Sem repr. |
 |---|---|---|---|---|---|---|---|---|
-| SAMLoRA v1 | 0,880 | 0,665 | 0,185 | 0,780 | 0,299 | 0,711 | 0,966 | 0,762 |
+| SAMLoRA 4 bandas ¹ | 0,880 | 0,665 | 0,185 | 0,780 | 0,299 | 0,711 | 0,966 | 0,762 |
 | SAMLoRA nDSM | 0,879 | 0,651 | 0,239 | 0,795 | 0,233 | 0,717 | 0,969 | 0,782 |
-| DeepLabV3 v2 | 0,863 | 0,673 | 0,225 | 0,787 | 0,263 | 0,703 | 0,933 | 0,738 |
+| DeepLabV3 4 bandas | 0,863 | 0,673 | 0,225 | 0,787 | 0,263 | 0,703 | 0,933 | 0,738 |
 | DeepLabV3 nDSM | 0,871 | 0,653 | 0,151 | 0,794 | 0,286 | 0,662 | 0,931 | 0,742 |
-| U-Net v2 | 0,862 | 0,628 | 0,320 | 0,762 | 0,334 | 0,660 | 0,934 | 0,713 |
-| PSPNet v2 | 0,854 | 0,639 | 0,308 | 0,768 | 0,381 | 0,639 | 0,882 | 0,645 |
+| U-Net 4 bandas | 0,862 | 0,628 | 0,320 | 0,762 | 0,334 | 0,660 | 0,934 | 0,713 |
+| PSPNet 4 bandas | 0,854 | 0,639 | 0,308 | 0,768 | 0,381 | 0,639 | 0,882 | 0,645 |
 
 ### Ensemble (4 modelos de 4 bandas, sem TTA)
 

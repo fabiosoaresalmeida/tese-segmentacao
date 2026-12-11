@@ -2,7 +2,7 @@
 r"""
 25_treinar_ocupacao.py  (ArcGIS Pro 3.6, extensão Image Analyst)
 
-Modelos de OCUPAÇÃO DO SOLO com o nDSM: os mesmos parâmetros da versão 2 (4 bandas),
+Modelos de OCUPAÇÃO DO SOLO com o nDSM: os mesmos parâmetros dos modelos ResNet de 4 bandas,
 mas com os chips de 5 bandas (orto + nDSM). Treina, em sequência e com os mesmos chips
 (os que estão ativos em ORDEM; nesta versão só DeepLabV3 e SAMLoRA),
   - U-Net      ResNet-50

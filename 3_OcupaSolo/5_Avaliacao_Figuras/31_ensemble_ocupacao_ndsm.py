@@ -97,7 +97,7 @@ MODELOS = list(next(iter(ENSAIOS.values())))   # definido em cada ensaio
 MAPAS = {"samlora_v1": {0: 9}, "samlora_v1_tta": {0: 9}}
 
 # F1 de VALIDACAO por modelo e classe (do model_metrics.html / relatorio de treino).
-# No SAMLoRA v1, a coluna "NoData" (classe 0) corresponde ao sem representacao (9).
+# No SAMLoRA de 4 bandas (treinado com o sem representacao como 0), a coluna "NoData" (classe 0) corresponde ao sem representacao (9).
 F1_VALIDACAO = {
     "samlora_v1":       {1: 0.8547, 2: 0.6714, 3: 0.4863, 4: 0.8057, 5: 0.5493,
                          6: 0.7019, 7: 0.9515, 9: 0.7304},

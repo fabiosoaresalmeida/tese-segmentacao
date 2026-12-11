@@ -1,6 +1,6 @@
 # Ocupação do solo com 5 bandas (R, G, B, NIR, nDSM)
 
-Ortomosaico `D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif` (nDSM DGT 2025, 0–40 m em 8 bits), rótulos v2 (`0_Preparacao/`).
+Ortomosaico `D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif` (nDSM DGT 2025, 0–40 m em 8 bits), rótulos de `0_Preparacao/` (sem representação = 9).
 
 | Passo | Script | Notas |
 |---|---|---|

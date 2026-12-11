@@ -4,7 +4,7 @@ r"""
 
 Compara os modelos de OCUPACAO DO SOLO treinados com tres combinacoes de bandas:
   RGB     3 bandas (R, G, B)                  pasta RGB    (esta experiencia)
-  4B      4 bandas (R, G, B, NIR)             pasta UNET   (versao 2; SAMLoRA v1)
+  4B      4 bandas (R, G, B, NIR)             pasta UNET   (SAMLoRA treinado com o sem repr. = 0)
   nDSM    5 bandas (R, G, B, NIR, nDSM)       pasta nDSM
 para os modelos treinados nas tres versoes (DeepLabV3 ResNet-50 e SAMLoRA), sem e com
 TTA, no TOTAL das 3 ortos de teste. Le so os CSV das avaliacoes (30_avaliar_ocupacao*.py).
@@ -69,7 +69,7 @@ def main():
 
     txt = ["OCUPACAO DO SOLO - COMPARACAO DAS BANDAS DE ENTRADA (total das 3 ortos de teste)",
            f"Data: {datetime.now():%Y-%m-%d %H:%M}",
-           "RGB = 3 bandas | 4B = RGB + NIR (SAMLoRA v1) | nDSM = RGB + NIR + nDSM",
+           "RGB = 3 bandas | 4B = RGB + NIR | nDSM = RGB + NIR + nDSM",
            "dif = diferenca face a 4 bandas, em pontos (negativo = pior do que 4 bandas)"]
     lin_g, lin_c = [], []
     for tta in (False, True):

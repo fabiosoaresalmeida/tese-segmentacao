@@ -5,7 +5,7 @@ r"""
 Compara os modelos de OCUPACAO DO SOLO treinados com quatro combinacoes de bandas:
   RGB     3 bandas (R, G, B)                  pasta 3_3bandas_RGB
   RGBn    4 bandas (R, G, B, nDSM)            pasta 4_4bandas_RGB_nDSM
-  4B      4 bandas (R, G, B, NIR)             pasta 1_4bandas_NIR (versao 2; SAMLoRA v1)
+  4B      4 bandas (R, G, B, NIR)             pasta 1_4bandas_NIR (SAMLoRA treinado com o sem repr. = 0)
   5B      5 bandas (R, G, B, NIR, nDSM)       pasta 2_5bandas_nDSM
 Assim separa-se o efeito do NIR (RGB -> 4B e RGBn -> 5B) do efeito do nDSM (RGB -> RGBn e
 4B -> 5B),
@@ -79,7 +79,7 @@ def main():
 
     txt = ["OCUPACAO DO SOLO - COMPARACAO DAS BANDAS DE ENTRADA (total das 3 ortos de teste)",
            f"Data: {datetime.now():%Y-%m-%d %H:%M}",
-           "RGB = 3 bandas | RGBn = RGB + nDSM | 4B = RGB + NIR (SAMLoRA v1) | 5B = RGB + NIR + nDSM",
+           "RGB = 3 bandas | RGBn = RGB + nDSM | 4B = RGB + NIR | 5B = RGB + NIR + nDSM",
            "dif = diferenca face a 4 bandas, em pontos (negativo = pior do que 4 bandas)"]
     lin_g, lin_c = [], []
     for tta in ((True, False) if INCLUIR_SEM_TTA else (True,)):

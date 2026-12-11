@@ -40,7 +40,8 @@ mesma de antes.
 ├── 3_3bandas_RGB/                      R, G, B
 │   ├── 42_Export_RViaria_rgb.py, 43_Treino_RViaria_rgb.py, README.md
 │   ├── 44_avaliar_RGB.py               4 bandas vs RGB -> 126_RViaria_RGB
-│   └── 2_Avaliacao/
+│   ├── 1_Resultados_Treino/            registos dos treinos
+│   └── 2_Avaliacao/                    corrida 20261210_012235
 ├── 4_4bandas_RGB_nDSM/                 R, G, B, nDSM (sem NIR)
 │   ├── 42_Export_RViaria_rgb_ndsm.py, 43_Treino_RViaria_rgb_ndsm.py, README.md
 │   ├── 44_avaliar_RGB_nDSM.py          4 bandas e RGB vs RGB + nDSM -> 126_RViaria_RGB_nDSM
@@ -194,6 +195,27 @@ Eixos, TOTAL das 3 ortos de teste, tolerância de 3 m:
   ferrovia. Com `RepairGeometry` antes do recorte (`recortar_linhas()` no `comum_avaliacao.py`, no 46 e nas
   avaliações das cartas 113 e 235), os valores ficam corretos. A rede viária não mudou.
   Pequenas diferenças no `centerline` entre corridas (≤ 0,002) vêm do Polygon to Centerline.
+
+### MTRE só com RGB (`3_3bandas_RGB/2_Avaliacao/*_20261210_012235.*`)
+
+Corrida do 44 com os MTRE de 4 bandas e os MTRE só com RGB (3 bandas). Eixos, TOTAL das 3 ortos de
+teste, tolerância de 3 m:
+
+| Modelo | Versão | Completeness | Correctness | Quality |
+|---|---|---|---|---|
+| MTRE rede viária (4 bandas) | bruto | 0,617 | 0,829 | 0,545 |
+| MTRE rede viária (RGB) | bruto | 0,626 | 0,838 | 0,555 |
+| MTRE rede viária (4 bandas) | pos | 0,611 | 0,835 | 0,540 |
+| MTRE rede viária (RGB) | pos | 0,620 | 0,847 | 0,552 |
+| MTRE rede viária (4 bandas) | centerline | 0,598 | 0,828 | 0,528 |
+| MTRE rede viária (RGB) | centerline | 0,617 | 0,836 | 0,546 |
+| MTRE ferrovia (4 bandas) | pos | 0,559 | 0,179 | 0,157 |
+| MTRE ferrovia (RGB) | pos | 0,601 | 0,219 | 0,191 |
+
+- Rede viária: sem o NIR, a quality é igual ou ligeiramente melhor (+1,1 a +1,8 pp), nas três
+  ortofotos e versões. O NIR não traz ganho; um ortomosaico RGB chega.
+- Ferrovia: o modelo RGB é melhor (+3,1 a +3,5 pp de quality), mas a correctness continua baixa.
+- Análise completa no README de `3_3bandas_RGB`.
 
 ## Figuras (`5_Avaliacao_Figuras/45_figuras_RViaria.py`)
 

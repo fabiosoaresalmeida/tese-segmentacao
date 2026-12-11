@@ -2,7 +2,7 @@
 r"""
 99_esperar_unet_e_avaliar.py
 
-Espera que a U-Net (versao 2) termine o treino e, a seguir, corre o
+Espera que a U-Net (2.o treino, sem representacao = 9) termine o treino e, a seguir, corre o
 30_avaliar_ocupacao.py com a opcao --cpu, ao mesmo tempo que o treino continua
 na GPU com o DeepLabV3. A avaliacao corre SEMPRE no CPU, para nunca ocupar a GPU
 (nem sequer nos minutos entre o fim da U-Net e o arranque do DeepLabV3).

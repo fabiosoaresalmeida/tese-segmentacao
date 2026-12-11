@@ -8,7 +8,7 @@ Os scripts são cópias dos da pasta `2_5bandas_nDSM/`, com as mesmas alteraçõ
 |---|---|---|---|
 | Imagem | R, G, B, NIR | R, G, B, NIR, nDSM | R, G, B |
 | Chips | `33_Training_unet\...` | `33_Training_nDSM\...` | `33_Training_RGB\chips_ocupacao_256_128` |
-| Modelos | `D:\DL\Modelos\126_ocupacao_2v` (+ SAMLoRA v1) | `D:\DL\Modelos\126_ocupacao_nDSM` | `D:\DL\Modelos\126_ocupacao_RGB` |
+| Modelos | `D:\DL\Modelos\126_ocupacao_2v` (+ SAMLoRA em `126_ocupacao_samlora`) | `D:\DL\Modelos\126_ocupacao_nDSM` | `D:\DL\Modelos\126_ocupacao_RGB` |
 | Avaliação (TTA) | `126_ocupacao_TTA` | `126_ocupacao_nDSM_TTA` | `126_ocupacao_RGB_TTA` |
 
 Tudo o resto é igual:

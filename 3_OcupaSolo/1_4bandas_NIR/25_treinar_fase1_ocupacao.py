@@ -85,7 +85,7 @@ ERROS_MEMORIA = ("out of memory", "cuda error", "cudnn", "memoryerror",
                  "not enough memory", "alloc")
 # Ordem de treino (tempos da 1.ª fase, batch 8-16: SAMLoRA ~30 h; ResNet-50 entre ~21 h e ~31 h)
 #ORDEM = ["samlora", "unet_r50", "deeplabv3_r50", "pspnet_r50"]
-ORDEM = ["unet_r50", "deeplabv3_r50", "pspnet_r50"]   # versão 2: o SAMLoRA não foi retreinado (usa-se o v1, que já aprendia o sem representação)
+ORDEM = ["unet_r50", "deeplabv3_r50", "pspnet_r50"]   # o SAMLoRA nao foi retreinado: usa-se o do 1.o treino (sem representacao = 0), que ja o aprendia
 # ==========================================================================
 
 arcpy.env.overwriteOutput = True

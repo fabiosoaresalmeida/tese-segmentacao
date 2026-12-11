@@ -24,7 +24,7 @@ Mantêm-se os chips (os mesmos 16 508, de 256 × 256 px com passo 128, nas mesma
 | DeepLabV3 ResNet-101 (`deeplab_resnet101_b8_20261127_150815`) | **12** | 7 | 0,756 |
 | SAMLoRA ViT-L (`samlora_vit_l_b8_20261128_103246`) | 34 | 33 | 0,804 |
 
-A U-Net ResNet-152 e o DeepLab pararam na época 11, por causa das oscilações da perda de validação. Para comparação: uma U-Net ResNet-152 RGB treinada com 20 épocas fixas (`126_construcoes_rgb/unet_resnet152_b8_20261120_185829`) teve F1 de validação de 0,794 e a melhor época na 17. Esse modelo não foi avaliado nas ortofotos de teste.
+A U-Net ResNet-152 e o DeepLab pararam na época 11, por causa das oscilações da perda de validação. Para comparação: uma U-Net ResNet-152 RGB treinada com 20 épocas fixas (`126_construcoes_rgb/unet_resnet152_b8_20261120_185829`) teve F1 de validação de 0,794 e a melhor época na 17. Esse modelo não foi avaliado nas ortofotos de teste; o registo do treino está em `../1_Resultados_Treino/unet_resnet152_20epocas/`.
 
 Data da avaliação: 10 de dezembro de 2026.
 
@@ -117,8 +117,8 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 | `log_avaliacao.txt` | registo da avaliação |
 
 Os valores das outras fases estão em:
-- `../../1_4bandas_NIR/Avaliacao` (A);
-- `../../2_5bandas_nDSM/Avaliacao` (B);
-- `../../6_4bandas_RGB_nDSM/Avaliacao` (E).
+- `../../1_4bandas_NIR/2_Avaliacao` (A);
+- `../../2_5bandas_nDSM/2_Avaliacao` (B);
+- `../../6_4bandas_RGB_nDSM/2_Avaliacao` (E).
 
 A tabela A × B × C × E também pode ser gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.

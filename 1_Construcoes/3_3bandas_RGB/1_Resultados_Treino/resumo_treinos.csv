@@ -1,0 +1,5 @@
+data;modelo;tipo;backbone;batch;lr;epocas_max;epocas_feitas;melhor_epoca;melhor_val_loss;val_loss_final;precision;recall;f1;duracao_h;pasta
+2026-11-27 18:26;deeplab_resnet101_b8_20261127_150815;DEEPLAB;RESNET101;8;0.0002;50;12;7;0.03899;0.04762;0.803128;0.713649;0.75575;3.3;D:\DL\Modelos\126_construcoes_rgb_e50_pa\deeplab_resnet101_b8_20261127_150815
+2026-11-28 10:32;unet_resnet50_b8_20261127_182626;UNET;RESNET50;8;0.0002;50;25;18;0.0345;0.03738;0.831404;0.74817;0.787594;16.11;D:\DL\Modelos\126_construcoes_rgb_e50_pa\unet_resnet50_b8_20261127_182626
+2026-11-29 12:14;samlora_vit_l_b8_20261128_103246;SAMLORA;VIT_L;8;0.0002;50;34;33;0.24974;0.24974;0.777114;0.832739;0.803966;25.7;D:\DL\Modelos\126_construcoes_rgb_e50_pa\samlora_vit_l_b8_20261128_103246
+2026-11-29 20:11;unet_resnet152_b8_20261129_121435;UNET;RESNET152;8;0.0002;50;12;6;0.0385;0.04205;0.819808;0.704239;0.757642;7.95;D:\DL\Modelos\126_construcoes_rgb_e50_pa\unet_resnet152_b8_20261129_121435

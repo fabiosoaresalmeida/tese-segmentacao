@@ -1,12 +1,12 @@
 COMPARACAO DE TODAS AS FASES - edificios, folha 126
-Data: 2026-12-11 11:00 | referencia: edicao | total das 3 ortos de teste | poligonos regularizados
+Data: 2026-12-11 11:07 | referencia: edicao | total das 3 ortos de teste | poligonos regularizados
 
 Fases:
-  A  RGB+NIR       20 epocas fixas                      1_4bandas_NIR/Avaliacao
-  B  RGB+NIR+nDSM  20 epocas fixas                      2_5bandas_nDSM/Avaliacao
-  C  RGB           ate 50 epocas, paragem antecipada    3_3bandas_RGB/Avaliacao
-  D  RGB+NIR+MDS   20 epocas fixas                      5_5bandas_MDS/Avaliacao
-  E  RGB+nDSM      ate 50 epocas, paragem antecipada    6_4bandas_RGB_nDSM/Avaliacao
+  A  RGB+NIR       20 epocas fixas                      1_4bandas_NIR/2_Avaliacao
+  B  RGB+NIR+nDSM  20 epocas fixas                      2_5bandas_nDSM/2_Avaliacao
+  C  RGB           ate 50 epocas, paragem antecipada    3_3bandas_RGB/2_Avaliacao
+  D  RGB+NIR+MDS   20 epocas fixas                      5_5bandas_MDS/2_Avaliacao
+  E  RGB+nDSM      ate 50 epocas, paragem antecipada    6_4bandas_RGB_nDSM/2_Avaliacao
 
 1. F1 POR OBJETO (modelo x fase)
 modelo                A RGB+NIR  B RGB+NIR+nDSM   C RGB  D RGB+NIR+MDS  E RGB+nDSM

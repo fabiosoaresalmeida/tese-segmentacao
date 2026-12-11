@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 r"""
 16_comparar_todas.py - compara TODAS as fases das construcoes (A, B, C, D, E) a partir dos CSV
-das pastas Avaliacao/ deste repositorio. Nao usa o arcpy, a GPU nem as pastas do PC: basta o
+das pastas 2_Avaliacao/ deste repositorio. Nao usa o arcpy, a GPU nem as pastas do PC: basta o
 Python com a biblioteca padrao (o matplotlib, se existir, e usado so para o grafico).
 
-  A  R, G, B, NIR                 1_4bandas_NIR/Avaliacao
-  B  R, G, B, NIR + nDSM          2_5bandas_nDSM/Avaliacao
-  C  R, G, B                      3_3bandas_RGB/Avaliacao
-  D  R, G, B, NIR + MDS           5_5bandas_MDS/Avaliacao
-  E  R, G, B + nDSM               6_4bandas_RGB_nDSM/Avaliacao
+  A  R, G, B, NIR                 1_4bandas_NIR/2_Avaliacao
+  B  R, G, B, NIR + nDSM          2_5bandas_nDSM/2_Avaliacao
+  C  R, G, B                      3_3bandas_RGB/2_Avaliacao
+  D  R, G, B, NIR + MDS           5_5bandas_MDS/2_Avaliacao
+  E  R, G, B + nDSM               6_4bandas_RGB_nDSM/2_Avaliacao
 
 Usa o TOTAL das 3 ortos de teste e a referencia REFERENCIA (edicao, por omissao). As metricas por
 objeto sao dos poligonos regularizados (produto final); F1px e kappa sao da classificacao.
@@ -44,11 +44,11 @@ RAIZ = os.path.dirname(PASTA_SCRIPT)                     # 1_Construcoes
 # ============================================================ CONFIGURACAO
 # (letra, descricao curta, pasta com os CSV, regime de treino)
 FASES = [
-    ("A", "RGB+NIR",      "1_4bandas_NIR/Avaliacao",      "20 epocas fixas"),
-    ("B", "RGB+NIR+nDSM", "2_5bandas_nDSM/Avaliacao",     "20 epocas fixas"),
-    ("C", "RGB",          "3_3bandas_RGB/Avaliacao",      "ate 50 epocas, paragem antecipada"),
-    ("D", "RGB+NIR+MDS",  "5_5bandas_MDS/Avaliacao",      "20 epocas fixas"),
-    ("E", "RGB+nDSM",     "6_4bandas_RGB_nDSM/Avaliacao", "ate 50 epocas, paragem antecipada"),
+    ("A", "RGB+NIR",      "1_4bandas_NIR/2_Avaliacao",      "20 epocas fixas"),
+    ("B", "RGB+NIR+nDSM", "2_5bandas_nDSM/2_Avaliacao",     "20 epocas fixas"),
+    ("C", "RGB",          "3_3bandas_RGB/2_Avaliacao",      "ate 50 epocas, paragem antecipada"),
+    ("D", "RGB+NIR+MDS",  "5_5bandas_MDS/2_Avaliacao",      "20 epocas fixas"),
+    ("E", "RGB+nDSM",     "6_4bandas_RGB_nDSM/2_Avaliacao", "ate 50 epocas, paragem antecipada"),
 ]
 # Modelos comparados entre fases: (inicio do nome da pasta do modelo, nome a mostrar)
 MODELOS = [

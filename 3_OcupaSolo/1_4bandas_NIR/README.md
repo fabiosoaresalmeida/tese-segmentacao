@@ -14,9 +14,9 @@ Versão de referência: ortomosaico `D:\Users\Cap_Almeida\Projeto\126\Ortomosaic
 | Versão | Data | Modelos (lote, tempo) | Paragem | Exatidão de validação |
 |---|---|---|---|---|
 | v1 (`ignore_classes [8]`, chips `23_Training`) | 03–08/11/2026 | SAMLoRA (8, 30,3 h), U-Net (8, 27,9 h; o lote 16 esgotou a memória), DeepLabV3 (16, 21,2 h), PSPNet (16, 30,6 h) | — | SAMLoRA 0,764; U-Net 0,766; DeepLabV3 0,915; PSPNet 0,896 |
-| v2 (`ignore_classes [0,8]`, chips `33_Training_unet`) | 09–13/11/2026 | U-Net (8, 54,6 h), DeepLabV3 (8, 21,6 h), PSPNet (8, 9,2 h) | U-Net na época 44, DeepLabV3 nas 50 épocas, PSPNet na época 13 | U-Net 0,707; DeepLabV3 0,791; PSPNet 0,658 |
+| v2 (`ignore_classes [0,8]`, chips `33_Training_unet`) | 09–12/11/2026 | U-Net (8, 54,6 h), DeepLabV3 (8, 21,6 h), PSPNet (8, 9,2 h) | U-Net na época 44, DeepLabV3 nas 50 épocas, PSPNet na época 13 | U-Net 0,707; DeepLabV3 0,791; PSPNet 0,658 |
 
-Da v1 só o SAMLoRA continua em uso. Na v1, a exatidão de validação das redes ResNet está inflacionada, porque o sem representação era 0 (NoData) e ficava fora das contas. Por isso não é comparável com a v2, onde é a classe 9. Em `v2/`, `treino_consola.txt` tem a saída da consola, com as perdas e a exatidão de cada época e as métricas por classe no fim.
+Da v1 só o SAMLoRA continua em uso. Na v1, a exatidão de validação das redes ResNet deve estar inflacionada: provavelmente o sem representação era 0 (NoData) e ficava fora das contas. Por isso a exatidão não é comparável com a v2, onde é a classe 9. Em `v2/`, `treino_consola.txt` tem a saída da consola, com as perdas e a exatidão de cada época e as métricas por classe no fim.
 
 Os dois 31 (`5_Avaliacao_Figuras/`) importam as funções deste 30, por isso o ficheiro tem de manter o nome e a pasta.
 

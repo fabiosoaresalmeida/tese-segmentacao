@@ -118,7 +118,7 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 
 ## Comparação com a fase C (só RGB)
 
-A diferença E − C mede o efeito do nDSM quando não há NIR. As duas fases usaram o mesmo regime de treino (até 50 épocas com paragem antecipada). Os resultados da fase C estão em `../../3_3bandas_RGB/Avaliacao`.
+A diferença E − C mede o efeito do nDSM quando não há NIR. As duas fases usaram o mesmo regime de treino (até 50 épocas com paragem antecipada). Os resultados da fase C estão em `../../3_3bandas_RGB/2_Avaliacao`.
 
 | Modelo | C (RGB) | **E (RGB+nDSM)** | E − C | Épocas C / E |
 |---|---|---|---|---|
@@ -144,4 +144,4 @@ Na U-Net R50, o caso mais limpo, o nDSM dá **+0,091 no F1 por objeto**, +0,048 
 | `metricas_por_area.csv` | deteção e cobertura por classe de área |
 | `log_avaliacao.txt` | registo da avaliação |
 
-Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/Avaliacao` e `../../2_5bandas_nDSM/Avaliacao`.
+Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/2_Avaliacao` e `../../2_5bandas_nDSM/2_Avaliacao`.

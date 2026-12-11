@@ -1,0 +1,2 @@
+data;modelo;tipo;backbone;batch;lr;epocas_max;epocas_feitas;melhor_epoca;melhor_val_loss;val_loss_final;precision;recall;f1;duracao_h;pasta
+2026-11-21 08:05;unet_resnet152_b8_20261120_185829;UNET;RESNET152;8;0.0002;20;20;17;0.03364;0.03401;0.814877;0.774623;0.794241;13.11;D:\DL\Modelos\126_construcoes_rgb\unet_resnet152_b8_20261120_185829

@@ -1,0 +1,282 @@
+[2026-10-30 00:06:24]    Start Time: Thursday, October 29, 2026 5:57:24 PM
+[2026-10-30 00:06:24]    Learning Rate - slice(2e-05, 0.0002, None)
+[2026-10-30 00:06:24]    epoch      training loss        validation loss      accuracy             Dice                 time                 
+[2026-10-30 00:06:24]    0          0.08407658338546753  0.05238298699259758  0.9822560548782349   0.4761063754558563   00:18:19             
+[2026-10-30 00:06:24]    1          0.07211215794086456  0.04319905489683151  0.9842270612716675   0.5451585650444031   00:18:15             
+[2026-10-30 00:06:24]    2          0.06579771637916565  0.04346945881843567  0.9839358329772949   0.4913419187068939   00:18:12             
+[2026-10-30 00:06:24]    3          0.07146169245243073  0.04298428073525429  0.9846099019050598   0.5128769874572754   00:18:13             
+[2026-10-30 00:06:24]    4          0.059277500957250595 0.04317751154303551  0.9837790131568909   0.5168776512145996   00:18:16             
+[2026-10-30 00:06:24]    5          0.056089505553245544 0.03866782784461975  0.9853392839431763   0.5000016093254089   00:18:17             
+[2026-10-30 00:06:24]    6          0.06251735985279083  0.03796083480119705  0.9856933355331421   0.5384125113487244   00:18:13             
+[2026-10-30 00:06:24]    7          0.061307597905397415 0.05901092663407326  0.9855538010597229   0.510797381401062    00:18:13             
+[2026-10-30 00:06:24]    8          0.04915913939476013  0.036507509648799896 0.9866763353347778   0.6102384924888611   00:18:12             
+[2026-10-30 00:06:24]    9          0.053070563822984695 0.038688816130161285 0.9859583377838135   0.5712791681289673   00:18:13             
+[2026-10-30 00:06:24]    10         0.048868414014577866 0.03444596752524376  0.9867603778839111   0.5622802972793579   00:18:14             
+[2026-10-30 00:06:24]    11         0.04578233137726784  0.038433730602264404 0.9866381287574768   0.5969703197479248   00:18:14             
+[2026-10-30 00:06:24]    12         0.04431925714015961  0.05607183277606964  0.986955463886261    0.5770837664604187   00:18:14             
+[2026-10-30 00:06:24]    13         0.05250782519578934  0.03824729472398758  0.9871111512184143   0.6032719612121582   00:18:15             
+[2026-10-30 00:06:24]    14         0.05053192004561424  0.09842915832996368  0.9871537089347839   0.6030319929122925   00:18:13             
+[2026-10-30 00:06:24]    15         0.04564094543457031  0.11784917861223221  0.987219512462616    0.5941739678382874   00:18:12             
+[2026-10-30 00:06:24]    16         0.04533018916845322  0.08296429365873337  0.9873258471488953   0.5949613451957703   00:18:13             
+[2026-10-30 00:06:24]    17         0.043575841933488846 0.11269350349903107  0.9873417019844055   0.5916206240653992   00:18:14             
+[2026-10-30 00:06:24]    18         0.047391291707754135 0.1262226402759552   0.9873562455177307   0.5862317085266113   00:18:13             
+[2026-10-30 00:06:24]    19         0.03958763927221298  0.07954569160938263  0.9874619245529175   0.5959573984146118   00:18:13             
+[2026-10-30 00:06:24]    accuracy: 9.8676e-01
+[2026-10-30 00:06:24]                 NoData         1
+precision  0.989635  0.882752
+recall     0.996736  0.701818
+f1         0.993173  0.781955
+[2026-10-30 00:06:24]    Succeeded at Friday, October 30, 2026 12:06:24 AM (Elapsed Time: 6 hours 9 minutes 0 seconds)
+[2026-10-30 00:06:24] FIM DEEPLAB RESNET101 | batch=8 | duracao=6.17 h
+[2026-10-30 00:06:24]    REGISTADO deeplab_resnet101_b8_20261029_175624 | epocas=20/20 | melhor epoca=10 | F1 validacao=0.781955
+[2026-10-30 00:06:24] INICIO UNET RESNET50 | batch=8 | epocas=20 | lr=0.0002 | saida=D:\DL\Modelos\126_original_ndsm\unet_resnet50_b8_20261030_000624
+[2026-10-30 13:21:57]    Start Time: Friday, October 30, 2026 12:06:25 AM
+[2026-10-30 13:21:57]    Learning Rate - slice(2e-05, 0.0002, None)
+[2026-10-30 13:21:57]    epoch      training loss        validation loss      accuracy             Dice                 time                 
+[2026-10-30 13:21:57]    0          0.046850766986608505 0.045901600271463394 0.984393298625946    0.4826764464378357   00:40:08             
+[2026-10-30 13:21:57]    1          0.047631435096263885 0.038614336401224136 0.9859809875488281   0.5731778144836426   00:39:45             
+[2026-10-30 13:21:57]    2          0.04277890548110008  0.038488153368234634 0.9860104918479919   0.5750029683113098   00:39:46             
+[2026-10-30 13:21:57]    3          0.05393355339765549  0.037014927715063095 0.9867984056472778   0.5999837517738342   00:39:45             
+[2026-10-30 13:21:57]    4          0.052559684962034225 0.03601612523198128  0.9867540597915649   0.6328169107437134   00:39:46             
+[2026-10-30 13:21:57]    5          0.044722024351358414 0.033596593886613846 0.9872216582298279   0.6413107514381409   00:39:44             
+[2026-10-30 13:21:57]    6          0.045246671885252    0.035620324313640594 0.9869937896728516   0.6280010342597961   00:39:44             
+[2026-10-30 13:21:57]    7          0.04048224166035652  0.033285923302173615 0.9879891872406006   0.6517404317855835   00:39:46             
+[2026-10-30 13:21:57]    8          0.0371318943798542   0.03057369776070118  0.9883830547332764   0.6467258334159851   00:39:45             
+[2026-10-30 13:21:57]    9          0.03257865831255913  0.031064029783010483 0.9881546497344971   0.6519917249679565   00:39:46             
+[2026-10-30 13:21:57]    10         0.03540445864200592  0.03115958906710148  0.9882426261901855   0.643387496471405    00:39:45             
+[2026-10-30 13:21:57]    11         0.04327300563454628  0.032180458307266235 0.9883086681365967   0.5996025800704956   00:39:48             
+[2026-10-30 13:21:57]    12         0.03689985349774361  0.029489727690815926 0.9888304471969604   0.6646051406860352   00:39:45             
+[2026-10-30 13:21:57]    13         0.03511683642864227  0.030411899089813232 0.9886519908905029   0.6767508387565613   00:39:58             
+[2026-10-30 13:21:57]    14         0.034825827926397324 0.028882242739200592 0.9890519976615906   0.673105776309967    00:40:02             
+[2026-10-30 13:21:57]    15         0.02915303222835064  0.02872592769563198  0.9890033006668091   0.6719863414764404   00:34:56             
+[2026-10-30 13:21:57]    16         0.03471556678414345  0.02856927178800106  0.989185094833374    0.6607410311698914   00:33:38             
+[2026-10-30 13:21:57]    17         0.030062507838010788 0.028049267828464508 0.989247739315033    0.674609899520874    00:38:51             
+[2026-10-30 13:21:57]    18         0.03158755972981453  0.027906715869903564 0.9892612099647522   0.6771130561828613   00:39:55             
+[2026-10-30 13:21:57]    19         0.028760459274053574 0.027747761458158493 0.9893080592155457   0.6800179481506348   00:39:49             
+[2026-10-30 13:21:57]    accuracy: 9.8931e-01
+[2026-10-30 13:21:57]                 NoData         1
+precision  0.993486  0.862534
+recall     0.995460  0.813576
+f1         0.994472  0.837340
+[2026-10-30 13:21:57]    Succeeded at Friday, October 30, 2026 1:21:57 PM (Elapsed Time: 13 hours 15 minutes 31 seconds)
+[2026-10-30 13:21:57] FIM UNET RESNET50 | batch=8 | duracao=13.26 h
+[2026-10-30 13:21:57]    REGISTADO unet_resnet50_b8_20261030_000624 | epocas=20/20 | melhor epoca=19 | F1 validacao=0.83734
+[2026-10-30 13:21:57] INICIO SAMLORA VIT_L | batch=8 | epocas=20 | lr=0.0002 | saida=D:\DL\Modelos\126_original_ndsm\samlora_vit_l_b8_20261030_132157
+[2026-10-30 13:49:39] ERRO SAMLORA VIT_L com batch=8:
+Error:
+            Tried opening image using gdal and encountered the following error
+            
+
+D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128\images\000000030899.tif: No such file or directory
+            
+            
+===================================================================
+            
+
+Tried opening image using pillow and encountered the following error
+            
+
+[Errno 2] No such file or directory: 'D:\\Users\\Cap_Almeida\\Projeto\\126\\126_Construcoes\\Training\\original1_nDSM_256_s128\\images\\000000030899.tif'
+            .Training was not successful.
+Failed to execute (TrainDeepLearningModel).
+
+Start Time: Friday, October 30, 2026 1:21:57 PM
+Learning Rate - 0.0002
+epoch      training loss        validation loss      accuracy             Dice                 time                 
+Error:
+            Tried opening image using gdal and encountered the following error
+            
+
+D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128\images\000000030899.tif: No such file or directory
+            
+            
+===================================================================
+            
+
+Tried opening image using pillow and encountered the following error
+            
+
+[Errno 2] No such file or directory: 'D:\\Users\\Cap_Almeida\\Projeto\\126\\126_Construcoes\\Training\\original1_nDSM_256_s128\\images\\000000030899.tif'
+            .Training was not successful.
+Failed script Train Deep Learning Model...
+Failed to execute (TrainDeepLearningModel).
+Failed at Friday, October 30, 2026 1:49:39 PM (Elapsed Time: 27 minutes 41 seconds)
+Traceback (most recent call last):
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 243, in main
+    arcpy.env.overwriteOutput = True
+    
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 203, in treinar_com_tentativas
+    backbone_model=backbone, validation_percentage=VALIDACAO_PCT,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 180, in treinar
+    # ------------------------------------------------------------------ concluidos
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        concluidas, incompletas = [], []
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\ia\Functions.py", line 10096, in TrainDeepLearningModel
+    return Wrapper(
+        in_folder,
+    ...<17 lines>...
+        tensorboard,
+    )
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\sa\Utils.py", line 44, in swapper
+    result = wrapper(*args, **kwargs)
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\ia\Functions.py", line 10073, in Wrapper
+    result = arcpy.gp.TrainDeepLearningModel_ia(
+        in_folder,
+    ...<17 lines>...
+        tensorboard,
+    )
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\geoprocessing\_base.py", line 533, in <lambda>
+    return lambda *args: val(*gp_fixargs(args, True))
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+arcgisscripting.ExecuteError: Error:
+            Tried opening image using gdal and encountered the following error
+            
+
+D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128\images\000000030899.tif: No such file or directory
+            
+            
+===================================================================
+            
+
+Tried opening image using pillow and encountered the following error
+            
+
+[Errno 2] No such file or directory: 'D:\\Users\\Cap_Almeida\\Projeto\\126\\126_Construcoes\\Training\\original1_nDSM_256_s128\\images\\000000030899.tif'
+            .Training was not successful.
+Failed to execute (TrainDeepLearningModel).
+
+
+[2026-10-30 13:49:39] INICIO UNET RESNET152 | batch=8 | epocas=20 | lr=0.0002 | saida=D:\DL\Modelos\126_original_ndsm\unet_resnet152_b8_20261030_134939
+[2026-10-30 13:49:41] ERRO UNET RESNET152 com batch=8:
+Error:Invalid input path. 
+Could not find the path specified 
+'D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128' 
+Please ensure that the input path is correct.
+
+if you are using windows style paths please ensure you have specified paths with raw modifier. for example path=r'{path}'.Training was not successful.
+Failed to execute (TrainDeepLearningModel).
+
+Start Time: Friday, October 30, 2026 1:49:40 PM
+Error:Invalid input path. 
+Could not find the path specified 
+'D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128' 
+Please ensure that the input path is correct.
+
+if you are using windows style paths please ensure you have specified paths with raw modifier. for example path=r'{path}'.Training was not successful.
+Failed script Train Deep Learning Model...
+Failed to execute (TrainDeepLearningModel).
+Failed at Friday, October 30, 2026 1:49:41 PM (Elapsed Time: 1.39 seconds)
+Traceback (most recent call last):
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 243, in main
+    arcpy.env.overwriteOutput = True
+    
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 203, in treinar_com_tentativas
+    backbone_model=backbone, validation_percentage=VALIDACAO_PCT,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py", line 180, in treinar
+    # ------------------------------------------------------------------ concluidos
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        concluidas, incompletas = [], []
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\ia\Functions.py", line 10096, in TrainDeepLearningModel
+    return Wrapper(
+        in_folder,
+    ...<17 lines>...
+        tensorboard,
+    )
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\sa\Utils.py", line 44, in swapper
+    result = wrapper(*args, **kwargs)
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\ia\Functions.py", line 10073, in Wrapper
+    result = arcpy.gp.TrainDeepLearningModel_ia(
+        in_folder,
+    ...<17 lines>...
+        tensorboard,
+    )
+  File "C:\Program Files\ArcGIS\Pro\Resources\ArcPy\arcpy\geoprocessing\_base.py", line 533, in <lambda>
+    return lambda *args: val(*gp_fixargs(args, True))
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+arcgisscripting.ExecuteError: Error:Invalid input path. 
+Could not find the path specified 
+'D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128' 
+Please ensure that the input path is correct.
+
+if you are using windows style paths please ensure you have specified paths with raw modifier. for example path=r'{path}'.Training was not successful.
+Failed to execute (TrainDeepLearningModel).
+
+
+[2026-10-30 13:49:41] Sessao terminada
+[2026-10-30 15:18:30] ============================================================
+[2026-10-30 15:18:30] Sessao iniciada | modo_teste=False | saltar_concluidos=True | chips=D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128
+[2026-10-30 15:18:30]    SALTADA DEEPLAB RESNET101: ja concluida em deeplab_resnet101_b8_20261029_175624
+[2026-10-30 15:18:30]    SALTADA UNET RESNET50: ja concluida em unet_resnet50_b8_20261030_000624
+[2026-10-30 15:18:30]    SAMLORA VIT_L | batches=[8, 4, 2] | lr=0.0002 | epocas=20 | args='class_balancing True'
+[2026-10-30 15:18:30]    UNET RESNET152 | batches=[8, 4] | lr=0.0002 | epocas=20 | args='class_balancing True;mixup False;focal_loss False;chip_size 256'
+[2026-10-30 15:18:30] INICIO SAMLORA VIT_L | batch=8 | epocas=20 | lr=0.0002 | saida=D:\DL\Modelos\126_original_ndsm\samlora_vit_l_b8_20261030_151830
+[2026-10-31 07:12:15]    Start Time: Friday, October 30, 2026 3:20:12 PM
+[2026-10-31 07:12:15]    Learning Rate - 0.0002
+[2026-10-31 07:12:15]    epoch      training loss        validation loss      accuracy             Dice                 time                 
+[2026-10-31 07:12:15]    0          0.5232194662094116   0.3805794417858124   0.9790229201316833   0.5598723292350769   00:48:21             
+[2026-10-31 07:12:15]    1          0.5041627287864685   0.3333609700202942   0.9832966327667236   0.61066073179245     00:46:56             
+[2026-10-31 07:12:15]    2          0.4735284149646759   0.32152509689331055  0.9830256700515747   0.6249279379844666   00:46:57             
+[2026-10-31 07:12:15]    3          0.48395872116088867  0.3219083547592163   0.9834045767784119   0.6227759718894958   00:46:54             
+[2026-10-31 07:12:15]    4          0.4817022979259491   0.32221129536628723  0.9831032752990723   0.6227244138717651   00:46:53             
+[2026-10-31 07:12:15]    5          0.4812508523464203   0.31718572974205017  0.9840704798698425   0.6271376609802246   00:46:53             
+[2026-10-31 07:12:15]    6          0.48312142491340637  0.30600705742836     0.9843864440917969   0.6415778994560242   00:46:53             
+[2026-10-31 07:12:15]    7          0.4782812297344208   0.30323365330696106  0.9850754737854004   0.6443788409233093   00:46:54             
+[2026-10-31 07:12:15]    8          0.4604625701904297   0.29771655797958374  0.984782874584198    0.6508616209030151   00:46:54             
+[2026-10-31 07:12:15]    9          0.4677603840827942   0.2908906936645508   0.9856393337249756   0.6582657694816589   00:46:55             
+[2026-10-31 07:12:15]    10         0.45049065351486206  0.2927395701408386   0.9849163293838501   0.6566109657287598   00:46:54             
+[2026-10-31 07:12:15]    11         0.4413281977176666   0.2843858301639557   0.985356867313385    0.666343092918396    00:46:53             
+[2026-10-31 07:12:15]    12         0.447669118642807    0.2807759940624237   0.9855830669403076   0.6703779697418213   00:46:55             
+[2026-10-31 07:12:15]    13         0.46420642733573914  0.28227052092552185  0.9858695864677429   0.6688143610954285   00:46:55             
+[2026-10-31 07:12:15]    14         0.46101558208465576  0.272714227437973    0.9867637753486633   0.6794878244400024   00:46:54             
+[2026-10-31 07:12:15]    15         0.4389464557170868   0.27259019017219543  0.9865124821662903   0.6796789169311523   00:46:56             
+[2026-10-31 07:12:15]    16         0.4665083587169647   0.27048179507255554  0.9865825772285461   0.681847333908081    00:46:55             
+[2026-10-31 07:12:15]    17         0.43535205721855164  0.26813796162605286  0.9867991209030151   0.684540331363678    00:46:56             
+[2026-10-31 07:12:15]    18         0.43989279866218567  0.2674905061721802   0.9868492484092712   0.6855095624923706   00:46:54             
+[2026-10-31 07:12:15]    19         0.44740545749664307  0.26780036091804504  0.9868339896202087   0.6850817203521729   00:46:55             
+[2026-10-31 07:12:15]    accuracy: 9.8685e-01
+[2026-10-31 07:12:15]                 NoData         1
+precision  0.993666  0.797499
+recall     0.992717  0.819257
+f1         0.993191  0.808232
+[2026-10-31 07:12:15]    Succeeded at Saturday, October 31, 2026 7:12:15 AM (Elapsed Time: 15 hours 52 minutes 2 seconds)
+[2026-10-31 07:12:15] FIM SAMLORA VIT_L | batch=8 | duracao=15.90 h
+[2026-10-31 07:12:15]    REGISTADO samlora_vit_l_b8_20261030_151830 | epocas=20/20 | melhor epoca=18 | F1 validacao=0.808232
+[2026-10-31 07:12:15] INICIO UNET RESNET152 | batch=8 | epocas=20 | lr=0.0002 | saida=D:\DL\Modelos\126_original_ndsm\unet_resnet152_b8_20261031_071215
+[2026-10-31 21:13:22]    Start Time: Saturday, October 31, 2026 7:12:15 AM
+[2026-10-31 21:13:22]    Learning Rate - slice(2e-05, 0.0002, None)
+[2026-10-31 21:13:22]    epoch      training loss        validation loss      accuracy             Dice                 time                 
+[2026-10-31 21:13:22]    0          0.05430983379483223  0.04756426438689232  0.9839789271354675   0.4735298752784729   00:41:49             
+[2026-10-31 21:13:22]    1          0.047943904995918274 0.03973424434661865  0.9857457280158997   0.5563104152679443   00:41:24             
+[2026-10-31 21:13:22]    2          0.06515347957611084  0.04268912598490715  0.9852492213249207   0.6060146689414978   00:41:26             
+[2026-10-31 21:13:22]    3          0.03563389554619789  0.036119598895311356 0.9870226383209229   0.5958445072174072   00:41:26             
+[2026-10-31 21:13:22]    4          0.05007108673453331  0.03696439042687416  0.9866130948066711   0.6181200742721558   00:41:25             
+[2026-10-31 21:13:22]    5          0.04778971150517464  0.03810254484415054  0.9860897660255432   0.6189836263656616   00:41:26             
+[2026-10-31 21:13:22]    6          0.04232088103890419  0.033174000680446625 0.9877655506134033   0.6291541457176208   00:41:28             
+[2026-10-31 21:13:22]    7          0.03978294879198074  0.03268317133188248  0.9876418113708496   0.6323031783103943   00:41:26             
+[2026-10-31 21:13:22]    8          0.03725288808345795  0.032765813171863556 0.9879088997840881   0.6611865162849426   00:41:25             
+[2026-10-31 21:13:22]    9          0.036298010498285294 0.03168715536594391  0.988146185874939    0.6730514764785767   00:41:25             
+[2026-10-31 21:13:22]    10         0.034193944185972214 0.03034219518303871  0.9886008501052856   0.6418395042419434   00:41:27             
+[2026-10-31 21:13:22]    11         0.03669241815805435  0.030614415183663368 0.9884766340255737   0.6484716534614563   00:41:27             
+[2026-10-31 21:13:22]    12         0.032123737037181854 0.030332466587424278 0.9884981513023376   0.663590133190155    00:41:27             
+[2026-10-31 21:13:22]    13         0.039286356419324875 0.03234865888953209  0.9878441691398621   0.6787750720977783   00:41:28             
+[2026-10-31 21:13:22]    14         0.032305385917425156 0.031345538794994354 0.9881199598312378   0.6783193349838257   00:41:29             
+[2026-10-31 21:13:22]    15         0.033784255385398865 0.03045368567109108  0.9890341758728027   0.6625875234603882   00:41:28             
+[2026-10-31 21:13:22]    16         0.034745268523693085 0.0290664155036211   0.988858699798584    0.6673393845558167   00:41:27             
+[2026-10-31 21:13:22]    17         0.032863110303878784 0.028407398611307144 0.989178478717804    0.6760044693946838   00:41:27             
+[2026-10-31 21:13:22]    18         0.030215144157409668 0.028269153088331223 0.9891730546951294   0.6753368377685547   00:41:27             
+[2026-10-31 21:13:22]    19         0.03218524158000946  0.02817016839981079  0.9892089366912842   0.6763938069343567   00:41:27             
+[2026-10-31 21:13:22]    accuracy: 9.8921e-01
+[2026-10-31 21:13:22]                 NoData         1
+precision  0.993303  0.863956
+recall     0.995544  0.808285
+f1         0.994422  0.835194
+[2026-10-31 21:13:22]    Succeeded at Saturday, October 31, 2026 9:13:22 PM (Elapsed Time: 14 hours 1 minutes 6 seconds)
+[2026-10-31 21:13:22] FIM UNET RESNET152 | batch=8 | duracao=14.02 h
+[2026-10-31 21:13:22]    REGISTADO unet_resnet152_b8_20261031_071215 | epocas=20/20 | melhor epoca=19 | F1 validacao=0.835194
+[2026-10-31 21:13:22] Sessao terminada

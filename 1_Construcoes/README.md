@@ -204,4 +204,10 @@ Os scripts de treino e avaliação das fases A e C têm um `MODO_TESTE` para uma
 
 ## Dados
 
-Os dados (ortofotografia, vetores e MDS/MDT LiDAR da DGT, de 2024) não estão incluídos no repositório. A ortofotografia e os vetores são de anos diferentes do LiDAR.
+| Dados | Data |
+|---|---|
+| Ortofotografia | voo de maio de 2015 (aerotriangulação de 2018) |
+| Vetores de edifícios (edição e restituição) | 2018 |
+| MDS e MDT LiDAR (DGT) | 2024 |
+
+Os dados não estão incluídos no repositório. A origem e o processamento da ortofotografia estão descritos no README da pasta `0_Ortomosaico`. Como as três fontes têm datas diferentes, alguns edifícios construídos ou demolidos entre 2015 e 2024 podem aparecer numa fonte e não noutra. Por exemplo, um edifício novo pode estar no nDSM e não estar na ortofotografia.

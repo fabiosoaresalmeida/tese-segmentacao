@@ -63,6 +63,22 @@ O ortomosaico com o nDSM (fase C) foi criado diretamente no ArcGIS Pro, sem scri
    | `penalizacao` | Cada ortofoto interior soma `PESO_MARGEM` (0,1) à pontuação | Favorecer áreas de teste na periferia, com menos vizinhas de treino |
    | `desempate` | A margem só decide entre combinações com a mesma pontuação | Usar apenas a proporção de edifícios e a representatividade |
 
+## Origem dos dados
+
+| Dados | Data | Origem |
+|---|---|---|
+| Ortofotografia | voo de maio de 2015 (aerotriangulação de 2018) | voo do bloco da Régua |
+| Vetores de edifícios | 2018 | edição cartográfica e restituição fotogramétrica |
+| MDS e MDT (LiDAR) | 2024 | DGT |
+
+### Voo e aerotriangulação
+
+O ortofoto da folha 126 foi produzido a partir do voo do bloco da Régua, executado entre 17 e 23 de maio de 2015 com uma câmara digital de grande formato UltraCam Xp WA. O bloco tem 366 fotografias em 16 fiadas, voadas na direção este-oeste em sentidos alternados, e divide-se em dois sub-blocos (B1 e B2) voados em dias diferentes, com fiadas desfasadas cerca de 2,6 km entre si.
+
+A aerotriangulação foi calculada em março de 2018 com o programa MATCH-AT (Trimble Inpho 8.0). O programa mediu automaticamente pontos de ligação numa pirâmide de imagens, do nível mais grosseiro até à resolução total, e ajustou o bloco por feixes perspetivos. No ajustamento final, as observações GNSS e IMU de bordo foram desativadas e o bloco ficou apoiado apenas em pontos de apoio no terreno. As coordenadas resultantes estão no sistema Hayford-Gauss militar, Datum Lisboa.
+
+Entre o voo (2015), os vetores (2018) e o LiDAR (2024) passaram vários anos, por isso podem existir edifícios construídos ou demolidos que aparecem numa fonte e não noutra.
+
 ## Características dos dados
 
 | Propriedade | Valor |
@@ -106,4 +122,4 @@ O script 02 lê o mosaico por blocos, para não carregar em memória os cerca de
 
 ## Dados
 
-As ortofotografias, os vetores e os dados LiDAR (MDS e MDT da DGT, 2024) não estão incluídos no repositório.
+As ortofotografias (voo de 2015), os vetores (2018) e os dados LiDAR (MDS e MDT da DGT, 2024) não estão incluídos no repositório.

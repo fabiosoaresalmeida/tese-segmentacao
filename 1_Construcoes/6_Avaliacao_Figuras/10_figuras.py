@@ -4,7 +4,7 @@ r"""
 
 Gera as figuras de comparacao visual a partir dos resultados da avaliacao
 (ortos de teste, referencias rasterizadas, classificacoes e poligonos regularizados),
-para a fase A (sem nDSM) e a fase B (com nDSM), cada uma na sua pasta de avaliacao.
+para a fase A (sem nDSM) e a fase C (com nDSM), cada uma na sua pasta de avaliacao.
 
 Figura 1 - comparacao de modelos (uma figura por recorte):
    uma linha por modelo, com duas colunas:
@@ -14,9 +14,9 @@ Figura 1 - comparacao de modelos (uma figura por recorte):
          de cinzento: verde = correto (TP), vermelho = falso positivo (FP),
          azul = omitido (FN).
 
-Figura 2 - fase A vs fase B (uma figura por modelo, com todos os recortes):
+Figura 2 - fase A vs fase C (uma figura por modelo, com todos os recortes):
    uma linha por recorte, com quatro colunas:
-     ortofotografia com a referencia | nDSM | mapa de erros fase A | mapa de erros fase B
+     ortofotografia com a referencia | nDSM | mapa de erros fase A | mapa de erros fase C
 
 Os recortes podem ser indicados por coordenadas (centro e lado, em metros) ou
 escolhidos automaticamente (a janela com mais area edificada na referencia).
@@ -66,17 +66,17 @@ FIG1_MELHORES = {                                           # lista vazia = nao 
 }
 ARQUITETURAS = [("U-Net", "unet"), ("DeepLabV3", "deeplab"), ("SAMLoRA", "samlora")]
 
-# Figura 2 (fase A vs fase B): (grupo A, grupo B, inicio do nome do modelo)
+# Figura 2 (fase A vs fase C): (grupo A, grupo B, inicio do nome do modelo)
 FIG2_PARES = []
 # True = gera a figura 2 para TODOS os modelos que existam nos dois grupos de FIG2_GRUPOS
 FIG2_TODOS  = True
 FIG2_GRUPOS = ("faseA_4bandas", "faseB_ndsm")
-BANDA_NDSM = 5            # banda do nDSM no ortomosaico da fase B
+BANDA_NDSM = 5            # banda do nDSM no ortomosaico da fase C
 NDSM_MAX_M = 40           # altura correspondente ao valor 255 (para a legenda)
 
 DPI = 300
 ESCALA_M = 20             # comprimento da barra de escala (m)
-NOMES_GRUPOS = {"faseA_4bandas": "Sem nDSM (fase A)", "faseB_ndsm": "Com nDSM (fase B)"}
+NOMES_GRUPOS = {"faseA_4bandas": "Sem nDSM (fase A)", "faseB_ndsm": "Com nDSM (fase C)"}
 # ============================================================
 
 COR_REF, COR_PRED = "#FFD400", "#FF2A2A"
@@ -302,7 +302,7 @@ def figura2(recs, grupo_a, grupo_b, prefixo):
             barra_escala(a, da["cs"], n)
             limpar(a)
     for j, t in enumerate(("Ortofotografia e referência", f"nDSM (0–{NDSM_MAX_M} m)",
-                           "Erros - sem nDSM (fase A)", "Erros - com nDSM (fase B)")):
+                           "Erros - sem nDSM (fase A)", "Erros - com nDSM (fase C)")):
         axs[0][j].set_title(t, fontsize=11)
     fig.suptitle(f"{nome_modelo(mod_a)}: efeito do nDSM", fontsize=13)
     legenda(fig, com_contornos=False)
@@ -329,7 +329,7 @@ def main():
                         key=lambda p: ORDEM.index(p) if p in ORDEM else len(ORDEM))
         pares += [(ga, gb, p) for p in comuns if (ga, gb, p) not in pares]
     for ga, gb, pref in pares:
-        print(f"Figura 2 - fase A vs fase B ({pref})")
+        print(f"Figura 2 - fase A vs fase C ({pref})")
         figura2(recs, ga, gb, pref)
     print("Concluido.")
 

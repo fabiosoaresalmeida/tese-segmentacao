@@ -82,7 +82,7 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
    - **Edifícios pequenos:** abaixo de 50 m², só 5–33 % são detetados com IoU ≥ 0,5.
    - **Por ortofoto:** a urbana (126-I-3) é a mais fácil, com F1 até 0,620; a dispersa (126-IV-1) é a mais difícil, com 0,42–0,57.
 
-   Foi por estas limitações que se testou o nDSM na fase B (`../../2_5bandas_nDSM/2_Avaliacao`).
+   Foi por estas limitações que se testou o nDSM na fase C (`../../3_5bandas_nDSM/2_Avaliacao`).
 
 ## Ficheiros
 

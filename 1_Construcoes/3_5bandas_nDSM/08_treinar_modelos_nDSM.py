@@ -4,7 +4,7 @@ r"""
 
 Treino sequencial dos modelos de segmentacao de edificios (U-Net, DeepLabV3 e
 SAMLoRA), com os chips do 07_exportar_chips_nDSM.py (vetores na posicao original).
-Fase B: ortomosaico com 5 bandas (R, G, B, NIR, nDSM). Os pesos da banda do nDSM
+Fase C: ortomosaico com 5 bandas (R, G, B, NIR, nDSM). Os pesos da banda do nDSM
 sao inicializados sem pre-treino (os codificadores pre-treinados so conhecem RGB).
 
 Na lista EXPERIENCIAS escolhe-se o que treinar (ATIVO = True/False) e, para cada
@@ -28,7 +28,7 @@ Funcionalidades:
       <modelo>\mensagens.txt  as mensagens completas da ferramenta
 
 Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro FECHADO):
-    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\08_treinar_modelos_nDSM.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\3_5bandas_nDSM\08_treinar_modelos_nDSM.py"
 
 ANTES DE CORRER:
   - "CUDA - Sysmem Fallback Policy" = "Prefer No Sysmem Fallback" (Painel NVIDIA)

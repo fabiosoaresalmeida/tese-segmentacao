@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
-14_comparar_MDS.py - compara a fase D (4 bandas + MDS em 8 bits) com as fases A e B para a
-U-Net ResNet-50 (o unico modelo da fase D), a partir dos CSV ja produzidos pelo 09
+14_comparar_MDS.py - compara a fase B (4 bandas + MDS em 8 bits) com as fases A e C para a
+U-Net ResNet-50 (o unico modelo da fase B), a partir dos CSV ja produzidos pelo 09
 (nao usa o arcpy nem a GPU):
 
   A  ortomosaico com 4 bandas (R, G, B, NIR)       AVAL_A
@@ -12,10 +12,10 @@ Usa o TOTAL das 3 ortos de teste, a referencia REFERENCIA e os poligonos regular
 (produto final); o F1 e o kappa da classificacao tambem sao mostrados.
 
 Saidas em AVAL_MDS:
-  comparacao_fases_ABD.txt   tabela para ler (e para a tese), com as diferencas B - A e D - A
-  comparacao_fases_ABD.csv   os mesmos valores, para o Excel (separador ;)
+  comparacao_fases_ABC.txt   tabela para ler (e para a tese), com as diferencas C - A e B - A
+  comparacao_fases_ABC.csv   os mesmos valores, para o Excel (separador ;)
 
-Le as pastas do comum_MDS.py (em ..\4_5bandas_MDS).
+Le as pastas do comum_MDS.py (em ..\2_5bandas_MDS).
 
 Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 14_comparar_MDS.py
@@ -26,14 +26,14 @@ import sys
 import csv
 from datetime import datetime
 
-# o comum_MDS.py esta na pasta da fase D (..\4_5bandas_MDS)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "4_5bandas_MDS"))
+# o comum_MDS.py esta na pasta da fase B (..\2_5bandas_MDS)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "2_5bandas_MDS"))
 import comum_MDS as C  # noqa: E402
 
 REFERENCIA = sys.argv[1] if len(sys.argv) > 1 else "edicao"
 FASES = [("A", "4 bandas (RGB+NIR)", C.AVAL_A),
-         ("B", "4 bandas + nDSM", C.AVAL_B),
-         ("D", "4 bandas + MDS", C.AVAL_MDS)]
+         ("B", "4 bandas + MDS", C.AVAL_MDS),
+         ("C", "4 bandas + nDSM", C.AVAL_B)]
 NOMES = {"DEEPLAB": "DeepLabV3", "UNET": "U-Net", "SAMLORA": "SAMLoRA"}
 
 # metricas: (chave, ficheiro, coluna, produto/etapa, legenda, casas decimais)
@@ -108,8 +108,8 @@ def main():
                 f"{fmt(v, m[5]):>{w}s}" for v, m, w in zip(vals, METRICAS, larg)))
             csv_linhas.append([rot, fase, usados.get((pref, fase), "")] +
                               ["" if v is None else v for v in vals])
-        # diferencas: efeito do nDSM (B - A), do MDS (D - A) e do nDSM em relacao ao MDS (B - D)
-        for rotulo, f1, f2 in (("B - A (nDSM)", "B", "A"), ("D - A (MDS)", "D", "A"), ("B - D (nDSM vs MDS)", "B", "D")):
+        # diferencas: efeito do nDSM (C - A), do MDS (B - A) e do nDSM em relacao ao MDS (C - B)
+        for rotulo, f1, f2 in (("C - A (nDSM)", "C", "A"), ("B - A (MDS)", "B", "A"), ("C - B (nDSM vs MDS)", "C", "B")):
             difs = [None if dados[(pref, f1, k)] is None or dados[(pref, f2, k)] is None
                     else dados[(pref, f1, k)] - dados[(pref, f2, k)] for k in chaves]
             linhas.append(f"{'':22s} {'':4s} " + " ".join(
@@ -118,7 +118,7 @@ def main():
         linhas.append("")
     linhas.append("Metricas:")
     linhas += [f"  {k:6s} {leg}" for k, _, _, _, leg, _ in METRICAS]
-    linhas.append("B - A: ganho do nDSM; D - A: ganho do MDS (8 bits, 4,15 m por nivel); B - D: vantagem do nDSM sobre o MDS.")
+    linhas.append("C - A: ganho do nDSM; B - A: ganho do MDS (8 bits, 4,15 m por nivel); C - B: vantagem do nDSM sobre o MDS.")
     linhas.append("Nas distancias (desl, dcont) e nas fusoes, valores negativos nas diferencas sao melhorias.")
     linhas.append("")
     linhas.append("Modelos usados:")
@@ -129,9 +129,9 @@ def main():
     print(texto)
     os.makedirs(C.AVAL_MDS, exist_ok=True)
     suf = "" if REFERENCIA == "edicao" else f"_{REFERENCIA}"
-    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABD{suf}.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABC{suf}.txt"), "w", encoding="utf-8") as f:
         f.write(texto + "\n")
-    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABD{suf}.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABC{suf}.csv"), "w", newline="", encoding="utf-8") as f:
         csv.writer(f, delimiter=";").writerows(csv_linhas)
     print(f"\nGravado em {C.AVAL_MDS}")
 

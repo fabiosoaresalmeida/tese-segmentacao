@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 13_comparar_fases.py - compara as tres fases das construcoes para os quatro modelos da
-fase B, a partir dos CSV ja produzidos pelo 09 (nao usa o arcpy nem a GPU):
+fase C, a partir dos CSV ja produzidos pelo 09 (nao usa o arcpy nem a GPU):
 
   A  ortomosaico com 4 bandas (R, G, B, NIR)       AVAL_A
   B  4 bandas + nDSM (5 bandas)                    AVAL_B
@@ -11,10 +11,10 @@ Usa o TOTAL das 3 ortos de teste, a referencia REFERENCIA e os poligonos regular
 (produto final); o F1 e o kappa da classificacao tambem sao mostrados.
 
 Saidas em AVAL_RGB:
-  comparacao_fases_ABC.txt   tabela para ler (e para a tese), com as diferencas C - A e B - C
-  comparacao_fases_ABC.csv   os mesmos valores, para o Excel (separador ;)
+  comparacao_fases_ACD.txt   tabela para ler (e para a tese), com as diferencas D - A e C - D
+  comparacao_fases_ACD.csv   os mesmos valores, para o Excel (separador ;)
 
-Le as pastas do comum_RGB.py (em ..\3_3bandas_RGB).
+Le as pastas do comum_RGB.py (em ..\4_3bandas_RGB).
 
 Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 13_comparar_fases.py
@@ -25,14 +25,14 @@ import sys
 import csv
 from datetime import datetime
 
-# o comum_RGB.py esta na pasta da fase C (..\3_3bandas_RGB)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "3_3bandas_RGB"))
+# o comum_RGB.py esta na pasta da fase D (..\4_3bandas_RGB)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "4_3bandas_RGB"))
 import comum_RGB as C  # noqa: E402
 
 REFERENCIA = sys.argv[1] if len(sys.argv) > 1 else "edicao"
 FASES = [("A", "4 bandas (RGB+NIR)", C.AVAL_A),
-         ("B", "4 bandas + nDSM", C.AVAL_B),
-         ("C", "RGB", C.AVAL_RGB)]
+         ("C", "4 bandas + nDSM", C.AVAL_B),
+         ("D", "RGB", C.AVAL_RGB)]
 NOMES = {"DEEPLAB": "DeepLabV3", "UNET": "U-Net", "SAMLORA": "SAMLoRA"}
 
 # metricas: (chave, ficheiro, coluna, produto/etapa, legenda, casas decimais)
@@ -107,8 +107,8 @@ def main():
                 f"{fmt(v, m[5]):>{w}s}" for v, m, w in zip(vals, METRICAS, larg)))
             csv_linhas.append([rot, fase, usados.get((pref, fase), "")] +
                               ["" if v is None else v for v in vals])
-        # diferencas: efeito do NIR (A - C) e do nDSM (B - A)
-        for rotulo, f1, f2 in (("A - C (NIR)", "A", "C"), ("B - A (nDSM)", "B", "A")):
+        # diferencas: efeito do NIR (A - D) e do nDSM (C - A)
+        for rotulo, f1, f2 in (("A - D (NIR)", "A", "D"), ("C - A (nDSM)", "C", "A")):
             difs = [None if dados[(pref, f1, k)] is None or dados[(pref, f2, k)] is None
                     else dados[(pref, f1, k)] - dados[(pref, f2, k)] for k in chaves]
             linhas.append(f"{'':22s} {'':4s} " + " ".join(
@@ -117,7 +117,7 @@ def main():
         linhas.append("")
     linhas.append("Metricas:")
     linhas += [f"  {k:6s} {leg}" for k, _, _, _, leg, _ in METRICAS]
-    linhas.append("A - C: ganho do NIR em relacao ao RGB; B - A: ganho do nDSM em relacao as 4 bandas.")
+    linhas.append("A - D: ganho do NIR em relacao ao RGB; C - A: ganho do nDSM em relacao as 4 bandas.")
     linhas.append("Nas distancias (desl, dcont) e nas fusoes, valores negativos nas diferencas sao melhorias.")
     linhas.append("")
     linhas.append("Modelos usados:")
@@ -128,9 +128,9 @@ def main():
     print(texto)
     os.makedirs(C.AVAL_RGB, exist_ok=True)
     suf = "" if REFERENCIA == "edicao" else f"_{REFERENCIA}"
-    with open(os.path.join(C.AVAL_RGB, f"comparacao_fases_ABC{suf}.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_RGB, f"comparacao_fases_ACD{suf}.txt"), "w", encoding="utf-8") as f:
         f.write(texto + "\n")
-    with open(os.path.join(C.AVAL_RGB, f"comparacao_fases_ABC{suf}.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_RGB, f"comparacao_fases_ACD{suf}.csv"), "w", newline="", encoding="utf-8") as f:
         csv.writer(f, delimiter=";").writerows(csv_linhas)
     print(f"\nGravado em {C.AVAL_RGB}")
 

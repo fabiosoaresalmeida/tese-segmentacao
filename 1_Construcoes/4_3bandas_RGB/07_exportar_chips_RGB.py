@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
 r"""
-07_exportar_chips_RGB.py  (ArcGIS Pro 3.6) - FASE C (so RGB)
+07_exportar_chips_RGB.py  (ArcGIS Pro 3.6) - FASE D (so RGB)
 
 1. Cria o ortomosaico RGB (bandas 1, 2 e 3 do 126.tif, 8 bits, mesma grelha, pixel e
    sistema de coordenadas), se ainda nao existir.
 2. Exporta os chips de treino RGB com o 07_exportar_chips.py ORIGINAL, mudando so o
    ortomosaico e a pasta de saida: edificios de treino, mascara, zona de teste, campo
-   de classe, 256 px, passo 128, 0,5 m - iguais as fases A e B.
+   de classe, 256 px, passo 128, 0,5 m - iguais as fases A e C.
 
 Se o ortomosaico RGB ou os chips ja existirem (por exemplo, da experiencia 6_RGB_vs_NIR),
 sao reutilizados e verificados.
 
-Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\3_3bandas_RGB:
+Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\4_3bandas_RGB:
     python 07_exportar_chips_RGB.py
 """
 import os

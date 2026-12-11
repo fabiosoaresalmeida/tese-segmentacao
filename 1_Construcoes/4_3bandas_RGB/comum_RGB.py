@@ -1,18 +1,18 @@
 # -*- coding: utf-8 -*-
 r"""
-comum_RGB.py - configuracao partilhada da FASE C (so R, G, B) das construcoes.
+comum_RGB.py - configuracao partilhada da FASE D (so R, G, B) das construcoes.
 
-Fase C: os MESMOS quatro modelos da fase B (U-Net ResNet-50 e ResNet-152, DeepLabV3
+Fase D: os MESMOS quatro modelos da fase C (U-Net ResNet-50 e ResNet-152, DeepLabV3
 ResNet-101, SAMLoRA ViT-L), com as mesmas regras de treino (batch 8, LR fixo 2e-4, 10 %
 de validacao, codificador congelado, class_balancing, chips 256 px com passo 128), mas so
 com as bandas R, G e B do ortomosaico. O numero de epocas e a paragem antecipada sao
 definidos em EPOCAS e PARAGEM (ver abaixo).
 
-Os scripts da fase C NAO alteram os originais: importam o 07, o 08 e o 09 desta pasta,
+Os scripts da fase D NAO alteram os originais: importam o 07, o 08 e o 09 desta pasta,
 mudam so a configuracao (ortomosaico, pastas, lista de modelos) e chamam o main() de cada
-um. Assim os chips, o treino e as metricas sao exatamente os das fases A e B.
+um. Assim os chips, o treino e as metricas sao exatamente os das fases A e C.
 
-Ordem (na pasta 1_Construcoes\3_3bandas_RGB):
+Ordem (na pasta 1_Construcoes\4_3bandas_RGB):
     python 07_exportar_chips_RGB.py    ortomosaico RGB (se faltar) e chips RGB   (CPU, horas)
     python 08_treinar_modelos_RGB.py   treino dos 4 modelos                     (GPU)
     python 09_avaliar_modelos_RGB.py   avaliacao nas 3 ortos de teste            (GPU, ~2-3 h)
@@ -20,7 +20,7 @@ e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 13_comparar_fases.py        tabela A (4 bandas) x B (nDSM) x C (RGB)
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 3_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys
@@ -29,7 +29,7 @@ import importlib.util
 
 # ============================================================ CONFIGURACAO
 PROJETO = r"D:\Users\Cap_Almeida\Projeto"
-PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (3_3bandas_RGB)
+PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (4_3bandas_RGB)
 PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, com as subpastas das fases
 
 # Ortomosaico de 4 bandas (R, G, B, NIR) e o RGB criado a partir dele (bandas 1-3).
@@ -40,7 +40,7 @@ ORTO_RGB = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126.tif")
 # Chips RGB (mesmos parametros da fase A; tambem partilhados com a experiencia 6)
 CHIPS_RGB = os.path.join(PROJETO, "126", "126_Construcoes", "Training", "rgb_256_s128")
 
-# Regime de treino. As fases A e B usaram 20 epocas fixas ("CONTINUE_TRAINING").
+# Regime de treino. As fases A e C usaram 20 epocas fixas ("CONTINUE_TRAINING").
 # Aqui: ate 50 epocas com paragem antecipada ("STOP_TRAINING": para quando a perda de
 # validacao deixa de melhorar). Em ambos os casos e gravado o modelo da melhor epoca.
 EPOCAS = 50
@@ -51,14 +51,14 @@ PARAGEM = "STOP_TRAINING"          # "CONTINUE_TRAINING" = faz sempre todas as e
 PASTA_MODELOS_RGB = (r"D:\DL\Modelos\126_construcoes_rgb" if (EPOCAS, PARAGEM) == (20, "CONTINUE_TRAINING")
                      else rf"D:\DL\Modelos\126_construcoes_rgb_e{EPOCAS}" + ("_pa" if PARAGEM == "STOP_TRAINING" else ""))
 
-# Avaliacao da fase C e avaliacoes ja feitas das fases A e B (para a comparacao)
+# Avaliacao da fase D e avaliacoes ja feitas das fases A e C (para a comparacao)
 GRUPO_RGB = "faseC_rgb"
 AVAL_RGB = os.path.join(r"D:\DL\Avaliacao",
                         os.path.basename(PASTA_MODELOS_RGB).replace("126_construcoes", "126_Construcao"))
 AVAL_A = r"D:\DL\Avaliacao\126_Construcao"
 AVAL_B = r"D:\DL\Avaliacao\126_Construcao_ndsm"
 
-# Os quatro modelos da fase B: (tipo, backbone, batch sizes a tentar por ordem)
+# Os quatro modelos da fase C: (tipo, backbone, batch sizes a tentar por ordem)
 MODELOS_FASE_B = [
     ("DEEPLAB", "RESNET101", [8, 4]),       # ~5 h
     ("UNET",    "RESNET50",  [8, 4]),       # ~10 h
@@ -103,7 +103,7 @@ def modelos_rgb():
 
 
 def modelos_rgb_da_fase_b():
-    """Dos modelos RGB concluidos, os que correspondem aos 4 da fase B (o ultimo de cada)."""
+    """Dos modelos RGB concluidos, os que correspondem aos 4 da fase C (o ultimo de cada)."""
     feitos = modelos_rgb()
     escolhidos = []
     for tipo, backbone, _ in MODELOS_FASE_B:

@@ -2,13 +2,13 @@
 r"""
 08_treinar_modelos_RGB_nDSM.py  (ArcGIS Pro 3.6) - FASE E (R, G, B + nDSM)
 
-Treina os MESMOS quatro modelos das fases B e C (DeepLabV3 ResNet-101, U-Net ResNet-50,
+Treina os MESMOS quatro modelos das fases C e D (DeepLabV3 ResNet-101, U-Net ResNet-50,
 SAMLoRA ViT-L e U-Net ResNet-152) com R, G, B e o nDSM (4 bandas), usando o
 08_treinar_modelos_nDSM.py ORIGINAL (que tem o SALTAR_CONCLUIDOS) e mudando so os chips,
 a pasta dos modelos, o regime de epocas e a lista de experiencias. Regras das outras fases:
 batch 8 (4 ou 2 se faltar memoria), LR fixo 2e-4, 10 % de validacao, codificador congelado,
 class_balancing, chip 256. EPOCAS e PARAGEM vem do comum_RGB_nDSM.py.
-Os pesos da banda do nDSM sao inicializados sem pre-treino, como na fase B.
+Os pesos da banda do nDSM sao inicializados sem pre-treino, como na fase C.
 
 Os modelos ja concluidos em PASTA_MODELOS_RGB_NDSM sao saltados (pode-se correr outra vez
 depois de uma interrupcao).

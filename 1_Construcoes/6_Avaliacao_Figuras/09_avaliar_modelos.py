@@ -10,10 +10,10 @@ sao calculadas para cada referencia e guardadas com a coluna "referencia".
 
 Entradas do 06_separar_treino_teste.py (zona_teste.shp) e do
 03_Limpar_Constr_Projt.py (a_constr_Limpa.shp); modelos do 08_treinar_modelos.py
-(fase A) e do 08_treinar_modelos_nDSM.py (fase B).
+(fase A) e do 08_treinar_modelos_nDSM.py (fase C).
 
 Os modelos sao organizados em GRUPOS, cada um com a sua pasta de modelos e o seu
-ortomosaico (por exemplo, fase A com 4 bandas e fase B com 5 bandas, com o nDSM).
+ortomosaico (por exemplo, fase A com 4 bandas e fase C com 5 bandas, com o nDSM).
 Para cada grupo:
   1. prepara as ortos de teste a partir do ortomosaico do grupo, com uma margem de
      contexto e as bordas exteriores espelhadas (feito uma vez e reutilizado);

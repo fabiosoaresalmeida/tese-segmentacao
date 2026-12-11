@@ -2,15 +2,15 @@
 r"""
 comum_RGB_nDSM.py - configuracao partilhada da FASE E (R, G, B + nDSM, sem o NIR) das construcoes.
 
-Fase E: os MESMOS quatro modelos das fases B e C (U-Net ResNet-50 e ResNet-152, DeepLabV3
+Fase E: os MESMOS quatro modelos das fases C e D (U-Net ResNet-50 e ResNet-152, DeepLabV3
 ResNet-101, SAMLoRA ViT-L), com as mesmas regras de treino (batch 8, LR fixo 2e-4, 10 % de
 validacao, codificador congelado, class_balancing, chips 256 px com passo 128), com o
 ortomosaico RGB + nDSM (4 bandas: R, G, B, nDSM em 8 bits). O nDSM e EXATAMENTE a banda 5
-usada na fase B (0-40 m escalados para 0-255), copiada pelo 0_Ortomosaico\04b_Adiciona_nDSM_RGB.py.
+usada na fase C (0-40 m escalados para 0-255), copiada pelo 0_Ortomosaico\04b_Adiciona_nDSM_RGB.py.
 
 Comparacoes que a fase E permite:
-  E - C : efeito do nDSM quando NAO ha NIR     (RGB + nDSM  vs  RGB)
-  B - E : efeito do NIR quando ja ha nDSM      (RGBI + nDSM vs  RGB + nDSM)
+  E - D : efeito do nDSM quando NAO ha NIR     (RGB + nDSM  vs  RGB)
+  C - E : efeito do NIR quando ja ha nDSM      (RGBI + nDSM vs  RGB + nDSM)
   E - A : RGB + nDSM vs RGBI (troca do NIR pelo nDSM)
 
 Os scripts da fase E NAO alteram os originais: importam o 07, o 08 e o 09 das outras pastas,
@@ -22,10 +22,10 @@ Ordem (na pasta 1_Construcoes\5_4bandas_RGB_nDSM):
     python 08_treinar_modelos_RGB_nDSM.py   treino dos 4 modelos                       (GPU)
     python 09_avaliar_modelos_RGB_nDSM.py   avaliacao nas 3 ortos de teste             (GPU, ~2-3 h)
 e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
-    python 15_comparar_RGB_nDSM.py          tabela A x B x C x E
+    python 15_comparar_RGB_nDSM.py          tabela A x C x D x E
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 3_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys
@@ -45,9 +45,9 @@ ORTO_RGB_NDSM = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126_ndsm", "126
 # Chips (mesmos parametros das outras fases: 256 px, passo 128, 0,5 m)
 CHIPS_RGB_NDSM = os.path.join(PROJETO, "126", "126_Construcoes", "Training", "rgb_ndsm_256_s128")
 
-# Regime de treino. Igual ao da fase C (ate 50 epocas com paragem antecipada), para a
-# comparacao E - C ser direta. Para o regime das fases A e B: EPOCAS = 20 e
-# PARAGEM = "CONTINUE_TRAINING". Nota: na fase C a paragem antecipada cortou o U-Net
+# Regime de treino. Igual ao da fase D (ate 50 epocas com paragem antecipada), para a
+# comparacao E - D ser direta. Para o regime das fases A e C: EPOCAS = 20 e
+# PARAGEM = "CONTINUE_TRAINING". Nota: na fase D a paragem antecipada cortou o U-Net
 # ResNet-152 na epoca 11 (melhor epoca 6).
 EPOCAS = 50
 PARAGEM = "STOP_TRAINING"          # "CONTINUE_TRAINING" = faz sempre todas as epocas
@@ -67,7 +67,7 @@ AVAL_B = r"D:\DL\Avaliacao\126_Construcao_ndsm"
 # Nucleos usados na exportacao dos chips
 FATOR_PARALELO = "85%"
 
-# Os quatro modelos das fases B e C: (tipo, backbone, batch sizes a tentar por ordem)
+# Os quatro modelos das fases C e D: (tipo, backbone, batch sizes a tentar por ordem)
 MODELOS_FASE_E = [
     ("DEEPLAB", "RESNET101", [8, 4]),
     ("UNET",    "RESNET50",  [8, 4]),

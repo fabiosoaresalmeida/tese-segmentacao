@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 r"""
-09_avaliar_modelos_MDS.py  (ArcGIS Pro 3.6) - FASE D (4 bandas + MDS)
+09_avaliar_modelos_MDS.py  (ArcGIS Pro 3.6) - FASE B (4 bandas + MDS)
 
 Avalia a U-Net ResNet-50 com MDS nas 3 ortos de teste da 126 (126-I-3, 126-II-3, 126-IV-1)
 com o 09_avaliar_modelos.py ORIGINAL: mesmas ortos com 256 m de contexto e bordas espelhadas,
 mesma limpeza e regularizacao, mesmas metricas ao pixel e por objeto e mesmas referencias
-("edicao" e "fotogrametria") das fases A e B.
+("edicao" e "fotogrametria") das fases A e C.
 
 Grupo "faseD_mds": modelo de PASTA_MODELOS_MDS no ortomosaico com o MDS (5 bandas).
 Resultados em AVAL_MDS (D:\DL\Avaliacao\126_Construcao_mds): tabela_comparativa.txt,
@@ -14,7 +14,7 @@ classificacoes e poligonos.gdb. As classificacoes ja feitas sao reaproveitadas, 
 isso pode-se correr outra vez depois de uma interrupcao.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, sem treinos na GPU),
-na pasta 1_Construcoes\4_5bandas_MDS:
+na pasta 1_Construcoes\2_5bandas_MDS:
     python 09_avaliar_modelos_MDS.py
 """
 import os
@@ -37,7 +37,7 @@ def main():
     m.FICHEIRO_LOG = os.path.join(C.AVAL_MDS, "log_avaliacao.txt")
     m.GDB = os.path.join(C.AVAL_MDS, "poligonos.gdb")
     m.MODO_TESTE = False
-    print(f"Avaliacao FASE D (MDS) | modelos {m.MODELOS} | ortos {m.ORTOS_TESTE} | saida {m.PASTA_AVALIACAO}",
+    print(f"Avaliacao FASE B (MDS) | modelos {m.MODELOS} | ortos {m.ORTOS_TESTE} | saida {m.PASTA_AVALIACAO}",
           flush=True)
     m.main()
 

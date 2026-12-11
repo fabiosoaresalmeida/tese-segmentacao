@@ -3,7 +3,7 @@ r"""
 04b_Adiciona_nDSM_RGB.py  (ArcGIS Pro 3.6)
 
 Acrescenta ao ortomosaico RGB (3 bandas) a banda do nDSM EXATAMENTE como foi usada nos
-treinos da fase B: a 5.a banda do 126_nDSM_5bandas_v2.tif (nDSM em 8 bits: metros limitados
+treinos da fase C (construcoes): a 5.a banda do 126_nDSM_5bandas_v2.tif (nDSM em 8 bits: metros limitados
 a 0-40 m e escalados para 0-255, ou seja 0,157 m por nivel). Nao se refaz o nDSM a partir
 da DGT: copia-se a banda ja existente, para ser identica a dos treinos.
 
@@ -28,9 +28,9 @@ import arcpy
 #  CONFIG - alterar so aqui
 # ======================================================================
 CONFIG = {
-    # ortomosaico RGB (3 bandas) - o da fase C
+    # ortomosaico RGB (3 bandas) - o da fase D (construcoes)
     "orto_rgb": r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif",
-    # ortomosaico de 5 bandas da fase B (R, G, B, NIR, nDSM em 8 bits)
+    # ortomosaico de 5 bandas da fase C (R, G, B, NIR, nDSM em 8 bits)
     "orto_5bandas": r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif",
     "banda_ndsm": 5,
     "pasta_saida": r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126_ndsm",

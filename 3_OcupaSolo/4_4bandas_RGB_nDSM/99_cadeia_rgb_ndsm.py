@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 99_cadeia_rgb_ndsm.py - corre SEM VIGILANCIA a experiencia "ocupacao do solo com RGB + nDSM":
-exportar e verificar os chips RGB + nDSM, treinar a DeepLabV3 e o SAMLoRA, avaliar com TTA
+exportar e verificar os chips RGB + nDSM, treinar a DeepLabV3, o SAMLoRA e a U-Net, avaliar com TTA
 e comparar com as versoes RGB, de 4 bandas e do nDSM (5 bandas).
 
 1. VERIFICACOES no arranque (feitas logo, enquanto ainda esta ao computador):
@@ -38,7 +38,7 @@ PASTA = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = [
     "23_exportar_chips_ocupacao.py",   # chips RGB + nDSM (~30 min a horas, CPU)
     "24_verificar_chips_sem_rotulo.py",# relatorio dos chips sem rotulo (minutos)
-    "25_treinar_ocupacao.py",          # DeepLabV3 e SAMLoRA (~20-32 h cada, GPU)
+    "25_treinar_ocupacao.py",          # DeepLabV3, SAMLoRA e U-Net (~20-55 h cada, GPU)
     "30_avaliar_ocupacao_TTA.py",      # 3 ortos de teste com TTA (~1-1,5 h)
     os.path.join("..", "5_Avaliacao_Figuras", "33_comparar_bandas.py"),  # tabela RGB, RGB + nDSM, 4 e 5 bandas (segundos)
 ]

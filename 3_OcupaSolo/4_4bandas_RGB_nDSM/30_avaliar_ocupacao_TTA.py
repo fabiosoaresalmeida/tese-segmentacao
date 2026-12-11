@@ -95,6 +95,7 @@ ARGS_V2_TTA = "padding 64;batch_size 4;predict_background False;test_time_augmen
 MODELOS = [
     ("deeplabv3_r50_rgb_ndsm_tta", r"D:\DL\Modelos\126_ocupacao_RGB_nDSM\deeplabv3_r50", {}, ARGS_V2_TTA),
     ("samlora_rgb_ndsm_tta",       r"D:\DL\Modelos\126_ocupacao_RGB_nDSM\samlora", {}, ARGS_V2_TTA),
+    ("unet_r50_rgb_ndsm_tta",      r"D:\DL\Modelos\126_ocupacao_RGB_nDSM\unet_r50", {}, ARGS_V2_TTA),
 ]
 
 # Classificacoes a REFAZER sempre (apagadas antes de classificar). Normalmente vazio:

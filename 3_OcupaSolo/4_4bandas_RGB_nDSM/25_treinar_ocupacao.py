@@ -2,8 +2,8 @@
 r"""
 25_treinar_ocupacao.py  (ArcGIS Pro 3.6, extensão Image Analyst)
 
-Modelos de OCUPAÇÃO DO SOLO com RGB + nDSM: os mesmos parâmetros das outras versões, mas
-com os chips de 4 bandas (R, G, B e nDSM, sem o NIR). Treina, em sequência e com os mesmos chips
+Modelos de OCUPAÇÃO DO SOLO com RGB + nDSM: os mesmos parâmetros e os mesmos modelos da versão
+RGB, mas com os chips de 4 bandas (R, G, B e nDSM, sem o NIR). Treina, em sequência e com os mesmos chips
 (os que estão ativos em ORDEM; como no nDSM, só DeepLabV3 e SAMLoRA),
   - U-Net      ResNet-50
   - DeepLabV3  ResNet-50
@@ -57,6 +57,20 @@ VALIDACAO = 10              # %
 LEARNING_RATE = 0.0002      # o mesmo dos edifícios; None = o ArcGIS escolhe (lr_find)
 SALTAR_SE_EXISTIR = True    # não volta a treinar modelos que já tenham .emd
 
+# Modelos a treinar DE NOVO, mesmo que já exista um .emd: nome -> data (AAAA-MM-DD).
+# Só é refeito o modelo cujo .emd seja dessa data ou anterior; o modelo antigo NÃO é
+# apagado: a pasta passa a <nome>_anterior_<data do .emd> (para o poder avaliar e
+# comparar). Depois do novo treino o .emd é mais recente, por isso voltar a correr o
+# script (ou a cadeia) não refaz o modelo outra vez.
+# Vazio: nenhum modelo RGB + nDSM a refazer.
+REFAZER = {}
+
+# Paragem antecipada por modelo (por omissão "STOP_TRAINING", como em todos os treinos):
+# "CONTINUE_TRAINING" faz as EPOCHS todas. Manter "STOP_TRAINING" para a comparação ser
+# feita com o mesmo protocolo das outras versões; usar "CONTINUE_TRAINING" só se o novo
+# treino voltar a parar nas primeiras épocas (e registá-lo na tese).
+PARAGEM = {}
+
 # Backbone congelado (o valor por defeito, como nos edifícios e nas vias).
 # "UNFREEZE_MODEL" afinaria a rede toda.
 # Banda extra (nDSM): os pesos da 1.ª camada para essa banda não existem no modelo
@@ -77,7 +91,7 @@ ARGS_COMUNS = f"class_balancing True;ignore_classes [0,{IGNORE}]"
 # da GPU, apaga a tentativa e repete com o seguinte.
 # backbone None = o valor por defeito da ferramenta
 MODELOS = {
-#    "unet_r50":      ("UNET",    "RESNET50", [8, 4, 2], ARGS_COMUNS, LEARNING_RATE),
+    "unet_r50":      ("UNET",    "RESNET50", [8, 4, 2], ARGS_COMUNS, LEARNING_RATE),
     "deeplabv3_r50": ("DEEPLAB", "RESNET50", [8, 4, 2], ARGS_COMUNS, LEARNING_RATE),
 #    "pspnet_r50":    ("PSPNET",  "RESNET50", [8, 4, 2], ARGS_COMUNS, LEARNING_RATE),
     "samlora":       ("SAMLORA", "VIT_B",    [8, 4, 2],  ARGS_COMUNS, LEARNING_RATE),
@@ -87,7 +101,7 @@ ERROS_MEMORIA = ("out of memory", "cuda error", "cudnn", "memoryerror",
                  "not enough memory", "alloc")
 # Ordem de treino (tempos da 1.ª fase, batch 8-16: SAMLoRA ~30 h; ResNet-50 entre ~21 h e ~31 h)
 #ORDEM = ["samlora", "unet_r50", "deeplabv3_r50", "pspnet_r50"]
-ORDEM = ["deeplabv3_r50", "samlora"]
+ORDEM = ["deeplabv3_r50", "samlora", "unet_r50"]   # os mesmos modelos e a mesma ordem do RGB
 # ==========================================================================
 
 arcpy.env.overwriteOutput = True
@@ -179,6 +193,20 @@ def treinar(nome, cfg, rel):
         f"batch sizes a tentar {batches})")
     rel(f"  argumentos: {args}")
     rel(f"  learning rate: {lr if lr else 'automático (lr_find)'}")
+    rel(f"  paragem antecipada: {PARAGEM.get(nome, 'STOP_TRAINING')}")
+
+    if nome in REFAZER and ja_treinado(pasta):
+        emd = glob.glob(os.path.join(pasta, "*.emd"))[0]
+        data_emd = datetime.datetime.fromtimestamp(os.path.getmtime(emd))
+        if data_emd.date() <= datetime.date.fromisoformat(REFAZER[nome]):
+            destino = f"{pasta}_anterior_{data_emd:%Y%m%d}"
+            if os.path.exists(destino):
+                destino += f"_{datetime.datetime.now():%H%M%S}"
+            os.rename(pasta, destino)
+            rel(f"  REFAZER: modelo de {data_emd:%Y-%m-%d %H:%M} guardado em {destino}")
+        else:
+            rel(f"  REFAZER: o modelo já é de {data_emd:%Y-%m-%d} (posterior a {REFAZER[nome]}) "
+                "-> não é refeito")
 
     if SALTAR_SE_EXISTIR and ja_treinado(pasta):
         rel("  já treinado -> saltado")
@@ -202,7 +230,7 @@ def treinar(nome, cfg, rel):
             batch_size=batch,
             arguments=args,
             validation_percentage=VALIDACAO,
-            stop_training="STOP_TRAINING",
+            stop_training=PARAGEM.get(nome, "STOP_TRAINING"),
             freeze=FREEZE,
             chip_size=CHIP_SIZE,
             monitor="VALID_LOSS",

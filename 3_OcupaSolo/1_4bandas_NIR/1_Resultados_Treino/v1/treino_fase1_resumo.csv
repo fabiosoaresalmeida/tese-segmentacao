@@ -1,0 +1,5 @@
+modelo;model_type;backbone;batch;batches_tentados;argumentos;learning_rate;estado;minutos;pasta
+samlora;SAMLORA;VIT_B;8;8;"class_balancing True;ignore_classes [8]";0.0002;OK;1819.7;D:\DL\Modelos\modelos_ocupacao_fase1\samlora
+unet_r50;UNET;RESNET50;8;16,8;"class_balancing True;ignore_classes [8]";0.0002;OK;1674.5;D:\DL\Modelos\modelos_ocupacao_fase1\unet_r50
+deeplabv3_r50;DEEPLAB;RESNET50;16;16;"class_balancing True;ignore_classes [8]";0.0002;OK;1272.8;D:\DL\Modelos\modelos_ocupacao_fase1\deeplabv3_r50
+pspnet_r50;PSPNET;RESNET50;16;16;"class_balancing True;ignore_classes [8]";0.0002;OK;1837.9;D:\DL\Modelos\modelos_ocupacao_fase1\pspnet_r50

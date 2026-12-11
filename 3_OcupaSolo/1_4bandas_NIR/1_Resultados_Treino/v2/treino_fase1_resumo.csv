@@ -1,0 +1,4 @@
+modelo;model_type;backbone;batch;batches_tentados;argumentos;learning_rate;estado;minutos;pasta
+unet_r50;UNET;RESNET50;8;8;"class_balancing True;ignore_classes [0,8]";0.0002;OK;3276.0;D:\DL\Modelos\126_modelos_ocupacao_2v\unet_r50
+deeplabv3_r50;DEEPLAB;RESNET50;8;8;"class_balancing True;ignore_classes [0,8]";0.0002;OK;1295.2;D:\DL\Modelos\126_modelos_ocupacao_2v\deeplabv3_r50
+pspnet_r50;PSPNET;RESNET50;8;8;"class_balancing True;ignore_classes [0,8]";0.0002;OK;554.6;D:\DL\Modelos\126_modelos_ocupacao_2v\pspnet_r50

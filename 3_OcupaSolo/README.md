@@ -12,8 +12,8 @@ Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inf
 | **5 bandas + TTA** | Ortofotografia + nDSM | os mesmos 2 modelos |
 | **3 bandas (RGB)** | Ortofotografia R, G, B (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) — em curso |
 | **3 bandas + TTA** | Ortofotografia R, G, B | os mesmos 3 modelos — em curso |
-| **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) — em curso |
-| **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 2 modelos — em curso |
+| **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) — por treinar |
+| **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 3 modelos — por treinar |
 | **Ensemble** | classificações dos modelos de 4 bandas | maioria, ponderado, especialista, maioria + especialista |
 
 ## Classes
@@ -80,7 +80,7 @@ A organização segue a das pastas `1_Construcoes/` e `2_RedeViaria/`: uma pasta
 │   ├── 99_cadeia_rgb.py                     chips → treino → avaliação → comparação (33)
 │   └── README.md
 ├── 4_4bandas_RGB_nDSM/                      R, G, B, nDSM (sem o NIR)
-│   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3 e SAMLoRA
+│   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3, SAMLoRA e U-Net
 │   ├── 30_avaliar_ocupacao_TTA.py
 │   ├── 99_cadeia_rgb_ndsm.py
 │   └── README.md

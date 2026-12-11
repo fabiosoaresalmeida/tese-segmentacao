@@ -10,7 +10,7 @@ Compara os modelos de OCUPACAO DO SOLO treinados com quatro combinacoes de banda
 Assim separa-se o efeito do NIR (RGB -> 4B e RGBn -> 5B) do efeito do nDSM (RGB -> RGBn e
 4B -> 5B),
 para a DeepLabV3 ResNet-50 e o SAMLoRA (treinados nas quatro versoes) e a U-Net ResNet-50
-(so RGB e 4 bandas), com TTA e, se INCLUIR_SEM_TTA, tambem sem TTA (avaliacoes antigas), no TOTAL das 3 ortos de teste. Le so os CSV das avaliacoes (30_avaliar_ocupacao*.py).
+(RGB, RGB + nDSM e 4 bandas), com TTA e, se INCLUIR_SEM_TTA, tambem sem TTA (avaliacoes antigas), no TOTAL das 3 ortos de teste. Le so os CSV das avaliacoes (30_avaliar_ocupacao*.py).
 
 Saidas em PASTA_SAIDA:
   comparacao_bandas.txt           tabelas legiveis (metricas globais e F1 por classe)
@@ -35,16 +35,16 @@ INCLUIR_SEM_TTA = True
 # (bandas, TTA) -> (pasta da avaliacao, {modelo: rotulo na avaliacao})
 AVALIACOES = {
     ("RGB", False):  ("126_ocupacao_RGB",           {"DeepLabV3": "deeplabv3_r50_rgb",           "SAMLoRA": "samlora_rgb", "U-Net": "unet_r50_rgb"}),
-    ("RGBn", False): ("126_ocupacao_RGB_nDSM",      {"DeepLabV3": "deeplabv3_r50_rgb_ndsm",      "SAMLoRA": "samlora_rgb_ndsm"}),
+    ("RGBn", False): ("126_ocupacao_RGB_nDSM",      {"DeepLabV3": "deeplabv3_r50_rgb_ndsm",      "SAMLoRA": "samlora_rgb_ndsm", "U-Net": "unet_r50_rgb_ndsm"}),
     ("4B", False):   ("126_ocupacao",               {"DeepLabV3": "deeplabv3_r50_v2",            "SAMLoRA": "samlora_v1", "U-Net": "unet_r50_v2"}),
     ("5B", False):   ("126_ocupacao_nDSM",          {"DeepLabV3": "deeplabv3_r50_ndsm",          "SAMLoRA": "samlora_ndsm"}),
     ("RGB", True):   ("126_ocupacao_RGB_TTA",       {"DeepLabV3": "deeplabv3_r50_rgb_tta",       "SAMLoRA": "samlora_rgb_tta", "U-Net": "unet_r50_rgb_tta"}),
-    ("RGBn", True):  ("126_ocupacao_RGB_nDSM_TTA",  {"DeepLabV3": "deeplabv3_r50_rgb_ndsm_tta",  "SAMLoRA": "samlora_rgb_ndsm_tta"}),
+    ("RGBn", True):  ("126_ocupacao_RGB_nDSM_TTA",  {"DeepLabV3": "deeplabv3_r50_rgb_ndsm_tta",  "SAMLoRA": "samlora_rgb_ndsm_tta", "U-Net": "unet_r50_rgb_ndsm_tta"}),
     ("4B", True):    ("126_ocupacao_TTA",           {"DeepLabV3": "deeplabv3_r50_v2_tta",        "SAMLoRA": "samlora_v1_tta", "U-Net": "unet_r50_v2_tta"}),
     ("5B", True):    ("126_ocupacao_nDSM_TTA",      {"DeepLabV3": "deeplabv3_r50_ndsm",          "SAMLoRA": "samlora_ndsm"}),
 }
 BANDAS = ["RGB", "RGBn", "4B", "5B"]
-MODELOS = ["DeepLabV3", "SAMLoRA", "U-Net"]   # a U-Net so tem versoes RGB e 4 bandas
+MODELOS = ["DeepLabV3", "SAMLoRA", "U-Net"]   # a U-Net nao tem versao de 5 bandas
 AGRUPAMENTOS = ["completa", "generalizada"]
 METRICAS = [("exatidao_global", "OA"), ("kappa", "kappa"), ("mIoU", "mIoU"), ("fwIoU", "fwIoU"),
             ("F1_macro", "F1mac")]

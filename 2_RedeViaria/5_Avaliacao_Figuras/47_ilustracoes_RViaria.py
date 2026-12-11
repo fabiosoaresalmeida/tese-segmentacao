@@ -11,7 +11,7 @@ Três grupos, cada um independente:
      fig_1_4_objetos.png             emparelhamento de objetos e métricas geométricas
      fig_2_3_fluxograma.png          cadeia de processamento (40a a 46)
      fig_2_8_espelho.png             espelhamento das margens e padding da inferência
-  B. GRÁFICOS a partir dos CSV de resultados (pasta Resultados do repositório)
+  B. GRÁFICOS a partir dos CSV de resultados (1_4bandas_NIR/2_Avaliacao do repositório)
      fig_2_10_sensibilidade.png      métricas dos eixos em função da tolerância
      fig_2_15_completeness_classes.png  completeness por tipo de via
   C. MAPAS com os dados (precisam do arcpy: ArcGIS Pro 3.6)
@@ -57,7 +57,7 @@ PASTA_FIGURAS = r"D:\DL\Avaliacao\126_RViaria_figuras\v2"
 # Grupo B: CSV da avaliação (as corridas oficiais). Procurados por esta ordem; a pasta
 # PASTA_AVAL do 44 e do 46 é onde os CSV são gravados originalmente.
 PASTAS_RESULTADOS = [r"D:\DL\Avaliacao\126_RViaria",
-                     r"D:\Users\Cap_Almeida\Projeto\Python\tese-segmentacao\r-viaria\Resultados"]
+                     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "1_4bandas_NIR", "2_Avaliacao")]
 CORRIDA = "20261103_101943"
 CORRIDA_UNIAO = "20261103_150702"
 # Grupo C: dados
@@ -343,7 +343,7 @@ def fig_2_3():
     caixa(5, 9.7, 6.4, 0.9, "41  Etiquetas de 3 classes", "buffer dos eixos com a largura de cada tipo de via → etiquetas_vias.shp", "#eeeeee")
     caixa(5, 8.4, 6.4, 0.9, "41b  Etiquetas binárias", "rede viária (1 + 2) · ferrovia (3)", "#eeeeee")
     caixa(2.6, 6.8, 4.2, 1.1, "MTRE/42 + MTRE/43", "chips 512 × 512 · MTRE (LinkNet, ResNet-50)\nrede viária e ferrovia")
-    caixa(7.4, 6.8, 4.2, 1.1, "unet/42 + unet/43", "chips 256 × 256 · U-Net (ResNet-50)\nrede viária")
+    caixa(7.4, 6.8, 4.2, 1.1, "UNet/42 + UNet/43", "chips 256 × 256 · U-Net (ResNet-50)\nrede viária")
     caixa(5, 5.1, 6.4, 1.1, "44  Inferência e avaliação", "ortos espelhadas · vetorização bruto / pós-processado / centerline\nmétricas por píxel, com tolerância e sobre os eixos", "#fff1d6")
     caixa(2.6, 3.4, 4.2, 0.9, "45  Figuras", "comparação visual dos modelos", "#fff1d6")
     caixa(7.4, 3.4, 4.2, 0.9, "46  União MTRE + U-Net", "avaliada como no 44", "#fff1d6")

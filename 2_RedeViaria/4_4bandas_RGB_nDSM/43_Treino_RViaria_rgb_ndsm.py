@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 r"""
-MTRE_RGB_nDSM/43_Treino_RViaria_rgb_ndsm.py
+4_4bandas_RGB_nDSM/43_Treino_RViaria_rgb_ndsm.py
 Train Deep Learning Model - Multi-Task Road Extractor (linknet), ResNet-50, chips 512,
 learning rate automático (LR Finder), com os chips de 4 bandas (R, G, B, nDSM) exportados
-pelo MTRE_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py. Dois modelos binários:
+pelo 4_4bandas_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py. Dois modelos binários:
   - rede viária (pavimentada + não pavimentada)
   - ferrovia
 
-Os parâmetros são IGUAIS aos dos MTRE de 4 bandas (MTRE/43_Treino_RViaria.py:
+Os parâmetros são IGUAIS aos dos MTRE de 4 bandas (1_4bandas_NIR/MTRE/43_Treino_RViaria.py:
 mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137 e
 mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209), aos do MTRE só com RGB
-(MTRE_RGB/43) e aos do MTRE com nDSM (MTRE_nDSM/43), para que a única diferença sejam as
+(3_3bandas_RGB/43) e aos do MTRE com nDSM (2_5bandas_nDSM/43), para que a única diferença sejam as
 bandas de entrada: aqui o NIR é substituído pelo nDSM. Os pesos pré-treinados do
 ResNet-50 só existem para as bandas RGB; os da banda do nDSM são inicializados pelo
 arcgis.learn sem pré-treino (como no MTRE com nDSM).
@@ -59,8 +59,8 @@ arcpy.env.gpuId = 0
 MODO_TESTE = False       # True = 1 época por modelo; False = treino real
 
 TRAINING = r"D:\Users\Cap_Almeida\Projeto\126\126_RedeViaria\Training"
-PASTA_REDE_RGB_NDSM = os.path.join(TRAINING, "rede_viaria_chip512_binario_rgb_ndsm")   # 4 bandas (MTRE_RGB_nDSM/42)
-PASTA_FERRO_RGB_NDSM = os.path.join(TRAINING, "ferrovia_chip512_binario_rgb_ndsm")      # 4 bandas (MTRE_RGB_nDSM/42)
+PASTA_REDE_RGB_NDSM = os.path.join(TRAINING, "rede_viaria_chip512_binario_rgb_ndsm")   # 4 bandas (4_4bandas_RGB_nDSM/42)
+PASTA_FERRO_RGB_NDSM = os.path.join(TRAINING, "ferrovia_chip512_binario_rgb_ndsm")      # 4 bandas (4_4bandas_RGB_nDSM/42)
 PASTA_MODELOS = r"D:\DL\Modelos\126_RViaria_RGB_nDSM"
 N_BANDAS = 4
 

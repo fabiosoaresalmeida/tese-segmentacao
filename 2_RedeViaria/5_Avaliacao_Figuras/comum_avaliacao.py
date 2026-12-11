@@ -1,8 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-44_avaliar_RViaria.py - Avaliação dos modelos da rede viária (Multi-Task Road
-Extractor e U-Net) com pós-processamento da vetorização. Cada ortofoto é avaliada
-em TRÊS versões, com as mesmas métricas, para medir o contributo do pós-processamento:
+comum_avaliacao.py - Código comum da avaliação dos modelos da rede viária (Multi-Task
+Road Extractor e U-Net), usado pelos scripts 44_avaliar_<variante>.py de cada pasta:
+
+  1_4bandas_NIR/44_avaliar_4bandas.py          MTRE e U-Net de 4 bandas -> 126_RViaria
+  2_5bandas_nDSM/44_avaliar_nDSM.py            4 bandas vs nDSM (5 bandas) -> 126_RViaria
+  3_3bandas_RGB/44_avaliar_RGB.py              4 bandas vs RGB -> 126_RViaria_RGB
+  4_4bandas_RGB_nDSM/44_avaliar_RGB_nDSM.py    4 bandas e RGB vs RGB + nDSM -> 126_RViaria_RGB_nDSM
+
+Cada um desses scripts só define a pasta da avaliação, as pastas a reutilizar e os
+modelos, e chama correr(). Este ficheiro não se executa diretamente (antes chamava-se
+44_avaliar_RViaria.py; o código é o mesmo, só a configuração passou para os scripts
+de cada variante).
+
+Pós-processamento da vetorização: cada ortofoto é avaliada em TRÊS versões, com as
+mesmas métricas, para medir o contributo do pós-processamento:
 
   bruto      : máscara prevista -> Thin -> Raster to Polyline (sem pós-processamento)
   pos        : máscara prevista limpa (fase A) -> Thin -> Raster to Polyline
@@ -51,13 +63,13 @@ os modelos de 4 bandas e com nDSM, 126_RViaria_RGB para a comparação com os mo
 Modelos treinados noutro ortomosaico (nDSM: 5 bandas; RGB: 3 bandas; RGB + nDSM: 4 bandas): a entrada não é
 a ortofoto de 4 bandas de PASTA_ORTOS, mas um recorte desse ortomosaico (cfg 'mosaico')
 com a extensão e a grelha exatas da ortofoto, criado uma vez em PASTA_AVAL/ortos_mosaicos.
-AVALIAR escolhe os modelos desta corrida (as inferências já feitas são reutilizadas).
+avaliar escolhe os modelos desta corrida (as inferências já feitas são reutilizadas).
 Para cada par de COMPARAR (modelo de base, modelo a comparar) avaliado na corrida,
 grava comparacao_<corrida>.csv com as métricas sobre os eixos (TOTAL) dos dois modelos
 e a diferença (modelo a comparar - modelo de base), por versão e tolerância. O modelo de
 base fica na coluna modelo_4b (é o de 4 bandas, salvo no par RGB vs RGB + nDSM).
 
-Executar na linha de comandos (arcgispro-py3). Requer Image Analyst e Spatial Analyst;
+Os scripts 44 executam-se na linha de comandos (arcgispro-py3). Requer Image Analyst e Spatial Analyst;
 a versão 'centerline' requer a extensão do Polygon to Centerline (Topographic Production).
 """
 import os
@@ -87,7 +99,8 @@ arcpy.env.processorType = "GPU"
 arcpy.env.gpuId = 0
 
 # ---------------------------------------------------------------------------
-# CONFIGURAÇÃO
+# CONFIGURAÇÃO COMUM (os scripts 44 podem alterar qualquer valor em maiúsculas
+# passando-o a correr(), ex.: correr(..., MODO_TESTE=True))
 # ---------------------------------------------------------------------------
 MODO_TESTE = False           # True = só ORTO_TESTE; False = as 3 ortos de teste
 ORTO_TESTE = "126-I-2"       # tem todas as classes, incluindo a ferrovia
@@ -100,23 +113,22 @@ TESTE = ["126-I-2", "126-III-4", "126-IV-1"]
 
 EIXOS_REF = r"D:\Users\Cap_Almeida\Projeto\126\126_RedeViaria\SHP\l_vias_IGeoE.shp"
 CAMPO_SOURCE = "source"
-# Pasta desta avaliação (CSV, pastas das corridas e inferências novas)
-PASTA_AVAL = r"D:\DL\Avaliacao\126_RViaria_RGB"
-# Pastas de avaliações anteriores onde se procuram inferências (<modelo>\<folha>_classificado.tif)
-# e recortes de ortomosaicos (ortos_mosaicos) já feitos, para não os repetir. Só são lidas.
-PASTAS_REUTILIZAR = [r"D:\DL\Avaliacao\126_RViaria"]
+# Definidos por correr() a partir do script 44 de cada variante:
+PASTA_AVAL = None          # pasta desta avaliação (CSV, pastas das corridas e inferências novas)
+PASTAS_REUTILIZAR = []     # avaliações anteriores onde se procuram inferências e recortes já feitos
+AVALIAR = None             # modelos desta corrida (None = todos)
 
 VIAS = ["Auto_estrada", "Estrada_larga", "Estrada_estreita", "Arruamento",
         "Acesso_auto", "Caminho_carreteiro", "Caminho_a_pe_posto"]
 FERROVIA = ["Caminho_de_ferro_via_larga_unica"]
 
-# Ortomosaico de 5 bandas (R, G, B, NIR, nDSM) e modelos treinados com ele (MTRE_nDSM/43)
+# Ortomosaico de 5 bandas (R, G, B, NIR, nDSM) e modelos treinados com ele (2_5bandas_nDSM/43)
 ORTO_NDSM = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif"
 PASTA_MODELOS_NDSM = r"D:\DL\Modelos\126_RViaria_nDSM"
-# Ortomosaico RGB de 3 bandas (6_RGB_vs_NIR/1_preparar_ortos.py) e modelos treinados com ele (MTRE_RGB/43)
+# Ortomosaico RGB de 3 bandas (6_RGB_vs_NIR/1_preparar_ortos.py) e modelos treinados com ele (3_3bandas_RGB/43)
 ORTO_RGB = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"
 PASTA_MODELOS_RGB = r"D:\DL\Modelos\126_RViaria_RGB"
-# Ortomosaico RGB + nDSM de 4 bandas (0_Ortomosaico/04b) e modelos treinados com ele (MTRE_RGB_nDSM/43)
+# Ortomosaico RGB + nDSM de 4 bandas (0_Ortomosaico/04b) e modelos treinados com ele (4_4bandas_RGB_nDSM/43)
 ORTO_RGB_NDSM = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126_ndsm\126_RGB_nDSM.tif"
 PASTA_MODELOS_RGB_NDSM = r"D:\DL\Modelos\126_RViaria_RGB_nDSM"
 
@@ -180,13 +192,6 @@ COMPARAR = [("mtre_rede_viaria", "mtre_rede_viaria_ndsm"), ("mtre_ferrovia", "mt
             # RGB + nDSM: contra o de 4 bandas (NIR -> nDSM) e contra o só RGB (efeito do nDSM)
             ("mtre_rede_viaria", "mtre_rede_viaria_rgb_ndsm"), ("mtre_ferrovia", "mtre_ferrovia_rgb_ndsm"),
             ("mtre_rede_viaria_rgb", "mtre_rede_viaria_rgb_ndsm"), ("mtre_ferrovia_rgb", "mtre_ferrovia_rgb_ndsm")]
-# Modelos desta corrida (None = todos). Os modelos com nDSM, RGB ou RGB + nDSM ainda não
-# treinados são saltados (com aviso).
-# Avaliação RGB (PASTA_AVAL = 126_RViaria_RGB): modelos de 4 bandas e só com RGB.
-# Para os outros conjuntos, mudar PASTA_AVAL e AVALIAR, ex.: 126_RViaria com os modelos com nDSM.
-AVALIAR = ["mtre_rede_viaria", "mtre_rede_viaria_rgb",
-           "mtre_ferrovia", "mtre_ferrovia_rgb"]
-
 MARGEM_ESPELHO_M = 32.0  # metros de imagem espelhada à volta da orto (usar o mesmo dos edifícios)
 APAGAR_ESPELHO = True   # apagar a orto espelhada temporária depois da inferência
 # Argumentos de inferência: o padding é calculado por modelo como 1/4 do chip do .emd
@@ -818,159 +823,6 @@ def vetorizar_versao(versao, raster_class, pasta_m, folha):
     return saida, mascara
 
 
-# ---------------------------------------------------------------------------
-CORRIDA = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-os.makedirs(PASTA_AVAL, exist_ok=True)
-PARAMETROS = dict(
-    corrida=CORRIDA, modo_teste=MODO_TESTE, versoes=VERSOES, tolerancias=TOLERANCIAS,
-    espessura_max=ESPESSURA_MAX, troco_min=TROCO_MIN, margem_espelho_m=MARGEM_ESPELHO_M,
-    janela_suave=JANELA_SUAVE, abertura_px=ABERTURA_PX, area_min_m2=AREA_MIN_M2,
-    buraco_max_m2=BURACO_MAX_M2, dangle_m=DANGLE_M, travessa_max_m=TRAVESSA_MAX_M,
-    angulo_travessa=ANGULO_TRAVESSA, colinear_min=COLINEAR_MIN, suave_m=SUAVE_M,
-    extender_m=EXTENDER_M, simplificar_m=SIMPLIFICAR_M,
-    batch_inferencia=BATCH_INFERENCIA, padding_max=PADDING_MAX,
-    pasta_aval=PASTA_AVAL, pastas_reutilizar=PASTAS_REUTILIZAR,
-    modelos={n: {"pasta": pasta_modelo(c), "mosaico": c.get("mosaico")}
-             for n, c in MODELOS.items() if not AVALIAR or n in AVALIAR},
-)
-with open(os.path.join(PASTA_AVAL, f"parametros_{CORRIDA}.json"), "w", encoding="utf-8") as fh:
-    json.dump(PARAMETROS, fh, indent=2, ensure_ascii=False)
-arcpy.env.outputCoordinateSystem = arcpy.Describe(
-    os.path.join(PASTA_ORTOS, TESTE[0] + ".tif")).spatialReference
-FOLHAS = [ORTO_TESTE] if MODO_TESTE else TESTE
-
-livre, total = gpu_livre_gb()
-if livre is not None:
-    log(f"GPU: {livre:.1f} GB livres de {total:.1f} GB")
-    if livre < MIN_GPU_LIVRE_GB and REFAZER_INFERENCIA:
-        raise SystemExit(f"Menos de {MIN_GPU_LIVRE_GB} GB livres na GPU: não arrancar "
-                         "para não pôr em risco o treino em curso.")
-
-log(f"Extensões para o Polygon to Centerline: {ESTADO_EXTENSOES}")
-linhas_m, linhas_c, linhas_p, linhas_t = [], [], [], []
-CAMPOS_TOL = ["precisao", "recall", "f1", "iou"]
-log(f"Avaliação 44 | corrida {CORRIDA} | modo teste: {MODO_TESTE} | ortos: {', '.join(FOLHAS)} "
-    f"| versões: {VERSOES} | tolerâncias: {TOLERANCIAS} m")
-
-for nome, cfg in MODELOS.items():
-    if AVALIAR and nome not in AVALIAR:
-        continue
-    pasta_mod = pasta_modelo(cfg)
-    if pasta_mod is None:
-        log(f"=== {nome}: nenhum modelo concluído '{cfg['prefixo']}*' em {cfg['procurar']}: saltado")
-        continue
-    emd = modelo_emd(pasta_mod)
-    pasta_m = os.path.join(PASTA_AVAL, nome)            # rasters classificados (partilhados)
-    pasta_c = os.path.join(pasta_m, f"corrida_{CORRIDA}")  # saídas desta corrida
-    os.makedirs(pasta_c, exist_ok=True)
-    log(f"=== {nome} | {emd}")
-    log(f"  saídas desta corrida: {pasta_c}")
-    acum = {(v, tol): [] for v in VERSOES for tol in TOLERANCIAS}
-    acum_px = {v: [] for v in VERSOES}
-    acum_tol = {(v, t): [] for v in VERSOES for t in TOLERANCIAS}
-
-    for folha in FOLHAS:
-        log(f"  {folha}")
-        tif = orto_entrada(cfg, folha)
-        ras = os.path.join(pasta_m, f"{folha}_classificado.tif")
-        anterior = None if REFAZER_INFERENCIA else existente(nome, f"{folha}_classificado.tif")
-        if anterior and anterior != ras:
-            log(f"    inferência reutilizada de {anterior}")
-            ras = anterior
-        try:
-            inferir(emd, tif, ras)
-        except arcpy.ExecuteError:
-            log(f"    ERRO na inferência; orto saltada:\n    {arcpy.GetMessages(2)}")
-            continue
-        frac, valores = fracao_via(ras)
-        log(f"    píxeis via: {frac:.1%} | valores no raster: {valores}")
-        if frac > MAX_FRACAO_VIA:
-            log(f"    ATENÇÃO: mais de {MAX_FRACAO_VIA:.0%} classificado como via: orto saltada")
-            continue
-
-        area = poligono_orto(tif, "memory/area")
-        ref = os.path.join(pasta_c, f"{folha}_referencia.shp")
-        referencia(cfg["referencia"], area, ref)
-        ref_pol = os.path.join(pasta_c, f"{folha}_referencia_pol.shp")
-        referencia_poligonos(ref, cfg["referencia"], area, ref_pol)
-        arcpy.management.Delete(area)
-        log(f"    referência {comprimento(ref) / 1000:.1f} km")
-
-        for versao in VERSOES:
-            log(f"    --- versão {versao}")
-            try:
-                ext, mascara = vetorizar_versao(versao, ras, pasta_c, folha)
-            except arcpy.ExecuteError:
-                log(f"      AVISO: versão '{versao}' falhou e foi saltada:\n"
-                    f"      {arcpy.GetMessages(2)}")
-                continue
-
-            cm = matriz_confusao(mascara, ref_pol)
-            pred_a, ref_a, cel = arrays_pixel(mascara, ref_pol)
-            ct = contagens_tolerancia(pred_a, ref_a, cel, TOLERANCIAS)
-            del pred_a, ref_a
-            for tol, c in ct.items():
-                acum_tol[(versao, tol)].append(c)
-                mt = metricas_tolerancia(c)
-                linhas_t.append([nome, versao, folha, tol] + [fmt(mt[k]) for k in CAMPOS_TOL])
-                if tol == 3.0:
-                    log(f"      píxel tol 3 m: precisão {fmt(mt['precisao'])} | recall "
-                        f"{fmt(mt['recall'])} | F1 {fmt(mt['f1'])} | IoU {fmt(mt['iou'])}")
-            acum_px[versao].append(cm)
-            mp = metricas_pixel(cm)
-            linhas_p.append([nome, versao, folha, cm["vp"], cm["fp"], cm["fn"], cm["vn"]]
-                            + [fmt(mp[k]) for k in CAMPOS_PIXEL])
-            log(f"      píxel: OA {fmt(mp['oa'])} | F1 via {fmt(mp['f1_via'])} | "
-                f"IoU via {fmt(mp['iou_via'])} | Kappa {fmt(mp['kappa'])}")
-
-            for tol in TOLERANCIAS:
-                m = medir(ref, ext, tol, cfg["referencia"])
-                acum[(versao, tol)].append(m)
-                r = metricas(m)
-                linhas_m.append([nome, versao, folha, tol, f"{m['l_ref'] / 1000:.3f}",
-                                 f"{m['l_ext'] / 1000:.3f}", fmt(r["completeness"]),
-                                 fmt(r["correctness"]), fmt(r["quality"])])
-                for c, l in m["ref_classe"].items():
-                    linhas_c.append([nome, versao, folha, tol, c, f"{l / 1000:.3f}",
-                                     f"{m['ok_classe'].get(c, 0) / 1000:.3f}",
-                                     fmt(razao(m["ok_classe"].get(c, 0), l))])
-                if tol == 3.0:
-                    log(f"      eixos tol 3 m: completeness {fmt(r['completeness'])} | "
-                        f"correctness {fmt(r['correctness'])} | quality {fmt(r['quality'])}")
-
-    # Totais: soma das matrizes e dos comprimentos (não a média das razões)
-    for versao in VERSOES:
-        if not acum_px[versao]:
-            continue
-        for tol in TOLERANCIAS:
-            tt = {k: sum(c[k] for c in acum_tol[(versao, tol)])
-                  for k in ("n_pred", "n_ref", "vp_p", "vp_r")}
-            mt = metricas_tolerancia(tt)
-            linhas_t.append([nome, versao, "TOTAL", tol] + [fmt(mt[k]) for k in CAMPOS_TOL])
-        tot_cm = {k: sum(c[k] for c in acum_px[versao]) for k in ("vp", "fp", "fn", "vn")}
-        mp = metricas_pixel(tot_cm)
-        linhas_p.append([nome, versao, "TOTAL", tot_cm["vp"], tot_cm["fp"], tot_cm["fn"],
-                         tot_cm["vn"]] + [fmt(mp[k]) for k in CAMPOS_PIXEL])
-        for tol in TOLERANCIAS:
-            lista = acum[(versao, tol)]
-            if not lista:
-                continue
-            tot = {k: sum(m[k] for m in lista) for k in ("l_ref", "l_ext", "l_ref_ok", "l_ext_ok")}
-            r = metricas(tot)
-            linhas_m.append([nome, versao, "TOTAL", tol, f"{tot['l_ref'] / 1000:.3f}",
-                             f"{tot['l_ext'] / 1000:.3f}", fmt(r["completeness"]),
-                             fmt(r["correctness"]), fmt(r["quality"])])
-            for c in sorted({c for m in lista for c in m["ref_classe"]}):
-                l = sum(m["ref_classe"].get(c, 0) for m in lista)
-                ok = sum(m["ok_classe"].get(c, 0) for m in lista)
-                linhas_c.append([nome, versao, "TOTAL", tol, c, f"{l / 1000:.3f}",
-                                 f"{ok / 1000:.3f}", fmt(razao(ok, l))])
-            if tol == 3.0:
-                log(f"  TOTAL {versao} | píxel F1 {fmt(mp['f1_via'])} | eixos tol 3 m: "
-                    f"completeness {fmt(r['completeness'])} | correctness "
-                    f"{fmt(r['correctness'])} | quality {fmt(r['quality'])}")
-
-
 def gravar(nome_csv, cabecalho, linhas):
     with open(os.path.join(PASTA_AVAL, nome_csv), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh, delimiter=";")
@@ -978,36 +830,211 @@ def gravar(nome_csv, cabecalho, linhas):
         w.writerows(linhas)
 
 
-gravar(f"matriz_confusao_{CORRIDA}.csv", ["modelo", "versao", "folha", "VP", "FP", "FN", "VN"] + CAMPOS_PIXEL,
-       linhas_p)
-gravar(f"pixel_tolerancia_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m"]
-       + CAMPOS_TOL, linhas_t)
-gravar(f"metricas_eixos_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m", "ref_km",
-                              "extracao_km", "completeness", "correctness", "quality"], linhas_m)
-gravar(f"completeness_classes_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m", "classe",
-                                    "ref_km", "detetado_km", "completeness"], linhas_c)
-# Comparação com os modelos de 4 bandas: métricas sobre os eixos (TOTAL) e diferença
-totais = {(r[0], r[1], r[3]): r for r in linhas_m if r[2] == "TOTAL"}
-linhas_cmp = []
-for m4, mn in COMPARAR:
-    for versao in VERSOES:
-        for tol in TOLERANCIAS:
-            a, b = totais.get((m4, versao, tol)), totais.get((mn, versao, tol))
-            if not a or not b:
+# ---------------------------------------------------------------------------
+def correr(pasta_aval, avaliar, pastas_reutilizar=(), comparar=None, **opcoes):
+    """Avalia os modelos de 'avaliar' e grava os CSV em pasta_aval.
+
+    pasta_aval        : pasta desta avaliação (CSV, pastas das corridas, inferências novas)
+    avaliar           : nomes de MODELOS a avaliar
+    pastas_reutilizar : avaliações anteriores de onde se reutilizam inferências e recortes
+    comparar          : pares (modelo de base, modelo a comparar); por omissão COMPARAR
+    opcoes            : qualquer valor de configuração em maiúsculas (MODO_TESTE,
+                        REFAZER_INFERENCIA, TOLERANCIAS, ...)
+    """
+    global PASTA_AVAL, PASTAS_REUTILIZAR, AVALIAR, COMPARAR
+    PASTA_AVAL, PASTAS_REUTILIZAR, AVALIAR = pasta_aval, list(pastas_reutilizar), list(avaliar)
+    if comparar is not None:
+        COMPARAR = list(comparar)
+    for chave, valor in opcoes.items():
+        if not chave.isupper() or chave not in globals():
+            raise SystemExit(f"Opção desconhecida em correr(): {chave}")
+        globals()[chave] = valor
+    desconhecidos = [n for n in AVALIAR if n not in MODELOS]
+    if desconhecidos:
+        raise SystemExit(f"Modelos desconhecidos em avaliar: {desconhecidos} (ver MODELOS)")
+
+    CORRIDA = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    os.makedirs(PASTA_AVAL, exist_ok=True)
+    PARAMETROS = dict(
+        corrida=CORRIDA, modo_teste=MODO_TESTE, versoes=VERSOES, tolerancias=TOLERANCIAS,
+        espessura_max=ESPESSURA_MAX, troco_min=TROCO_MIN, margem_espelho_m=MARGEM_ESPELHO_M,
+        janela_suave=JANELA_SUAVE, abertura_px=ABERTURA_PX, area_min_m2=AREA_MIN_M2,
+        buraco_max_m2=BURACO_MAX_M2, dangle_m=DANGLE_M, travessa_max_m=TRAVESSA_MAX_M,
+        angulo_travessa=ANGULO_TRAVESSA, colinear_min=COLINEAR_MIN, suave_m=SUAVE_M,
+        extender_m=EXTENDER_M, simplificar_m=SIMPLIFICAR_M,
+        batch_inferencia=BATCH_INFERENCIA, padding_max=PADDING_MAX,
+        pasta_aval=PASTA_AVAL, pastas_reutilizar=PASTAS_REUTILIZAR,
+        modelos={n: {"pasta": pasta_modelo(c), "mosaico": c.get("mosaico")}
+                 for n, c in MODELOS.items() if not AVALIAR or n in AVALIAR},
+    )
+    with open(os.path.join(PASTA_AVAL, f"parametros_{CORRIDA}.json"), "w", encoding="utf-8") as fh:
+        json.dump(PARAMETROS, fh, indent=2, ensure_ascii=False)
+    arcpy.env.outputCoordinateSystem = arcpy.Describe(
+        os.path.join(PASTA_ORTOS, TESTE[0] + ".tif")).spatialReference
+    FOLHAS = [ORTO_TESTE] if MODO_TESTE else TESTE
+
+    livre, total = gpu_livre_gb()
+    if livre is not None:
+        log(f"GPU: {livre:.1f} GB livres de {total:.1f} GB")
+        if livre < MIN_GPU_LIVRE_GB and REFAZER_INFERENCIA:
+            raise SystemExit(f"Menos de {MIN_GPU_LIVRE_GB} GB livres na GPU: não arrancar "
+                             "para não pôr em risco o treino em curso.")
+
+    log(f"Extensões para o Polygon to Centerline: {ESTADO_EXTENSOES}")
+    linhas_m, linhas_c, linhas_p, linhas_t = [], [], [], []
+    CAMPOS_TOL = ["precisao", "recall", "f1", "iou"]
+    log(f"Avaliação 44 | corrida {CORRIDA} | modo teste: {MODO_TESTE} | ortos: {', '.join(FOLHAS)} "
+        f"| versões: {VERSOES} | tolerâncias: {TOLERANCIAS} m")
+
+    for nome, cfg in MODELOS.items():
+        if AVALIAR and nome not in AVALIAR:
+            continue
+        pasta_mod = pasta_modelo(cfg)
+        if pasta_mod is None:
+            log(f"=== {nome}: nenhum modelo concluído '{cfg['prefixo']}*' em {cfg['procurar']}: saltado")
+            continue
+        emd = modelo_emd(pasta_mod)
+        pasta_m = os.path.join(PASTA_AVAL, nome)            # rasters classificados (partilhados)
+        pasta_c = os.path.join(pasta_m, f"corrida_{CORRIDA}")  # saídas desta corrida
+        os.makedirs(pasta_c, exist_ok=True)
+        log(f"=== {nome} | {emd}")
+        log(f"  saídas desta corrida: {pasta_c}")
+        acum = {(v, tol): [] for v in VERSOES for tol in TOLERANCIAS}
+        acum_px = {v: [] for v in VERSOES}
+        acum_tol = {(v, t): [] for v in VERSOES for t in TOLERANCIAS}
+
+        for folha in FOLHAS:
+            log(f"  {folha}")
+            tif = orto_entrada(cfg, folha)
+            ras = os.path.join(pasta_m, f"{folha}_classificado.tif")
+            anterior = None if REFAZER_INFERENCIA else existente(nome, f"{folha}_classificado.tif")
+            if anterior and anterior != ras:
+                log(f"    inferência reutilizada de {anterior}")
+                ras = anterior
+            try:
+                inferir(emd, tif, ras)
+            except arcpy.ExecuteError:
+                log(f"    ERRO na inferência; orto saltada:\n    {arcpy.GetMessages(2)}")
                 continue
-            va = [float(x) if x != "" else None for x in a[6:9]]
-            vb = [float(x) if x != "" else None for x in b[6:9]]
-            dif = [fmt(y - x) if x is not None and y is not None else "" for x, y in zip(va, vb)]
-            linhas_cmp.append([m4, mn, versao, tol, a[4], a[5], b[5]] + list(a[6:9]) + list(b[6:9]) + dif)
-            if tol == 3.0:
-                log(f"  {m4} vs {mn} | {versao} | tol 3 m: quality {a[8]} -> {b[8]} "
-                    f"({dif[2]}) | completeness {a[6]} -> {b[6]} | correctness {a[7]} -> {b[7]}")
-if linhas_cmp:
-    gravar(f"comparacao_{CORRIDA}.csv",
-           ["modelo_4b", "modelo_cmp", "versao", "tolerancia_m", "ref_km", "extracao_km_4b",
-            "extracao_km_cmp", "completeness_4b", "correctness_4b", "quality_4b",
-            "completeness_cmp", "correctness_cmp", "quality_cmp",
-            "dif_completeness", "dif_correctness", "dif_quality"], linhas_cmp)
-else:
-    log("  sem pares de COMPARAR avaliados nesta corrida: comparação não gravada")
-log(f"Concluído -> {PASTA_AVAL}")
+            frac, valores = fracao_via(ras)
+            log(f"    píxeis via: {frac:.1%} | valores no raster: {valores}")
+            if frac > MAX_FRACAO_VIA:
+                log(f"    ATENÇÃO: mais de {MAX_FRACAO_VIA:.0%} classificado como via: orto saltada")
+                continue
+
+            area = poligono_orto(tif, "memory/area")
+            ref = os.path.join(pasta_c, f"{folha}_referencia.shp")
+            referencia(cfg["referencia"], area, ref)
+            ref_pol = os.path.join(pasta_c, f"{folha}_referencia_pol.shp")
+            referencia_poligonos(ref, cfg["referencia"], area, ref_pol)
+            arcpy.management.Delete(area)
+            log(f"    referência {comprimento(ref) / 1000:.1f} km")
+
+            for versao in VERSOES:
+                log(f"    --- versão {versao}")
+                try:
+                    ext, mascara = vetorizar_versao(versao, ras, pasta_c, folha)
+                except arcpy.ExecuteError:
+                    log(f"      AVISO: versão '{versao}' falhou e foi saltada:\n"
+                        f"      {arcpy.GetMessages(2)}")
+                    continue
+
+                cm = matriz_confusao(mascara, ref_pol)
+                pred_a, ref_a, cel = arrays_pixel(mascara, ref_pol)
+                ct = contagens_tolerancia(pred_a, ref_a, cel, TOLERANCIAS)
+                del pred_a, ref_a
+                for tol, c in ct.items():
+                    acum_tol[(versao, tol)].append(c)
+                    mt = metricas_tolerancia(c)
+                    linhas_t.append([nome, versao, folha, tol] + [fmt(mt[k]) for k in CAMPOS_TOL])
+                    if tol == 3.0:
+                        log(f"      píxel tol 3 m: precisão {fmt(mt['precisao'])} | recall "
+                            f"{fmt(mt['recall'])} | F1 {fmt(mt['f1'])} | IoU {fmt(mt['iou'])}")
+                acum_px[versao].append(cm)
+                mp = metricas_pixel(cm)
+                linhas_p.append([nome, versao, folha, cm["vp"], cm["fp"], cm["fn"], cm["vn"]]
+                                + [fmt(mp[k]) for k in CAMPOS_PIXEL])
+                log(f"      píxel: OA {fmt(mp['oa'])} | F1 via {fmt(mp['f1_via'])} | "
+                    f"IoU via {fmt(mp['iou_via'])} | Kappa {fmt(mp['kappa'])}")
+
+                for tol in TOLERANCIAS:
+                    m = medir(ref, ext, tol, cfg["referencia"])
+                    acum[(versao, tol)].append(m)
+                    r = metricas(m)
+                    linhas_m.append([nome, versao, folha, tol, f"{m['l_ref'] / 1000:.3f}",
+                                     f"{m['l_ext'] / 1000:.3f}", fmt(r["completeness"]),
+                                     fmt(r["correctness"]), fmt(r["quality"])])
+                    for c, l in m["ref_classe"].items():
+                        linhas_c.append([nome, versao, folha, tol, c, f"{l / 1000:.3f}",
+                                         f"{m['ok_classe'].get(c, 0) / 1000:.3f}",
+                                         fmt(razao(m["ok_classe"].get(c, 0), l))])
+                    if tol == 3.0:
+                        log(f"      eixos tol 3 m: completeness {fmt(r['completeness'])} | "
+                            f"correctness {fmt(r['correctness'])} | quality {fmt(r['quality'])}")
+
+        # Totais: soma das matrizes e dos comprimentos (não a média das razões)
+        for versao in VERSOES:
+            if not acum_px[versao]:
+                continue
+            for tol in TOLERANCIAS:
+                tt = {k: sum(c[k] for c in acum_tol[(versao, tol)])
+                      for k in ("n_pred", "n_ref", "vp_p", "vp_r")}
+                mt = metricas_tolerancia(tt)
+                linhas_t.append([nome, versao, "TOTAL", tol] + [fmt(mt[k]) for k in CAMPOS_TOL])
+            tot_cm = {k: sum(c[k] for c in acum_px[versao]) for k in ("vp", "fp", "fn", "vn")}
+            mp = metricas_pixel(tot_cm)
+            linhas_p.append([nome, versao, "TOTAL", tot_cm["vp"], tot_cm["fp"], tot_cm["fn"],
+                             tot_cm["vn"]] + [fmt(mp[k]) for k in CAMPOS_PIXEL])
+            for tol in TOLERANCIAS:
+                lista = acum[(versao, tol)]
+                if not lista:
+                    continue
+                tot = {k: sum(m[k] for m in lista) for k in ("l_ref", "l_ext", "l_ref_ok", "l_ext_ok")}
+                r = metricas(tot)
+                linhas_m.append([nome, versao, "TOTAL", tol, f"{tot['l_ref'] / 1000:.3f}",
+                                 f"{tot['l_ext'] / 1000:.3f}", fmt(r["completeness"]),
+                                 fmt(r["correctness"]), fmt(r["quality"])])
+                for c in sorted({c for m in lista for c in m["ref_classe"]}):
+                    l = sum(m["ref_classe"].get(c, 0) for m in lista)
+                    ok = sum(m["ok_classe"].get(c, 0) for m in lista)
+                    linhas_c.append([nome, versao, "TOTAL", tol, c, f"{l / 1000:.3f}",
+                                     f"{ok / 1000:.3f}", fmt(razao(ok, l))])
+                if tol == 3.0:
+                    log(f"  TOTAL {versao} | píxel F1 {fmt(mp['f1_via'])} | eixos tol 3 m: "
+                        f"completeness {fmt(r['completeness'])} | correctness "
+                        f"{fmt(r['correctness'])} | quality {fmt(r['quality'])}")
+
+
+    gravar(f"matriz_confusao_{CORRIDA}.csv", ["modelo", "versao", "folha", "VP", "FP", "FN", "VN"] + CAMPOS_PIXEL,
+           linhas_p)
+    gravar(f"pixel_tolerancia_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m"]
+           + CAMPOS_TOL, linhas_t)
+    gravar(f"metricas_eixos_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m", "ref_km",
+                                  "extracao_km", "completeness", "correctness", "quality"], linhas_m)
+    gravar(f"completeness_classes_{CORRIDA}.csv", ["modelo", "versao", "folha", "tolerancia_m", "classe",
+                                        "ref_km", "detetado_km", "completeness"], linhas_c)
+    # Comparação com os modelos de 4 bandas: métricas sobre os eixos (TOTAL) e diferença
+    totais = {(r[0], r[1], r[3]): r for r in linhas_m if r[2] == "TOTAL"}
+    linhas_cmp = []
+    for m4, mn in COMPARAR:
+        for versao in VERSOES:
+            for tol in TOLERANCIAS:
+                a, b = totais.get((m4, versao, tol)), totais.get((mn, versao, tol))
+                if not a or not b:
+                    continue
+                va = [float(x) if x != "" else None for x in a[6:9]]
+                vb = [float(x) if x != "" else None for x in b[6:9]]
+                dif = [fmt(y - x) if x is not None and y is not None else "" for x, y in zip(va, vb)]
+                linhas_cmp.append([m4, mn, versao, tol, a[4], a[5], b[5]] + list(a[6:9]) + list(b[6:9]) + dif)
+                if tol == 3.0:
+                    log(f"  {m4} vs {mn} | {versao} | tol 3 m: quality {a[8]} -> {b[8]} "
+                        f"({dif[2]}) | completeness {a[6]} -> {b[6]} | correctness {a[7]} -> {b[7]}")
+    if linhas_cmp:
+        gravar(f"comparacao_{CORRIDA}.csv",
+               ["modelo_4b", "modelo_cmp", "versao", "tolerancia_m", "ref_km", "extracao_km_4b",
+                "extracao_km_cmp", "completeness_4b", "correctness_4b", "quality_4b",
+                "completeness_cmp", "correctness_cmp", "quality_cmp",
+                "dif_completeness", "dif_correctness", "dif_quality"], linhas_cmp)
+    else:
+        log("  sem pares de COMPARAR avaliados nesta corrida: comparação não gravada")
+    log(f"Concluído -> {PASTA_AVAL}")

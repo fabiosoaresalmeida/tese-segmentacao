@@ -3,7 +3,7 @@ r"""
 45_figuras_RViaria.py  (ArcGIS Pro 3.6)
 
 Figuras de comparação visual da rede viária, a partir dos resultados do
-44_avaliar_RViaria.py. Regra: comparar sempre o mesmo tipo de objeto
+1_4bandas_NIR/44_avaliar_4bandas.py. Regra: comparar sempre o mesmo tipo de objeto
 (áreas com áreas, linhas com linhas) e mostrar o que as métricas medem.
 
   A  fig_A_<recorte>.png        DO MODELO AO RESULTADO FINAL (uma linha por modelo)
@@ -37,7 +37,7 @@ Recortes: (título, orto, x, y, lado em m, modelos).
 As coordenadas escolhidas são escritas no ecrã para se poderem fixar ou ajustar.
 
 Correr na linha de comandos (arcgispro-py3):
-    python "D:\Users\Cap_Almeida\Projeto\Python\45_figuras_RViaria.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\2_RedeViaria\5_Avaliacao_Figuras\45_figuras_RViaria.py"
 """
 import os
 import glob

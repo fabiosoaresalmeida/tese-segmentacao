@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 r"""
-MTRE_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py
+4_4bandas_RGB_nDSM/42_Export_RViaria_rgb_ndsm.py
 Export Training Data For Deep Learning (Classified Tiles), chips 512, a partir do
 ortomosaico RGB + nDSM de 4 bandas (R, G, B, nDSM; criado pelo
 0_Ortomosaico/04b_Adiciona_nDSM_RGB.py), para treinar o Multi-Task Road Extractor com
@@ -9,7 +9,7 @@ e o MTRE com nDSM (RGB + NIR + nDSM). Dois conjuntos binários:
   - rede_viaria: via pavimentada + não pavimentada
   - ferrovia:    caminho de ferro
 
-Tudo o resto é IGUAL ao MTRE/42_Export_RViaria.py (etiquetas, máscara, chips 512,
+Tudo o resto é IGUAL ao 1_4bandas_NIR/MTRE/42_Export_RViaria.py (etiquetas, máscara, chips 512,
 passo 256), para que a única diferença entre os modelos sejam as bandas de entrada.
 
 Antes de exportar, verifica o ortomosaico RGB + nDSM contra o de 4 bandas e o de 5 bandas:

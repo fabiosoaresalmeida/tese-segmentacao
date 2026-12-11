@@ -1,0 +1,14 @@
+AVALIACAO DOS MODELOS - total das ortos de teste, referencias na posicao original
+Data: 2026-12-09 22:40
+
+REFERENCIA: edicao  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\a_constr_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseD_mds       unet_resnet50_b8_20261206_174346        0.802  0.740  0.9899  0.765  0.770  0.767 |  0.596 0.523  0.557 0.765  225 0.666    -3.3  1.91   1.25
+
+REFERENCIA: fotogrametria  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\construcoes_fotogrametria_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseD_mds       unet_resnet50_b8_20261206_174346        0.802  0.740  0.9899  0.765  0.770  0.767 |  0.594 0.523  0.556 0.765  217 0.668    -3.6  1.88   1.24
+
+UA, PA, OA, kappa, F1px: ao pixel, classificacao, classe edificio. F1pg: F1 ao pixel dos poligonos regularizados (produto final). P, R, F1obj: por objeto, poligonos regularizados (IoU >= 0.5). cob: cobertura >= 50 %. fus: fusoes. erroA%: erro de area medio. desl: deslocamento do centroide (m). dcont: distancia media entre contornos (m).

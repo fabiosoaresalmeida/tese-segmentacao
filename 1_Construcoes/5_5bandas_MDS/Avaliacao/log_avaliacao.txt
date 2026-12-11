@@ -1,0 +1,47 @@
+[2026-12-09 22:12:56] ============================================================
+[2026-12-09 22:12:56] Avaliacao iniciada | modo_teste=False | grupos=['faseD_mds'] | referencias=['edicao', 'fotogrametria']
+[2026-12-09 22:12:58] Referencia edicao: 3415 edificios na zona de teste, 60 nas margens (a_constr_Limpa.shp)
+[2026-12-09 22:12:58] Referencia fotogrametria: 3401 edificios na zona de teste, 60 nas margens (construcoes_fotogrametria_Limpa.shp)
+[2026-12-09 22:12:58] GRUPO faseD_mds | modelos em D:\DL\Modelos\126_construcoes_mds | ortomosaico D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_mds\126_MDS.tif
+[2026-12-09 22:12:58]    1 modelos: ['unet_resnet50_b8_20261206_174346']
+[2026-12-09 22:12:58]    [faseD_mds] a recortar 126-I-3 com 256 m de contexto
+[2026-12-09 22:13:30]    [faseD_mds] 126-I-3 | edicao: 1295 edificios de referencia, 34 nas margens
+[2026-12-09 22:13:33]    [faseD_mds] 126-I-3 | fotogrametria: 1287 edificios de referencia, 34 nas margens
+[2026-12-09 22:13:33]    [faseD_mds] a recortar 126-II-3 com 256 m de contexto
+[2026-12-09 22:14:20]       bordas espelhadas: baixo 512 px
+[2026-12-09 22:14:25]    [faseD_mds] 126-II-3 | edicao: 1063 edificios de referencia, 14 nas margens
+[2026-12-09 22:14:27]    [faseD_mds] 126-II-3 | fotogrametria: 1058 edificios de referencia, 14 nas margens
+[2026-12-09 22:14:28]    [faseD_mds] a recortar 126-IV-1 com 256 m de contexto
+[2026-12-09 22:15:14]       bordas espelhadas: cima 512 px
+[2026-12-09 22:15:19]    [faseD_mds] 126-IV-1 | edicao: 1057 edificios de referencia, 12 nas margens
+[2026-12-09 22:15:22]    [faseD_mds] 126-IV-1 | fotogrametria: 1056 edificios de referencia, 12 nas margens
+[2026-12-09 22:15:22] MODELO faseD_mds | unet_resnet50_b8_20261206_174346 | 5 bandas
+[2026-12-09 22:24:17]    126-I-3: classificacao em 8.9 min
+[2026-12-09 22:25:09]    126-I-3 | edicao: pixel F1=0.791 | objeto F1=0.598 R=0.550 fusoes=111 IoU=0.679 dist.contorno=1.23 m
+[2026-12-09 22:25:36]    126-I-3 | fotogrametria: pixel F1=0.793 | objeto F1=0.603 R=0.556 fusoes=104 IoU=0.682 dist.contorno=1.21 m
+[2026-12-09 22:25:36]    126-I-3: concluida em 10.2 min
+[2026-12-09 22:31:47]    126-II-3: classificacao em 6.2 min
+[2026-12-09 22:32:32]    126-II-3 | edicao: pixel F1=0.746 | objeto F1=0.523 R=0.527 fusoes=29 IoU=0.651 dist.contorno=1.38 m
+[2026-12-09 22:32:55]    126-II-3 | fotogrametria: pixel F1=0.742 | objeto F1=0.503 R=0.509 fusoes=29 IoU=0.650 dist.contorno=1.39 m
+[2026-12-09 22:32:55]    126-II-3: concluida em 7.3 min
+[2026-12-09 22:39:04]    126-IV-1: classificacao em 6.2 min
+[2026-12-09 22:39:42]    126-IV-1 | edicao: pixel F1=0.763 | objeto F1=0.544 R=0.485 fusoes=85 IoU=0.664 dist.contorno=1.15 m
+[2026-12-09 22:40:03]    126-IV-1 | fotogrametria: pixel F1=0.766 | objeto F1=0.556 R=0.496 fusoes=84 IoU=0.666 dist.contorno=1.13 m
+[2026-12-09 22:40:03]    126-IV-1: concluida em 7.1 min
+[2026-12-09 22:40:03]    TOTAL unet_resnet50_b8_20261206_174346 | edicao: pixel F1=0.770 | objeto F1=0.557 fusoes=225 dist.contorno=1.25 m
+[2026-12-09 22:40:03]    TOTAL unet_resnet50_b8_20261206_174346 | fotogrametria: pixel F1=0.770 | objeto F1=0.556 fusoes=217 dist.contorno=1.24 m
+[2026-12-09 22:40:03] AVALIACAO DOS MODELOS - total das ortos de teste, referencias na posicao original
+Data: 2026-12-09 22:40
+
+REFERENCIA: edicao  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\a_constr_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseD_mds       unet_resnet50_b8_20261206_174346        0.802  0.740  0.9899  0.765  0.770  0.767 |  0.596 0.523  0.557 0.765  225 0.666    -3.3  1.91   1.25
+
+REFERENCIA: fotogrametria  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\construcoes_fotogrametria_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseD_mds       unet_resnet50_b8_20261206_174346        0.802  0.740  0.9899  0.765  0.770  0.767 |  0.594 0.523  0.556 0.765  217 0.668    -3.6  1.88   1.24
+
+UA, PA, OA, kappa, F1px: ao pixel, classificacao, classe edificio. F1pg: F1 ao pixel dos poligonos regularizados (produto final). P, R, F1obj: por objeto, poligonos regularizados (IoU >= 0.5). cob: cobertura >= 50 %. fus: fusoes. erroA%: erro de area medio. desl: deslocamento do centroide (m). dcont: distancia media entre contornos (m).
+[2026-12-09 22:40:03] Avaliacao terminada

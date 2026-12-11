@@ -117,8 +117,8 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 | `log_avaliacao.txt` | registo da avaliação |
 
 Os valores das outras fases estão em:
-- `../../1_4bandas_NIR/resultados/126-4bandas` (A);
-- `../../2_5bandas_nDSM/resultados/126-5bandas` (B);
+- `../../1_4bandas_NIR/Avaliacao` (A);
+- `../../2_5bandas_nDSM/Avaliacao` (B);
 - `../../6_4bandas_RGB_nDSM/Avaliacao` (E).
 
 A tabela A × B × C × E também pode ser gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.

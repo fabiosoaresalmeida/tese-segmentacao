@@ -12,7 +12,7 @@ r"""
 
 Se os chips ja existirem, sao reutilizados e verificados (4 bandas).
 
-Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\6_4bandas_RGB_nDSM:
+Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\5_4bandas_RGB_nDSM:
     python 07_exportar_chips_RGB_nDSM.py
 """
 import os

@@ -15,7 +15,7 @@ depois de uma interrupcao).
 Registos em PASTA_MODELOS_MDS: log_treinos.txt, resumo_treinos.csv, epocas_treinos.csv.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, GPU livre), na pasta
-1_Construcoes\5_5bandas_MDS:
+1_Construcoes\4_5bandas_MDS:
     python 08_treinar_modelos_MDS.py            treino completo
     python 08_treinar_modelos_MDS.py teste      1 epoca (verificacao)
 ANTES DE CORRER: "CUDA - Sysmem Fallback Policy" = "Prefer No Sysmem Fallback" e

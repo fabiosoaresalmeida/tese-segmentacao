@@ -14,7 +14,7 @@ classificacoes e poligonos.gdb. As classificacoes ja feitas sao reaproveitadas, 
 isso pode-se correr outra vez depois de uma interrupcao.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, sem treinos na GPU),
-na pasta 1_Construcoes\5_5bandas_MDS:
+na pasta 1_Construcoes\4_5bandas_MDS:
     python 09_avaliar_modelos_MDS.py
 """
 import os

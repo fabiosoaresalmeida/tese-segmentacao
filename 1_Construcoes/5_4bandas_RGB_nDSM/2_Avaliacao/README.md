@@ -132,7 +132,7 @@ Os valores são o F1 por objeto, com polígonos regularizados e a referência da
 \* A U-Net R152 da fase C ficou subtreinada (parou na época 11), por isso o ganho está sobrestimado.
 † O SAMLoRA da fase E ficou subtreinado (parou na época 13); o da fase C treinou 34 épocas.
 
-Na U-Net R50, o caso mais limpo, o nDSM dá **+0,091 no F1 por objeto**, +0,048 no F1 ao píxel, −0,28 m no deslocamento do centroide e −21 fusões. É a mesma ordem de grandeza do ganho do nDSM sobre as 4 bandas (B − A = +0,097). O efeito do nDSM é, portanto, o mesmo com ou sem NIR, e o NIR não acrescenta nada (C ≈ A, E ≈ B). A tabela completa A × B × C × E é gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
+Na U-Net R50, o caso mais limpo, o nDSM dá **+0,091 no F1 por objeto**, +0,048 no F1 ao píxel, −0,28 m no deslocamento do centroide e −21 fusões. É a mesma ordem de grandeza do ganho do nDSM sobre as 4 bandas (B − A = +0,097). O efeito do nDSM é, portanto, o mesmo com ou sem NIR, e o NIR não acrescenta nada (C ≈ A, E ≈ B). A tabela completa A × B × C × E é gerada pelo `6_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
 
 ## Ficheiros
 

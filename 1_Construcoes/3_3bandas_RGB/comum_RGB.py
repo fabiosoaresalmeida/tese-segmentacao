@@ -16,11 +16,11 @@ Ordem (na pasta 1_Construcoes\3_3bandas_RGB):
     python 07_exportar_chips_RGB.py    ortomosaico RGB (se faltar) e chips RGB   (CPU, horas)
     python 08_treinar_modelos_RGB.py   treino dos 4 modelos                     (GPU)
     python 09_avaliar_modelos_RGB.py   avaliacao nas 3 ortos de teste            (GPU, ~2-3 h)
-e depois, na pasta 1_Construcoes\4_Avaliacao_Figuras:
+e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 13_comparar_fases.py        tabela A (4 bandas) x B (nDSM) x C (RGB)
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 4_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys

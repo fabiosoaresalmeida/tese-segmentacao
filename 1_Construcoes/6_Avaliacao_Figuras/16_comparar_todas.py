@@ -7,13 +7,13 @@ Python com a biblioteca padrao (o matplotlib, se existir, e usado so para o graf
   A  R, G, B, NIR                 1_4bandas_NIR/2_Avaliacao
   B  R, G, B, NIR + nDSM          2_5bandas_nDSM/2_Avaliacao
   C  R, G, B                      3_3bandas_RGB/2_Avaliacao
-  D  R, G, B, NIR + MDS           5_5bandas_MDS/2_Avaliacao
-  E  R, G, B + nDSM               6_4bandas_RGB_nDSM/2_Avaliacao
+  D  R, G, B, NIR + MDS           4_5bandas_MDS/2_Avaliacao
+  E  R, G, B + nDSM               5_4bandas_RGB_nDSM/2_Avaliacao
 
 Usa o TOTAL das 3 ortos de teste e a referencia REFERENCIA (edicao, por omissao). As metricas por
 objeto sao dos poligonos regularizados (produto final); F1px e kappa sao da classificacao.
 
-Saidas (pasta 4_Avaliacao_Figuras/comparacao_fases/, ou a indicada com --saida):
+Saidas (pasta 6_Avaliacao_Figuras/comparacao_fases/, ou a indicada com --saida):
   comparacao_fases.txt              tabelas para ler (e para a tese):
                                       1. F1 por objeto, modelo x fase
                                       2. todas as metricas, por modelo e fase
@@ -26,7 +26,7 @@ Saidas (pasta 4_Avaliacao_Figuras/comparacao_fases/, ou a indicada com --saida):
   comparacao_f1_objeto.png          grafico de barras do F1 por objeto (se houver matplotlib);
                                     barras tracejadas = modelos cortados cedo pela paragem antecipada
 
-Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\4_Avaliacao_Figuras:
+Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 16_comparar_todas.py
     python 16_comparar_todas.py --referencia fotogrametria
     python 16_comparar_todas.py --saida D:\outra\pasta
@@ -47,8 +47,8 @@ FASES = [
     ("A", "RGB+NIR",      "1_4bandas_NIR/2_Avaliacao",      "20 epocas fixas"),
     ("B", "RGB+NIR+nDSM", "2_5bandas_nDSM/2_Avaliacao",     "20 epocas fixas"),
     ("C", "RGB",          "3_3bandas_RGB/2_Avaliacao",      "ate 50 epocas, paragem antecipada"),
-    ("D", "RGB+NIR+MDS",  "5_5bandas_MDS/2_Avaliacao",      "20 epocas fixas"),
-    ("E", "RGB+nDSM",     "6_4bandas_RGB_nDSM/2_Avaliacao", "ate 50 epocas, paragem antecipada"),
+    ("D", "RGB+NIR+MDS",  "4_5bandas_MDS/2_Avaliacao",      "20 epocas fixas"),
+    ("E", "RGB+nDSM",     "5_4bandas_RGB_nDSM/2_Avaliacao", "ate 50 epocas, paragem antecipada"),
 ]
 # Modelos comparados entre fases: (inicio do nome da pasta do modelo, nome a mostrar)
 MODELOS = [

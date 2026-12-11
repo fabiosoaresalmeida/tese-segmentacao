@@ -17,15 +17,15 @@ Os scripts da fase E NAO alteram os originais: importam o 07, o 08 e o 09 das ou
 mudam so a configuracao (ortomosaico, pastas, lista de modelos) e chamam o main() de cada
 um. Assim os chips (mesmas posicoes e rotulos), o treino e as metricas sao os das outras fases.
 
-Ordem (na pasta 1_Construcoes\6_4bandas_RGB_nDSM):
+Ordem (na pasta 1_Construcoes\5_4bandas_RGB_nDSM):
     python 07_exportar_chips_RGB_nDSM.py    verifica o ortomosaico e exporta os chips  (CPU, horas)
     python 08_treinar_modelos_RGB_nDSM.py   treino dos 4 modelos                       (GPU)
     python 09_avaliar_modelos_RGB_nDSM.py   avaliacao nas 3 ortos de teste             (GPU, ~2-3 h)
-e depois, na pasta 1_Construcoes\4_Avaliacao_Figuras:
+e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 15_comparar_RGB_nDSM.py          tabela A x B x C x E
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 4_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys
@@ -34,7 +34,7 @@ import importlib.util
 
 # ============================================================ CONFIGURACAO
 PROJETO = r"D:\Users\Cap_Almeida\Projeto"
-PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (6_4bandas_RGB_nDSM)
+PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (5_4bandas_RGB_nDSM)
 PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, com as subpastas das fases
 
 # Ortomosaico RGB (3 bandas, so para verificar a grelha) e o RGB + nDSM (4 bandas),

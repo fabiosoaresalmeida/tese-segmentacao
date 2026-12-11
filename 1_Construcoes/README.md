@@ -9,8 +9,8 @@ Foram comparadas três arquiteturas (U-Net, DeepLabV3 e SAMLoRA) com cinco combi
 | **A** | `1_4bandas_NIR` | R, G, B, NIR | 9 (U-Net ResNet-34/50/101/152, DeepLabV3 ResNet-34/50/101, SAMLoRA ViT-B/L) | 20 épocas fixas |
 | **B** | `2_5bandas_nDSM` | R, G, B, NIR + nDSM | 4 (U-Net ResNet-50 e 152, DeepLabV3 ResNet-101, SAMLoRA ViT-L) | 20 épocas fixas |
 | **C** | `3_3bandas_RGB` | R, G, B | os 4 da fase B | até 50 épocas, paragem antecipada (parou após: U-Net R50 25, U-Net R152 12, DeepLab 12, SAMLoRA 34 épocas) |
-| **D** | `5_5bandas_MDS` | R, G, B, NIR + MDS (altitude absoluta) | U-Net ResNet-50 | 20 épocas fixas |
-| **E** | `6_4bandas_RGB_nDSM` | R, G, B + nDSM | os 4 da fase B | até 50 épocas, paragem antecipada (parou após: U-Net R50 18, U-Net R152 28, DeepLab 9, SAMLoRA 14 épocas) |
+| **D** | `4_5bandas_MDS` | R, G, B, NIR + MDS (altitude absoluta) | U-Net ResNet-50 | 20 épocas fixas |
+| **E** | `5_4bandas_RGB_nDSM` | R, G, B + nDSM | os 4 da fase B | até 50 épocas, paragem antecipada (parou após: U-Net R50 18, U-Net R152 28, DeepLab 9, SAMLoRA 14 épocas) |
 
 Em todas as fases, os vetores de edifícios são usados na **posição original** da restituição (ao nível do telhado), e a avaliação é feita contra essa posição. Os chips (16 508, de 256 × 256 px com passo 128) são os mesmos em todas as fases; só mudam as bandas.
 
@@ -56,15 +56,15 @@ Total das 3 ortofotos de teste (3415 edifícios de referência), referência da 
 
 O desvio residual (cerca de 1,5 m) resulta de a ortofotografia ter sido retificada com o MDT, o que desloca os telhados até cerca de 2 m. As referências da edição e da fotogrametria dão resultados praticamente iguais (diferenças ≤ 0,006 no F1 por objeto).
 
-A tabela completa (todas as métricas e as diferenças entre fases) está em `4_Avaliacao_Figuras/comparacao_fases/comparacao_fases.txt`, gerada pelo `16_comparar_todas.py`. Cada fase tem a análise completa no README da sua pasta `2_Avaliacao/`:
+A tabela completa (todas as métricas e as diferenças entre fases) está em `6_Avaliacao_Figuras/comparacao_fases/comparacao_fases.txt`, gerada pelo `16_comparar_todas.py`. Cada fase tem a análise completa no README da sua pasta `2_Avaliacao/`:
 
 | Fase | Pasta | Conclusão |
 |---|---|---|
 | A | `1_4bandas_NIR/2_Avaliacao` | a U-Net é a melhor arquitetura; o codificador conta pouco |
 | B | `2_5bandas_nDSM/2_Avaliacao` | o nDSM melhora todos os modelos (+0,054 a +0,097 no F1 por objeto) |
 | C | `3_3bandas_RGB/2_Avaliacao` | sem o NIR, a U-Net não perde nada |
-| D | `5_5bandas_MDS/2_Avaliacao` | o MDS não melhora |
-| E | `6_4bandas_RGB_nDSM/2_Avaliacao` | RGB + nDSM chega aos resultados das 5 bandas |
+| D | `4_5bandas_MDS/2_Avaliacao` | o MDS não melhora |
+| E | `5_4bandas_RGB_nDSM/2_Avaliacao` | RGB + nDSM chega aos resultados das 5 bandas |
 
 ## Estrutura
 
@@ -91,31 +91,31 @@ A tabela completa (todas as métricas e as diferenças entre fases) está em `4_
 │   ├── 09_avaliar_modelos_RGB.py       avaliação (usa o 09)
 │   ├── 1_Resultados_Treino/            registos do treino (+ U-Net R152 com 20 épocas)
 │   └── 2_Avaliacao/                    resultados e análise da fase C
-├── 4_Avaliacao_Figuras/                comum a todas as fases
-│   ├── 09_avaliar_modelos.py           avaliação na zona de teste (píxel e objeto), por grupos
-│   ├── 10_figuras.py                   mapas de erros e comparação fase A × fase B
-│   ├── 11_figuras_2.py                 figuras da tese com arcpy (2, 3, 4, 5, 7, 13)
-│   ├── 12_figuras_sem_arcpy.py         figuras da tese sem arcpy (1, 6, 8, 9, 12)
-│   ├── 13_comparar_fases.py            tabela A × B × C (lê os CSV do 09)
-│   ├── 14_comparar_MDS.py              tabela A × B × D
-│   ├── 15_comparar_RGB_nDSM.py         tabela A × B × C × E
-│   ├── 16_comparar_todas.py            comparação de TODAS as fases a partir das pastas 2_Avaliacao/ (sem arcpy)
-│   ├── comparacao_fases/               saídas do 16 (tabelas .txt/.csv e gráfico do F1 por objeto)
-│   └── figuras/                        figuras geradas pelo 10_figuras.py
-├── 5_5bandas_MDS/                      fase D
+├── 4_5bandas_MDS/                      fase D
 │   ├── comum_MDS.py                    configuração
 │   ├── 07_exportar_chips_MDS.py        verifica o 126_MDS.tif e exporta os chips (usa o 07 da fase A)
 │   ├── 08_treinar_modelos_MDS.py       treino da U-Net ResNet-50 (usa o 08 da fase B)
 │   ├── 09_avaliar_modelos_MDS.py       avaliação (usa o 09)
 │   ├── 1_Resultados_Treino/            registos do treino (log, resumo, épocas)
 │   └── 2_Avaliacao/                    resultados e análise da fase D
-└── 6_4bandas_RGB_nDSM/                 fase E
-    ├── comum_RGB_nDSM.py               configuração
-    ├── 07_exportar_chips_RGB_nDSM.py   verifica o 126_RGB_nDSM.tif e exporta os chips (usa o 07 da fase A)
-    ├── 08_treinar_modelos_RGB_nDSM.py  treino dos 4 modelos (usa o 08 da fase B)
-    ├── 09_avaliar_modelos_RGB_nDSM.py  avaliação (usa o 09)
-    ├── 1_Resultados_Treino/            registos do treino (log, resumo, épocas)
-    └── 2_Avaliacao/                    resultados e análise da fase E
+├── 5_4bandas_RGB_nDSM/                 fase E
+│   ├── comum_RGB_nDSM.py               configuração
+│   ├── 07_exportar_chips_RGB_nDSM.py   verifica o 126_RGB_nDSM.tif e exporta os chips (usa o 07 da fase A)
+│   ├── 08_treinar_modelos_RGB_nDSM.py  treino dos 4 modelos (usa o 08 da fase B)
+│   ├── 09_avaliar_modelos_RGB_nDSM.py  avaliação (usa o 09)
+│   ├── 1_Resultados_Treino/            registos do treino (log, resumo, épocas)
+│   └── 2_Avaliacao/                    resultados e análise da fase E
+└── 6_Avaliacao_Figuras/                comum a todas as fases
+    ├── 09_avaliar_modelos.py           avaliação na zona de teste (píxel e objeto), por grupos
+    ├── 10_figuras.py                   mapas de erros e comparação fase A × fase B
+    ├── 11_figuras_2.py                 figuras da tese com arcpy (2, 3, 4, 5, 7, 13)
+    ├── 12_figuras_sem_arcpy.py         figuras da tese sem arcpy (1, 6, 8, 9, 12)
+    ├── 13_comparar_fases.py            tabela A × B × C (lê os CSV do 09)
+    ├── 14_comparar_MDS.py              tabela A × B × D
+    ├── 15_comparar_RGB_nDSM.py         tabela A × B × C × E
+    ├── 16_comparar_todas.py            comparação de TODAS as fases a partir das pastas 2_Avaliacao/ (sem arcpy)
+    ├── comparacao_fases/               saídas do 16 (tabelas .txt/.csv e gráfico do F1 por objeto)
+    └── figuras/                        figuras geradas pelo 10_figuras.py
 ```
 
 Os ortomosaicos das fases D e E são criados na pasta `0_Ortomosaico` da raiz do repositório:

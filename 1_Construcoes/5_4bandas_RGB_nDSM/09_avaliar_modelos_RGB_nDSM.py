@@ -14,7 +14,7 @@ log_avaliacao.txt, classificacoes e poligonos.gdb. As classificacoes ja feitas s
 reaproveitadas, por isso pode-se correr outra vez depois de uma interrupcao.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, sem treinos na GPU),
-na pasta 1_Construcoes\6_4bandas_RGB_nDSM:
+na pasta 1_Construcoes\5_4bandas_RGB_nDSM:
     python 09_avaliar_modelos_RGB_nDSM.py
 """
 import os

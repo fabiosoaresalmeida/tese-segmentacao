@@ -16,7 +16,7 @@ depois de uma interrupcao).
 Registos em PASTA_MODELOS_RGB_NDSM: log_treinos.txt, resumo_treinos.csv, epocas_treinos.csv.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, GPU livre), na pasta
-1_Construcoes\6_4bandas_RGB_nDSM:
+1_Construcoes\5_4bandas_RGB_nDSM:
     python 08_treinar_modelos_RGB_nDSM.py            treino completo
     python 08_treinar_modelos_RGB_nDSM.py teste      1 epoca de cada tipo de modelo (verificacao)
 ANTES DE CORRER: "CUDA - Sysmem Fallback Policy" = "Prefer No Sysmem Fallback" e

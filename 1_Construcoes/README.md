@@ -204,4 +204,4 @@ Os scripts de treino e avaliação das fases A e C têm um `MODO_TESTE` para uma
 
 ## Dados
 
-Os dados (ortofotografia, vetores e MDS/MDT LiDAR da DGT, 2024) não estão incluídos no repositório.
+Os dados (ortofotografia, vetores e MDS/MDT LiDAR da DGT, de 2024) não estão incluídos no repositório. A ortofotografia e os vetores são de anos diferentes do LiDAR.

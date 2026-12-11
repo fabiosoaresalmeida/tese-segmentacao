@@ -9,10 +9,23 @@ ortomosaico/
 ├── 01_Cria_ortomosaico.py      fusão das 16 ortofotos num único raster
 ├── 02_Verifica_ortomosaico.py  verificação do mosaico e identificação da 4.ª banda
 ├── 04_Adiciona_MDS.py          MDS (8 bits) como 5.ª banda do ortomosaico
+├── 04b_Adiciona_nDSM_RGB.py    ortomosaico RGB + nDSM (4 bandas, sem o NIR)
 └── 05_analisar_ortos.py        estatísticas por ortofoto e sugestão das áreas de teste
 ```
 
-A numeração segue a cadeia de processamento do repositório: o script 03 está em `construcoes/` e os scripts 06 e seguintes usam os resultados destes.
+A numeração segue a cadeia de processamento do repositório: o script 03 está em `1_Construcoes/0_Preparacao/` e os scripts 06 e seguintes usam os resultados destes.
+
+### Ortomosaicos usados nas fases das construções
+
+| Fase | Bandas | Ficheiro | Criado por |
+|---|---|---|---|
+| A | R, G, B, NIR | `Ortomosaico/126.tif` | `01_Cria_ortomosaico.py` |
+| B | R, G, B, NIR + MDS | `Ortomosaico/126_mds/126_MDS.tif` | `04_Adiciona_MDS.py` |
+| C | R, G, B, NIR + nDSM | `Ortomosaico/126_ndsm/126_nDSM_5bandas_v2.tif` | ArcGIS Pro, sem script (ver abaixo) |
+| D | R, G, B | `Ortomosaico_RGB/126.tif` | `1_Construcoes/4_3bandas_RGB/07_exportar_chips_RGB.py` (bandas 1–3 do `126.tif`) |
+| E | R, G, B + nDSM | `Ortomosaico_RGB/126_ndsm/126_RGB_nDSM.tif` | `04b_Adiciona_nDSM_RGB.py` |
+
+O ortomosaico com o nDSM (fase C) foi criado diretamente no ArcGIS Pro, sem script: nDSM = máx(0, MDS − MDT) a partir do LiDAR da DGT, alinhado à grelha do ortomosaico (0,5 m), limitado a 40 m e convertido para 8 bits (0–40 m → 0–255, cerca de 0,157 m por nível), e junto às 4 bandas com *Composite Bands*. A conversão para 8 bits tem de partir do nDSM em metros (*float*): uma primeira versão converteu duas vezes um nDSM já em 8 bits e foi substituída pela `_v2`. Os ortomosaicos das fases B e E são feitos na mesma grelha, e o da fase E copia a banda do nDSM deste ficheiro, para ser idêntica à dos treinos da fase C.
 
 ## Ordem de execução
 
@@ -21,6 +34,7 @@ A numeração segue a cadeia de processamento do repositório: o script 03 está
 | 01 | `01_Cria_ortomosaico.py` | 16 ortofotos (`126-I-1.tif` … `126-IV-4.tif`) | `126.tif` |
 | 02 | `02_Verifica_ortomosaico.py` | `126.tif`, uma ortofoto de referência | relatório na consola |
 | 04 | `04_Adiciona_MDS.py` | `126.tif`, MDS da DGT (`.vrt`) | `126_MDS.tif` (5 bandas), `126_MDS_escala.txt` |
+| 04b | `04b_Adiciona_nDSM_RGB.py` | `Ortomosaico_RGB/126.tif`, `126_nDSM_5bandas_v2.tif` | `126_RGB_nDSM.tif` (4 bandas) |
 | 05 | `05_analisar_ortos.py` | ortofotos, camada de edifícios filtrada | `ortos_grelha.shp`, `ortos_grelha_relatorio.txt`, `ortos_grelha_estatisticas.csv` |
 
 ### Descrição dos passos
@@ -31,7 +45,7 @@ A numeração segue a cadeia de processamento do repositório: o script 03 está
    - 4 bandas, 8 bits sem sinal;
    - método `LAST`: como as ortofotos são contíguas e sem sobreposição, cada píxel provém de uma única ortofoto e os valores originais são preservados.
 2. **Verificação (02)** – compara as propriedades do mosaico com os valores esperados (dimensões, bandas, resolução, extensão e sistema de referência igual ao das ortofotos) e marca cada uma como `OK` ou `FALHA`. Percorre depois o mosaico completo em blocos de 2000 × 2000 píxeis e calcula as estatísticas da 4.ª banda (valores distintos, média, correlação com R, G e B) e a distribuição do NDVI, para confirmar que se trata de infravermelho próximo.
-3. **MDS como 5.ª banda (04)** – acrescenta ao ortomosaico o MDS da DGT, em 8 bits, para a variante «RGBI + MDS» (comparação com «RGBI + nDSM»):
+3. **MDS como 5.ª banda (04)** – acrescenta ao ortomosaico o MDS da DGT, em 8 bits, para a variante «RGBI + MDS» (fase B das construções, comparada com a fase C, «RGBI + nDSM»):
    - lê o MDS (`.vrt` de 50 cm, em metros, altitude absoluta) e compara o seu sistema de coordenadas com o do ortomosaico; se forem diferentes, reprojeta-o (neste caso, de ETRS89 / PT-TM06 para WGS84 militar IGeoE, com a transformação `ETRS_1989_To_WGS_1984`), processando só a zona do ortomosaico;
    - realinha o MDS à grelha exata do ortomosaico (*snap raster*, extensão e célula de 0,5 m), com reamostragem bilinear;
    - converte a altitude para 8 bits por escala linear entre o mínimo e o máximo do MDS: `DN = 1 + round((MDS − VMIN) / (VMAX − VMIN) × 254)`, com `DN = 0` para «sem dados» (como no ortomosaico);
@@ -39,7 +53,8 @@ A numeração segue a cadeia de processamento do repositório: o script 03 está
    - verifica a grelha, as bandas, o tipo de píxel, o sistema de referência e que as bandas 1 a 4 são iguais às do ortomosaico (20 pontos aleatórios).
 
    Resultado na folha 126: o MDS vai de 38,9 m a 1093,8 m, pelo que cada nível de 8 bits vale 4,15 m. Esta resolução vertical é muito mais grosseira do que a do nDSM (0,157 m por nível, com limite de 40 m) e deve ser referida ao comparar as duas variantes.
-4. **Análise das ortofotos (05)** – atribui cada edifício à ortofoto que contém o seu centróide e calcula, por ortofoto, o número de edifícios, a área edificada, a densidade, a área mediana e a percentagem de edifícios pequenos. Divide as ortofotos em três estratos de densidade (disperso, misto, denso) e sugere uma ortofoto de cada estrato para teste, de modo que em conjunto tenham entre 10 % e 20 % dos edifícios (alvo: 15 %).
+4. **RGB + nDSM (04b)** – junta ao ortomosaico RGB (3 bandas) a banda do nDSM **exatamente** como foi usada nos treinos da fase C: extrai a 5.ª banda do `126_nDSM_5bandas_v2.tif` (sem refazer o nDSM a partir da DGT) e junta-a às bandas R, G e B com *Composite Bands*. Resultado: `126_RGB_nDSM.tif` (4 bandas, 8 bits), para a fase E das construções. No fim verifica a grelha, a extensão, a célula, o sistema de referência, o número de bandas e o tipo de píxel, e confirma em 20 pontos aleatórios que as bandas 1–3 são iguais às do RGB e a banda 4 igual à do nDSM de origem.
+5. **Análise das ortofotos (05)** – atribui cada edifício à ortofoto que contém o seu centróide e calcula, por ortofoto, o número de edifícios, a área edificada, a densidade, a área mediana e a percentagem de edifícios pequenos. Divide as ortofotos em três estratos de densidade (disperso, misto, denso) e sugere uma ortofoto de cada estrato para teste, de modo que em conjunto tenham entre 10 % e 20 % dos edifícios (alvo: 15 %).
 
    O critério da margem da carta é escolhido na configuração (`MODO_MARGEM`):
 
@@ -76,7 +91,7 @@ A distribuição contínua exclui um canal alfa, as correlações moderadas excl
 ## Requisitos
 
 - ArcGIS Pro 3.6 (ArcPy, NumPy).
-- Script 04: extensão Spatial Analyst.
+- Scripts 04 e 04b: extensão Spatial Analyst.
 - Script 05: nenhuma extensão adicional.
 
 ## Utilização
@@ -91,4 +106,4 @@ O script 02 lê o mosaico por blocos, para não carregar em memória os cerca de
 
 ## Dados
 
-As ortofotografias, os vetores e o MDS da DGT não estão incluídos no repositório.
+As ortofotografias, os vetores e os dados LiDAR (MDS e MDT da DGT, 2024) não estão incluídos no repositório.

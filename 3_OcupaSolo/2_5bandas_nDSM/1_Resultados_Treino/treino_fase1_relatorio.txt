@@ -1,0 +1,49 @@
+==============================================================================
+RELATÓRIO - TREINO FASE 1 - OCUPAÇÃO DO SOLO
+==============================================================================
+Data/hora:   2026-11-13 16:44:19
+ArcGIS Pro:  3.6
+
+PARÂMETROS COMUNS
+  CHIPS          = D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\33_Training_nDSM\chips_ocupacao_256_128
+  PASTA_MODELOS  = D:\DL\Modelos\126_modelos_ocupacao_nDSM
+  IGNORE         = 8
+  CHIP_SIZE      = 256
+  EPOCHS         = 50
+  VALIDACAO      = 10
+  LEARNING_RATE  = 0.0002
+  ARGS_COMUNS    = class_balancing True;ignore_classes [0,8]
+  FREEZE         = FREEZE_MODEL
+  WEIGHT_INIT    = None
+  ordem          = ['deeplabv3_r50', 'samlora']
+
+Chips: 30892 imagens | 30892 rótulos
+
+------------------------------------------------------------------------------
+MODELO: deeplabv3_r50  (DEEPLAB, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0,8]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-13 16:44:36
+  OK com batch 8 - 1340.7 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2, 3, 4]
+  métricas no .emd: 7.7950e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_ocupacao_nDSM\deeplabv3_r50\model_metrics.html
+------------------------------------------------------------------------------
+MODELO: samlora  (SAMLORA, backbone VIT_B, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0,8]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-14 15:05:20
+  OK com batch 8 - 1933.9 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2, 3, 4]
+  métricas no .emd: 7.8160e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_ocupacao_nDSM\samlora\model_metrics.html
+==============================================================================
+RESUMO
+  deeplabv3_r50   OK                     batch 8    1340.7 min
+  samlora         OK                     batch 8    1933.9 min
+Tempo total: 54.58 h
+
+PRÓXIMO PASSO: Classify Pixels Using Deep Learning nas 3 ortofotos de teste
+(126-I-3, 126-II-4, 126-IV-3) e avaliação com rotulos_teste.shp

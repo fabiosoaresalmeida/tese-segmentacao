@@ -38,7 +38,7 @@ O 30 sem TTA está em `../_arquivo/30_sem_TTA/30_avaliar_ocupacao_3bandas_RGB.py
 | Treino | Modelo | Lote | Tempo | Exatidão de validação | Notas |
 |---|---|---|---|---|---|
 | 1.º (05/12/2026) | DeepLabV3 | 8 | — | 0,654 | parou na época 8 (melhor época: 2); guardado em `deeplabv3_r50_anterior_20261205` |
-| 1.º (05–09/12/2026) | SAMLoRA | 8 | — | 0,791 | fez as 50 épocas |
+| 1.º (a seguir à DeepLabV3) | SAMLoRA | 8 | — | 0,791 | fez as 50 épocas |
 | 2.º (10/12/2026) | DeepLabV3 | 8 | 1197,8 min (20,0 h) | 0,797 | novo treino pelo `REFAZER` |
 | 2.º (desde 11/12/2026 00:08) | U-Net | 8 | em curso | — | |
 

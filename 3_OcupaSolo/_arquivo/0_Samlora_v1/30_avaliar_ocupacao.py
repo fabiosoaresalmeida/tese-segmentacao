@@ -13,16 +13,12 @@ Para cada modelo x orto:
   1. prepara a orto de teste com uma margem de contexto (bordas exteriores
      espelhadas), a mascara da zona de teste e a referencia rasterizada na mesma
      grelha (0,5 m) - feito uma vez e reutilizado;
-  2. classifica a orto (Classify Pixels Using Deep Learning). As classificacoes ja
-     feitas sao reutilizadas SO se foram feitas com o mesmo modelo (ficheiro e data),
-     os mesmos argumentos e o mesmo ortomosaico: cada class_<orto>.tif tem ao lado um
-     class_<orto>.json com essa informacao; se algo mudou, a classificacao e refeita;
+  2. classifica a orto (Classify Pixels Using Deep Learning), reutilizando
+     classificacoes ja feitas;
   3. converte as previsoes para os codigos da referencia (MAPA_PREVISOES; ex.: o
      SAMLoRA da versao 1 preve o sem representacao como 0 -> 9);
   4. calcula a matriz de confusao, so dentro da zona de teste e sem os pixeis
-     Ignorar (8) e sem poligono (0) da referencia. Os pixeis previstos com um valor
-     fora das classes avaliadas (ex.: 8, que o SAMLoRA chega a prever) contam como
-     erro e aparecem no log e na coluna pct_previsoes_fora;
+     Ignorar (8) e sem poligono (0) da referencia;
   5. calcula as metricas:
      POR CLASSE: precision (exatidao do utilizador), recall (do produtor), F1, IoU,
                  suporte (pixeis de referencia) e pixeis previstos;
@@ -31,26 +27,14 @@ Para cada modelo x orto:
                  ponderado, e % de previsoes fora das classes avaliadas.
 As metricas sao calculadas por orto e no TOTAL das 3 ortos, para cada AGRUPAMENTO
 de classes (ex.: "completa" e "generalizada", com Pomar e vinha junto com Vinha).
-O mIoU, a exatidao media e o F1 macro so incluem as classes com referencia nessa orto
-(ex.: na 126-IV-3 nao ha Pomar); no TOTAL entram todas.
-
-O modelo e lido pelo .emd da pasta do modelo, e nao pelo .dlpk: o ArcGIS extrai o
-.dlpk para uma pasta temporaria e, se ja tiver extraido outro .dlpk com o MESMO NOME,
-pode usar o modelo errado (aconteceu na primeira avaliacao do nDSM). Antes de
-classificar, confirma que o modelo foi treinado com o mesmo n.o de bandas do
-ORTOMOSAICO.
 
 Saidas em PASTA_AVALIACAO:
   metricas_classe.csv, metricas_globais.csv, tabela_comparativa.txt,
   matrizes\<modelo>_<agrupamento>_<orto>.csv (contagens e % por linha),
   classificacoes\<modelo>\class_<orto>.tif, ortos_teste\..., log_avaliacao.txt
 
-Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro fechado), na pasta
-do script:
-    python 30_avaliar_ocupacao.py
-Com a opcao --cpu, corre SEMPRE no CPU, mesmo que a GPU esteja livre (para correr ao
-mesmo tempo que um treino, sem risco de ocupar a GPU entre dois modelos):
-    python 30_avaliar_ocupacao.py --cpu
+Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro fechado):
+    python "D:\Users\Cap_Almeida\Projeto\Python\3_OcupacaoSolo\30_avaliar_ocupacao.py"
 """
 print("script iniciado, a carregar o arcpy...", flush=True)
 
@@ -58,12 +42,10 @@ import arcpy
 
 print("arcpy carregado", flush=True)
 import os
-import sys
 import csv
 import glob
 import time
 import subprocess
-import json
 import traceback
 import numpy as np
 from datetime import datetime
@@ -71,7 +53,7 @@ from datetime import datetime
 # ============================================================
 # CONFIGURACAO
 # ============================================================
-ORTOMOSAICO = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif"
+ORTOMOSAICO = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif"
 SEP = r"D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet"
 REFERENCIA = os.path.join(SEP, "rotulos_teste.shp")     # versao 2: sem representacao = 9
 CAMPO_CLASSE = "classe"
@@ -79,29 +61,15 @@ ZONA_TESTE = os.path.join(SEP, "zona_teste.shp")         # um poligono por orto
 CAMPO_NOME = "NOME"
 ORTOS_TESTE = ["126-I-3", "126-II-4", "126-IV-3"]
 
-# Argumentos de inferencia
-# v1: o fundo (0) e o sem representacao -> tem de ser previsto (predict_background True)
-# v2: o sem representacao e a classe 9 e o 0 foi ignorado no treino -> nao prever o 0
-ARGS_V1 = "padding 64;batch_size 4;predict_background True;test_time_augmentation False"
-ARGS_V2 = "padding 64;batch_size 4;predict_background False;test_time_augmentation False"
-ARGS_V1_TTA = "padding 64;batch_size 4;predict_background True;test_time_augmentation True"
-ARGS_V2_TTA = "padding 64;batch_size 4;predict_background False;test_time_augmentation True"
-
-# Modelos: (rotulo, pasta do modelo (ou .emd / .dlpk),
-#           mapa previsao -> codigo da referencia, argumentos de inferencia)
-# Numa pasta, o script usa o .emd (e nao o .dlpk): o .dlpk e extraido para uma pasta
-# temporaria do ArcGIS e, se outro .dlpk com o MESMO NOME ja tiver sido usado, pode ser
-# reutilizado o modelo errado. O .emd le os pesos diretamente da pasta do modelo.
+# Modelos: (rotulo, pasta do modelo ou caminho do .dlpk, mapa previsao -> codigo da referencia)
+# O SAMLoRA da versao 1 foi treinado com o sem representacao como 0 (sem poligono);
+# na versao 2 da referencia essa classe e a 9.
 MODELOS = [
-    ("deeplabv3_r50_ndsm", r"D:\DL\Modelos\126_ocupacao_nDSM\deeplabv3_r50", {}, ARGS_V2),
-    ("samlora_ndsm",       r"D:\DL\Modelos\126_ocupacao_nDSM\samlora", {}, ARGS_V2),
+    #("samlora_v1", r"D:\DL\Modelos\modelos_ocupacao_fase1\samlora", {0: 9}),
+    ("unet_r50_v2", r"D:\DL\Modelos\126_modelos_ocupacao_2v\unet_r50", {}),
 ]
 
-# Classificacoes a REFAZER sempre (apagadas antes de classificar). Normalmente vazio:
-# o script ja refaz sozinho quando o modelo, os argumentos ou o ortomosaico mudam.
-REFAZER = []
-
-PASTA_AVALIACAO = r"D:\DL\Avaliacao\126_ocupacao_nDSM"
+PASTA_AVALIACAO = r"D:\DL\Avaliacao\126_ocupacao"
 
 # Classes avaliadas (codigos da referencia) e respetivos nomes
 CLASSES = {1: "Vinha", 2: "Pomar_vinha", 3: "Pomar", 4: "Arvoredo_denso",
@@ -118,13 +86,13 @@ AGRUPAMENTOS = {
 
 # Classificacao
 CELL_SIZE = 0.5
+ARGS_INFERENCIA = "padding 64;batch_size 4;predict_background True;test_time_augmentation False"
 CONTEXTO_M = 256          # margem de contexto a volta de cada orto de teste
 ESPELHAR_BORDAS = True    # preenche a margem fora do ortomosaico com o reflexo da imagem
 
 # GPU: so e usada se tiver pelo menos esta memoria livre; caso contrario, CPU
 MEM_GPU_MIN_GB = 12
 GPU_ID = 0
-FORCAR_CPU = "--cpu" in sys.argv   # opcao da linha de comandos
 
 # Modo teste: True = so o primeiro modelo e um quadrado de LADO_TESTE_M no centro da
 # primeira orto, para medir o tempo de classificacao antes de correr tudo
@@ -133,7 +101,6 @@ LADO_TESTE_M = 500
 # ============================================================
 
 FICHEIRO_LOG = os.path.join(PASTA_AVALIACAO, "log_avaliacao.txt")
-TOLERANCIA_FORA = 0.1     # % de previsoes fora das classes a partir da qual se avisa no log
 SINAIS_BLOQUEIO = ("winerror 32", "being used by another process")
 
 
@@ -175,82 +142,10 @@ def rasterizar(fc, campo, saida, grelha):
 
 
 def encontrar_dlpk(caminho):
-    """Ficheiro do modelo a usar: o .emd (preferido) ou o .dlpk."""
-    if caminho.lower().endswith((".emd", ".dlpk")):
+    if caminho.lower().endswith(".dlpk"):
         return caminho if os.path.exists(caminho) else None
-    for padrao in ("*.emd", "*.dlpk"):
-        f = sorted(glob.glob(os.path.join(caminho, padrao)))
-        if f:
-            return f[0]
-    # procura tambem nas subpastas (ex.: ArcGIS guarda por vezes em <pasta>\<nome>\)
-    for padrao in ("*.emd", "*.dlpk"):
-        f = sorted(glob.glob(os.path.join(caminho, "**", padrao), recursive=True))
-        f = [x for x in f if "checkpoint" not in x.lower()]
-        if f:
-            return f[0]
-    return None
-
-
-def listar_pasta(caminho):
-    """Para diagnostico: o que existe realmente na pasta do modelo."""
-    if not os.path.exists(caminho):
-        pai = os.path.dirname(caminho)
-        irmas = sorted(os.listdir(pai)) if os.path.isdir(pai) else "pasta-mae tambem nao existe"
-        return f"a pasta NAO existe. Conteudo de {pai}: {irmas}"
-    itens = []
-    for raiz, pastas, ficheiros in os.walk(caminho):
-        for fx in ficheiros:
-            itens.append(os.path.relpath(os.path.join(raiz, fx), caminho))
-        if len(itens) > 40:
-            break
-    return f"{len(itens)} ficheiros: {itens[:40]}"
-
-
-def bandas_do_modelo(modelo):
-    """N.o de bandas com que o modelo foi treinado (ExtractBands do .emd), ou None."""
-    emd = modelo if modelo.lower().endswith(".emd") else \
-        next(iter(sorted(glob.glob(os.path.join(os.path.dirname(modelo), "*.emd")))), None)
-    if not emd:
-        return None
-    try:
-        with open(emd, encoding="utf-8") as f:
-            eb = json.load(f).get("ExtractBands")
-        return len(eb) if eb else None
-    except Exception:
-        return None
-
-
-def assinatura(modelo, args):
-    """O que define uma classificacao: modelo (pasta, ficheiro e data), argumentos e ortomosaico."""
-    # o modelo e identificado pela sua pasta, nome do ficheiro e data (e nao pelo caminho
-    # completo), para que mudar o nome das pastas de cima nao obrigue a classificar de novo
-    return {"modelo": os.path.join(os.path.basename(os.path.dirname(os.path.abspath(modelo))),
-                                   os.path.basename(modelo)),
-            "modelo_data": round(os.path.getmtime(modelo), 0),
-            "argumentos": args,
-            "ortomosaico": os.path.abspath(ORTOMOSAICO)}
-
-
-def ler_assinatura(cl_tif):
-    js = os.path.splitext(cl_tif)[0] + ".json"
-    if not os.path.exists(js):
-        return None
-    try:
-        with open(js, encoding="utf-8") as f:
-            d = json.load(f)
-        d.pop("legado", None)
-        d.pop("data_classificacao", None)
-        return d
-    except Exception:
-        return {}
-
-
-def gravar_assinatura(cl_tif, sig, legado=False):
-    d = dict(sig, data_classificacao=f"{datetime.now():%Y-%m-%d %H:%M}")
-    if legado:
-        d["legado"] = True
-    with open(os.path.splitext(cl_tif)[0] + ".json", "w", encoding="utf-8") as f:
-        json.dump(d, f, indent=2, ensure_ascii=False)
+    dl = sorted(glob.glob(os.path.join(caminho, "*.dlpk")))
+    return dl[0] if dl else None
 
 
 # ------------------------------------------------------------------ GPU ou CPU
@@ -268,8 +163,6 @@ def memoria_gpu_livre_gb():
 
 def escolher_processador():
     livre = memoria_gpu_livre_gb()
-    if FORCAR_CPU:
-        return "CPU", livre
     if livre is not None and livre >= MEM_GPU_MIN_GB:
         return "GPU", livre
     return "CPU", livre
@@ -372,18 +265,17 @@ def preparar_ortos():
 
 
 # ------------------------------------------------------------------ classificacao
-def classificar(orto_tif, dlpk, out_tif, args):
+def classificar(orto_tif, dlpk, out_tif):
     proc, livre = escolher_processador()
     txt_livre = f"{livre:.1f} GB livres" if livre is not None else "memoria livre desconhecida"
-    motivo = "forcado pela opcao --cpu" if FORCAR_CPU else f"minimo para usar a GPU: {MEM_GPU_MIN_GB} GB"
-    log(f"      processador: {proc} (GPU com {txt_livre}; {motivo})")
+    log(f"      processador: {proc} (GPU com {txt_livre}; minimo para usar a GPU: {MEM_GPU_MIN_GB} GB)")
     for tentativa in range(3):
         try:
             env = dict(cellSize=CELL_SIZE, snapRaster=orto_tif, processorType=proc)
             if proc == "GPU":
                 env["gpuId"] = GPU_ID
             with arcpy.EnvManager(**env):
-                res = arcpy.ia.ClassifyPixelsUsingDeepLearning(orto_tif, dlpk, args)
+                res = arcpy.ia.ClassifyPixelsUsingDeepLearning(orto_tif, dlpk, ARGS_INFERENCIA)
                 res.save(out_tif)
             return proc
         except Exception as e:
@@ -479,43 +371,25 @@ def main():
     arcpy.CheckOutExtension("Spatial")
 
     log("=" * 60)
-    log(f"Avaliacao iniciada | modo_teste={MODO_TESTE} | forcar_cpu={FORCAR_CPU} | "
-        f"modelos={[m[0] for m in MODELOS]}")
+    log(f"Avaliacao iniciada | modo_teste={MODO_TESTE} | modelos={[m[0] for m in MODELOS]}")
     for nome, c in (("ORTOMOSAICO", ORTOMOSAICO), ("REFERENCIA", REFERENCIA), ("ZONA_TESTE", ZONA_TESTE)):
         if not arcpy.Exists(c):
             raise FileNotFoundError(f"{nome} nao existe: {c}")
-    r_mos = arcpy.Raster(ORTOMOSAICO)
-    log(f"ORTOMOSAICO: {ORTOMOSAICO} | {r_mos.bandCount} bandas | pixel {r_mos.meanCellWidth} m")
-    if abs(r_mos.meanCellWidth - CELL_SIZE) > 1e-6:
-        raise ValueError(f"O pixel do ORTOMOSAICO ({r_mos.meanCellWidth} m) e diferente de "
-                         f"CELL_SIZE ({CELL_SIZE} m)")
     livre = memoria_gpu_livre_gb()
     log(f"GPU: {f'{livre:.1f} GB livres' if livre is not None else 'nao foi possivel consultar'} "
-        f"-> {escolher_processador()[0]} (verificado antes de cada orto)")
+        f"-> {'GPU' if livre is not None and livre >= MEM_GPU_MIN_GB else 'CPU'} (verificado antes de cada orto)")
 
     preparadas = preparar_ortos()
     l_cls, l_glb, comparativa = [], [], []
 
-    for rotulo, caminho, mapa_pred, args in (MODELOS[:1] if MODO_TESTE else MODELOS):
+    for rotulo, caminho, mapa_pred in (MODELOS[:1] if MODO_TESTE else MODELOS):
         dlpk = encontrar_dlpk(caminho)
         if not dlpk:
-            log(f"ERRO {rotulo}: nenhum .emd ou .dlpk em {caminho}")
-            log(f"   {listar_pasta(caminho)}")
+            log(f"ERRO {rotulo}: nenhum .dlpk em {caminho}")
             continue
-        log(f"MODELO {rotulo} | {dlpk} | mapa das previsoes: {mapa_pred or 'nenhum'} | {args}")
-        nb_modelo = bandas_do_modelo(dlpk)
-        nb_orto = r_mos.bandCount
-        log(f"   bandas: modelo {nb_modelo if nb_modelo else '?'} | orto de teste {nb_orto}")
-        if nb_modelo and nb_modelo != nb_orto:
-            log(f"ERRO {rotulo}: o modelo foi treinado com {nb_modelo} bandas e a orto tem {nb_orto} "
-                "(ORTOMOSAICO errado?) - modelo ignorado")
-            continue
+        log(f"MODELO {rotulo} | {dlpk} | mapa das previsoes: {mapa_pred or 'nenhum'}")
         pasta_cl = os.path.join(PASTA_AVALIACAO,
                                 "classificacoes_modo_teste" if MODO_TESTE else "classificacoes", rotulo)
-        if rotulo in REFAZER and os.path.isdir(pasta_cl):
-            for f in glob.glob(os.path.join(pasta_cl, "class_*")):
-                apagar(f) if f.lower().endswith(".tif") else None
-            log(f"   classificacoes anteriores de {rotulo} apagadas (REFAZER)")
         os.makedirs(pasta_cl, exist_ok=True)
         M_total = np.zeros((256, 256), np.int64)
 
@@ -523,21 +397,9 @@ def main():
             so = nome_seguro(o)
             try:
                 cl_tif = os.path.join(pasta_cl, f"class_{so}.tif")
-                sig = assinatura(dlpk, args)
-                if os.path.exists(cl_tif):
-                    antiga = ler_assinatura(cl_tif)
-                    if antiga is None:
-                        log(f"   {o}: classificacao existente sem registo da origem (anterior a esta "
-                            "versao do script) - reutilizada; apagar a pasta se houver duvidas")
-                        gravar_assinatura(cl_tif, sig, legado=True)
-                    elif antiga != sig:
-                        dif = [k for k in sig if antiga.get(k) != sig[k]]
-                        log(f"   {o}: classificacao existente feita com outro(s) {dif} -> refeita")
-                        apagar(cl_tif)
                 if not os.path.exists(cl_tif):
                     t0 = time.time()
-                    proc = classificar(P["orto"], dlpk, cl_tif, args)
-                    gravar_assinatura(cl_tif, sig)
+                    proc = classificar(P["orto"], dlpk, cl_tif)
                     mins = (time.time() - t0) / 60
                     log(f"   {o}: classificacao em {mins:.1f} min ({proc})")
                     if MODO_TESTE:
@@ -565,13 +427,6 @@ def main():
                     for de, para in mapa_pred.items():
                         pred_m[pred == de] = para
                     pred = pred_m
-                # valores previstos fora das classes avaliadas (contam como erro)
-                vals, cont = np.unique(pred[P["valido"]], return_counts=True)
-                n_val = int(P["valido"].sum())
-                fora = {int(v): 100 * c / n_val for v, c in zip(vals, cont) if int(v) not in CLASSES}
-                if sum(fora.values()) >= TOLERANCIA_FORA:
-                    log(f"   {o}: AVISO previsoes fora das classes avaliadas (% dos pixeis avaliados): " +
-                        ", ".join(f"{v}: {p:.2f}%" for v, p in sorted(fora.items())))
                 M = matriz_confusao(P["ref"], pred, P["valido"])
                 M_total += M
 

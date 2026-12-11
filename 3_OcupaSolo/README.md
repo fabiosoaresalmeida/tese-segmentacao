@@ -10,8 +10,8 @@ Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inf
 | **4 bandas + TTA** | Ortofotografia R, G, B, NIR | os mesmos 4 modelos |
 | **5 bandas (nDSM)** | Ortofotografia + nDSM (MDS − MDT da DGT, 2025) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) |
 | **5 bandas + TTA** | Ortofotografia + nDSM | os mesmos 2 modelos |
-| **3 bandas (RGB)** | Ortofotografia R, G, B (sem o NIR) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) — em curso |
-| **3 bandas + TTA** | Ortofotografia R, G, B | os mesmos 2 modelos — em curso |
+| **3 bandas (RGB)** | Ortofotografia R, G, B (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) — em curso |
+| **3 bandas + TTA** | Ortofotografia R, G, B | os mesmos 3 modelos — em curso |
 | **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 (ResNet-50) e SAMLoRA (ViT-B) — em curso |
 | **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 2 modelos — em curso |
 | **Ensemble** | classificações dos modelos de 4 bandas | maioria, ponderado, especialista, maioria + especialista |
@@ -43,62 +43,64 @@ Dois agrupamentos são avaliados sem novo treino:
 
 | Versão | Pasta | Sem representação | `ignore_classes` | Modelos em uso |
 |---|---|---|---|---|
-| v1 | `SAMLORA/` | 0 (fundo, sem polígonos) | `[8]` | SAMLoRA v1 |
-| v2 – 4 bandas | `UNET/` | 9 (polígonos explícitos) | `[0,8]` | U-Net, DeepLabV3 e PSPNet v2 |
-| v2 – 5 bandas | `nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA nDSM |
-| v2 – 3 bandas | `RGB/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB |
-| v2 – RGB + nDSM | `RGB_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB + nDSM |
+| v1 | `_arquivo/0_Samlora_v1/` | 0 (fundo, sem polígonos) | `[8]` | SAMLoRA v1 |
+| v2 – 4 bandas | `1_4bandas_NIR/` | 9 (polígonos explícitos) | `[0,8]` | U-Net, DeepLabV3 e PSPNet v2 |
+| v2 – 5 bandas | `2_5bandas_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA nDSM |
+| v2 – 3 bandas | `3_3bandas_RGB/` | 9 | `[0,8]` | DeepLabV3, SAMLoRA e U-Net RGB |
+| v2 – RGB + nDSM | `4_4bandas_RGB_nDSM/` | 9 | `[0,8]` | DeepLabV3 e SAMLoRA RGB + nDSM |
+
+Os rótulos v2 (scripts 21 e 22) estão em `0_Preparacao/` e servem as quatro versões de bandas.
 
 Na v1, as redes com codificador ResNet do ArcGIS tratam o valor 0 como NoData e nunca aprendiam o sem representação; o SAMLoRA aprendia-o. A v2 passou o sem representação para a classe 9 e as redes ResNet foram treinadas de novo. Para o SAMLoRA as duas versões são equivalentes (a mesma área, com outro código), por isso foi mantido o SAMLoRA v1, avaliado com a conversão das previsões 0 → 9.
 
-A pasta `UNET/` contém os scripts de **todos** os modelos v2 de 4 bandas (não só da U-Net) e o ensemble.
+O SAMLoRA v1 continua a ser avaliado, pelo 30 de `1_4bandas_NIR/`; os seus scripts de preparação e treino ficam em `_arquivo/` só como registo.
 
 ## Estrutura
 
+A organização segue a das pastas `1_Construcoes/` e `2_RedeViaria/`: uma pasta por combinação de bandas, com os resultados da avaliação dentro de cada uma, e uma pasta comum para o ensemble, as figuras e a comparação entre versões.
+
 ```
 3_OcupaSolo/
-├── SAMLORA/                                 versão 1 (histórica)
-│   ├── 21_rotulos_ocupacao.py
-│   ├── 22_separar_treino_teste_ocupacao.py
-│   ├── 23_exportar_chips_ocupacao.py
-│   ├── 24_verificar_chips_sem_rotulo.py
-│   └── 25_treinar_fase1_ocupacao.py
-├── UNET/                                    versão 2, 4 bandas
+├── 0_Preparacao/                            comum às quatro versões (rótulos v2)
 │   ├── 21_rotulos_ocupacao.py               rótulos sem sobreposições e classe 9
-│   ├── 22_separar_treino_teste_ocupacao.py  zona de teste, máscara de treino, rótulos recortados
+│   └── 22_separar_treino_teste_ocupacao.py  zona de teste, máscara de treino, rótulos recortados
+├── 1_4bandas_NIR/                           R, G, B, NIR
 │   ├── 23_exportar_chips_ocupacao.py        chips de treino (Classified Tiles)
 │   ├── 24_verificar_chips_sem_rotulo.py     diagnóstico de chips sem rótulo
 │   ├── 25_treinar_fase1_ocupacao.py         treino U-Net, DeepLabV3, PSPNet
-│   ├── 30_avaliar_ocupacao.py               classificação e métricas nas ortos de teste
-│   └── 31_ensemble_ocupacao.py              ensembles e concordância entre modelos
-├── nDSM/                                    versão 2, 5 bandas
-│   ├── 23_exportar_chips_ocupacao.py        chips com orto + nDSM
-│   ├── 24_verificar_chips_sem_rotulo.py
-│   ├── 25_treinar_ocupacao.py               treino DeepLabV3 e SAMLoRA
-│   ├── 30_avaliar_ocupacao.py               avaliação sem TTA
-│   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA
+│   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA (inclui o SAMLoRA v1)
+│   └── 2_Avaliacao/                         resultados com TTA; sem_TTA/ = avaliação antiga
+├── 2_5bandas_nDSM/                          R, G, B, NIR, nDSM
+│   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3 e SAMLoRA
+│   ├── 30_avaliar_ocupacao_TTA.py
+│   └── 2_Avaliacao/                         resultados com TTA; sem_TTA/ = avaliação antiga
+├── 3_3bandas_RGB/                           R, G, B (sem o NIR)
+│   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3, SAMLoRA e U-Net
+│   ├── 30_avaliar_ocupacao_TTA.py
+│   ├── 99_cadeia_rgb.py                     chips → treino → avaliação → comparação (33)
+│   └── README.md
+├── 4_4bandas_RGB_nDSM/                      R, G, B, nDSM (sem o NIR)
+│   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3 e SAMLoRA
+│   ├── 30_avaliar_ocupacao_TTA.py
+│   ├── 99_cadeia_rgb_ndsm.py
+│   └── README.md
+├── 5_Avaliacao_Figuras/                     comum às quatro versões
+│   ├── 31_ensemble_ocupacao.py              ensembles e concordância, 4 bandas
 │   ├── 31_ensemble_ocupacao_ndsm.py         ensembles com os modelos nDSM
-│   └── 99_cadeia_tta_ndsm.py                cadeia avaliação TTA → treino nDSM (já executada)
-├── RGB/                                     versão 2, 3 bandas (sem o NIR)
-│   ├── 23_exportar_chips_ocupacao.py        chips com o ortomosaico RGB
-│   ├── 24_verificar_chips_sem_rotulo.py
-│   ├── 25_treinar_ocupacao.py               treino DeepLabV3 e SAMLoRA
-│   ├── 30_avaliar_ocupacao.py               avaliação sem TTA
-│   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA
-│   ├── 33_comparar_bandas.py                comparação RGB × 4 bandas × nDSM
-│   └── 99_cadeia_rgb.py                     cadeia chips → treino → avaliação → comparação
-├── RGB_nDSM/                                versão 2, 4 bandas R, G, B + nDSM (sem o NIR)
-│   ├── 23 … 30_avaliar_ocupacao_TTA.py      como em RGB/, com o mosaico RGB + nDSM
-│   ├── 33_comparar_bandas.py                comparação RGB × RGB + nDSM × 4 bandas × 5 bandas
-│   └── 99_cadeia_rgb_ndsm.py                cadeia chips → treino → avaliação → comparação
-└── Resultados/
-    ├── 4Bandas/                             avaliação e ensemble, 4 bandas
-    ├── 4Bandas_TTA/                         avaliação com TTA, 4 bandas
-    ├── 5Bandas_nDSM/                        avaliação, 5 bandas
-    └── 5Bandas_nDSM_TTA/                    avaliação com TTA, 5 bandas
+│   ├── 32_figuras_ocupacao.py               figuras do capítulo
+│   ├── 33_comparar_bandas.py                RGB × RGB + nDSM × 4 bandas × 5 bandas
+│   └── ensemble_4bandas/                    resultados do 31 (4 bandas)
+└── _arquivo/
+    ├── 0_Samlora_v1/                        scripts da versão 1 dos rótulos (21–25 e o 30 v1)
+    ├── 30_sem_TTA/                          os 30 sem TTA das quatro versões
+    ├── 33_comparar_bandas_RGB.py            33 antigo, só RGB × 4 bandas × nDSM
+    ├── 99_cadeia_tta_ndsm.py                cadeia avaliação TTA → treino nDSM (já executada)
+    └── 99_esperar_e_correr_outro.py         espera pelo fim da U-Net v2 e avalia no CPU (já executado)
 ```
 
-As versões com nDSM, só com RGB e com RGB + nDSM usam os scripts 21 e 22 de `UNET/` (os mesmos rótulos, a mesma máscara e as mesmas ortos de teste); só muda a imagem.
+A avaliação passou a ser feita só **com TTA**: melhorou as métricas globais de todos os modelos. Os 30 sem TTA ficam em `_arquivo/30_sem_TTA/` para reproduzir os resultados antigos, que continuam em `2_Avaliacao/sem_TTA/` e em `D:\DL\Avaliacao\126_ocupacao*` (sem `_TTA`). O ensemble 4 bandas e o 32 usam essas classificações sem TTA, que já existem no disco.
+
+Os 31 importam as funções do `1_4bandas_NIR/30_avaliar_ocupacao_TTA.py` por caminho relativo, por isso as pastas têm de manter estes nomes umas em relação às outras.
 
 ## Cadeia de processamento
 
@@ -131,7 +133,8 @@ As versões com nDSM, só com RGB e com RGB + nDSM usam os scripts 21 e 22 de `U
    - **maioria + especialista** – maioria com a mesma regra nas classes difíceis.
 
    As classes 0 e 8 não recebem votos. Grava também um raster de **concordância** (n.º de modelos que preveem a classe vencedora), para usar como camada de confiança na edição.
-8. **Cadeia (99)** – script de uma só utilização que correu a avaliação com TTA e, a seguir, o treino com nDSM, verificando antes a configuração dos dois scripts.
+8. **Comparação das bandas (33)** – lê os CSV das avaliações das quatro versões e compara, por modelo, RGB, RGB + nDSM, 4 e 5 bandas (diferenças face às 4 bandas, em pontos).
+9. **Cadeias (99)** – correm os passos de uma versão sem vigilância (`3_3bandas_RGB/`, `4_4bandas_RGB_nDSM/`). As cadeias antigas, já executadas, estão em `_arquivo/`.
 
 ## Parâmetros de treino
 
@@ -248,7 +251,7 @@ Concordância entre os 4 modelos (exatidão da maioria em cada nível):
 | `concordancia_ensemble.csv` | % de píxeis e exatidão por nível de concordância, por ortofoto e acumulada |
 | `log_ensemble.txt` | Registo do ensemble |
 
-Nas pastas `*_TTA`, os modelos de 4 bandas têm o sufixo `_tta`; os de 5 bandas mantêm o nome (é a pasta que indica a TTA).
+Os resultados estão em `<versão>/2_Avaliacao/` (com TTA) e `<versão>/2_Avaliacao/sem_TTA/`, e os do ensemble em `5_Avaliacao_Figuras/ensemble_4bandas/`. Com TTA, os modelos de 4 bandas e os RGB têm o sufixo `_tta`; os de 5 bandas mantêm o nome (é a pasta que indica a TTA).
 
 ## Requisitos
 
@@ -261,8 +264,8 @@ Nas pastas `*_TTA`, os modelos de 4 bandas têm o sufixo `_tta`; os de 5 bandas 
 Os caminhos e parâmetros estão na secção `CONFIGURACAO` (ou `PARÂMETROS`) no início de cada script. Correr no *Python Command Prompt* do ArcGIS Pro, na pasta do script, com o ArcGIS Pro fechado nos scripts que usam a GPU:
 
 ```
-python 30_avaliar_ocupacao.py
-python 30_avaliar_ocupacao.py --cpu
+python 30_avaliar_ocupacao_TTA.py
+python 30_avaliar_ocupacao_TTA.py --cpu
 ```
 
 - **Tempos de referência** (RTX A4000): treino de 21 a 32 h por modelo; classificação de uma ortofoto de teste em 2,5–4 min sem TTA e 7,5–15 min com TTA; ensemble em ~2 min (só CPU).

@@ -1,0 +1,129 @@
+COMPARACAO DE TODAS AS FASES - edificios, folha 126
+Data: 2026-12-11 11:00 | referencia: fotogrametria | total das 3 ortos de teste | poligonos regularizados
+
+Fases:
+  A  RGB+NIR       20 epocas fixas                      1_4bandas_NIR/Avaliacao
+  B  RGB+NIR+nDSM  20 epocas fixas                      2_5bandas_nDSM/Avaliacao
+  C  RGB           ate 50 epocas, paragem antecipada    3_3bandas_RGB/Avaliacao
+  D  RGB+NIR+MDS   20 epocas fixas                      5_5bandas_MDS/Avaliacao
+  E  RGB+nDSM      ate 50 epocas, paragem antecipada    6_4bandas_RGB_nDSM/Avaliacao
+
+1. F1 POR OBJETO (modelo x fase)
+modelo                A RGB+NIR  B RGB+NIR+nDSM   C RGB  D RGB+NIR+MDS  E RGB+nDSM
+----------------------------------------------------------------------------------
+U-Net ResNet-50           0.574           0.673   0.592          0.556       0.686
+U-Net ResNet-152          0.577           0.671  0.519*              -       0.681
+DeepLabV3 ResNet-101      0.538           0.595  0.496*              -      0.576*
+SAMLoRA ViT-L             0.505           0.586   0.556              -      0.544*
+* modelo cortado cedo pela paragem antecipada
+
+2. TODAS AS METRICAS
+modelo           fase   F1px  kappa   F1pg      P      R  F1obj    cob  fus  IoUob  desl  dcont
+-----------------------------------------------------------------------------------------------
+U-Net ResNet-50  A     0.775  0.770  0.772  0.610  0.541  0.574  0.783  208  0.669  1.86   1.22
+U-Net ResNet-50  B     0.830  0.826  0.827  0.700  0.648  0.673  0.825  186  0.715  1.48   0.99
+U-Net ResNet-50  C     0.778  0.773  0.775  0.631  0.557  0.592  0.773  208  0.675  1.78   1.19
+U-Net ResNet-50  D     0.770  0.765  0.767  0.594  0.523  0.556  0.765  217  0.668  1.88   1.24
+U-Net ResNet-50  E     0.826  0.822  0.824  0.737  0.641  0.686  0.803  186  0.715  1.51   1.00
+
+modelo            fase   F1px  kappa   F1pg      P      R  F1obj    cob  fus  IoUob  desl  dcont
+------------------------------------------------------------------------------------------------
+U-Net ResNet-152  A     0.779  0.774  0.776  0.612  0.545  0.577  0.797  225  0.672  1.82   1.20
+U-Net ResNet-152  B     0.828  0.824  0.826  0.697  0.646  0.671  0.819  179  0.713  1.51   1.00
+U-Net ResNet-152  C     0.746  0.740  0.742  0.552  0.490  0.519  0.736  190  0.658  1.95   1.29
+U-Net ResNet-152  E     0.828  0.824  0.826  0.719  0.648  0.681  0.814  183  0.714  1.49   0.99
+
+modelo                fase   F1px  kappa   F1pg      P      R  F1obj    cob  fus  IoUob  desl  dcont
+----------------------------------------------------------------------------------------------------
+DeepLabV3 ResNet-101  A     0.760  0.755  0.756  0.615  0.479  0.538  0.740  271  0.658  1.97   1.36
+DeepLabV3 ResNet-101  B     0.779  0.774  0.774  0.673  0.533  0.595  0.694  163  0.680  1.64   1.20
+DeepLabV3 ResNet-101  C     0.747  0.741  0.743  0.551  0.450  0.496  0.740  268  0.648  2.11   1.41
+DeepLabV3 ResNet-101  E     0.799  0.794  0.796  0.638  0.526  0.576  0.801  278  0.682  1.81   1.24
+
+modelo         fase   F1px  kappa   F1pg      P      R  F1obj    cob  fus  IoUob  desl  dcont
+---------------------------------------------------------------------------------------------
+SAMLoRA ViT-L  A     0.753  0.747  0.751  0.492  0.519  0.505  0.823  286  0.664  1.96   1.29
+SAMLoRA ViT-L  B     0.758  0.752  0.755  0.568  0.606  0.586  0.831  235  0.696  1.69   1.11
+SAMLoRA ViT-L  C     0.786  0.780  0.783  0.563  0.549  0.556  0.864  298  0.672  1.92   1.25
+SAMLoRA ViT-L  E     0.764  0.758  0.762  0.518  0.571  0.544  0.808  258  0.693  1.71   1.14
+
+3. DIFERENCAS ENTRE FASES (fase 1 - fase 2)
+   Nas metricas com (-) melhor = menor (fusoes, desl, dcont), um valor negativo e uma melhoria.
+modelo           comparacao                    F1px   kappa    F1pg       P       R   F1obj     cob  fus(-)   IoUob  desl(-)  dcont(-)
+--------------------------------------------------------------------------------------------------------------------------------------
+U-Net ResNet-50  nDSM com NIR (B - A)        +0.055  +0.056  +0.055  +0.091  +0.107  +0.100  +0.042     -22  +0.046    -0.38     -0.23
+U-Net ResNet-50  nDSM sem NIR (E - C)        +0.048  +0.049  +0.049  +0.106  +0.084  +0.094  +0.030     -22  +0.040    -0.27     -0.19
+U-Net ResNet-50  NIR sem nDSM (A - C)        -0.003  -0.003  -0.003  -0.021  -0.016  -0.018  +0.010      +0  -0.006    +0.08     +0.03
+U-Net ResNet-50  NIR com nDSM (B - E)        +0.003  +0.003  +0.003  -0.037  +0.007  -0.013  +0.022      +0  -0.000    -0.02     -0.01
+U-Net ResNet-50  MDS (D - A)                 -0.005  -0.005  -0.005  -0.016  -0.019  -0.018  -0.018      +9  -0.002    +0.02     +0.02
+U-Net ResNet-50  nDSM em vez do NIR (E - A)  +0.051  +0.053  +0.052  +0.127  +0.100  +0.112  +0.019     -22  +0.046    -0.35     -0.22
+
+modelo            comparacao                    F1px   kappa    F1pg       P       R   F1obj     cob  fus(-)   IoUob  desl(-)  dcont(-)
+---------------------------------------------------------------------------------------------------------------------------------------
+U-Net ResNet-152  nDSM com NIR (B - A)        +0.049  +0.050  +0.050  +0.086  +0.101  +0.094  +0.021     -46  +0.041    -0.31     -0.21
+U-Net ResNet-152  nDSM sem NIR (E - C)        +0.083  +0.084  +0.083  +0.166  +0.158  +0.162  +0.078      -7  +0.056    -0.47     -0.30
+U-Net ResNet-152  NIR sem nDSM (A - C)        +0.033  +0.034  +0.034  +0.059  +0.056  +0.058  +0.062     +35  +0.014    -0.13     -0.09
+U-Net ResNet-152  NIR com nDSM (B - E)        -0.000  -0.000  +0.000  -0.022  -0.002  -0.011  +0.005      -4  -0.001    +0.03     +0.01
+U-Net ResNet-152  nDSM em vez do NIR (E - A)  +0.049  +0.050  +0.050  +0.107  +0.102  +0.105  +0.017     -42  +0.042    -0.34     -0.21
+
+modelo                comparacao                    F1px   kappa    F1pg       P       R   F1obj     cob  fus(-)   IoUob  desl(-)  dcont(-)
+-------------------------------------------------------------------------------------------------------------------------------------------
+DeepLabV3 ResNet-101  nDSM com NIR (B - A)        +0.019  +0.020  +0.018  +0.058  +0.054  +0.056  -0.046    -108  +0.022    -0.33     -0.16
+DeepLabV3 ResNet-101  nDSM sem NIR (E - C)        +0.052  +0.053  +0.053  +0.087  +0.076  +0.081  +0.061     +10  +0.035    -0.30     -0.18
+DeepLabV3 ResNet-101  NIR sem nDSM (A - C)        +0.013  +0.014  +0.013  +0.064  +0.029  +0.043  -0.001      +3  +0.010    -0.14     -0.05
+DeepLabV3 ResNet-101  NIR com nDSM (B - E)        -0.020  -0.020  -0.022  +0.036  +0.007  +0.018  -0.107    -115  -0.002    -0.17     -0.03
+DeepLabV3 ResNet-101  nDSM em vez do NIR (E - A)  +0.039  +0.040  +0.040  +0.023  +0.047  +0.038  +0.061      +7  +0.024    -0.16     -0.13
+
+modelo         comparacao                    F1px   kappa    F1pg       P       R   F1obj     cob  fus(-)   IoUob  desl(-)  dcont(-)
+------------------------------------------------------------------------------------------------------------------------------------
+SAMLoRA ViT-L  nDSM com NIR (B - A)        +0.004  +0.004  +0.004  +0.076  +0.087  +0.081  +0.007     -51  +0.031    -0.27     -0.18
+SAMLoRA ViT-L  nDSM sem NIR (E - C)        -0.022  -0.023  -0.021  -0.045  +0.022  -0.013  -0.056     -40  +0.021    -0.21     -0.11
+SAMLoRA ViT-L  NIR sem nDSM (A - C)        -0.032  -0.033  -0.032  -0.071  -0.031  -0.051  -0.040     -12  -0.007    +0.04     +0.04
+SAMLoRA ViT-L  NIR com nDSM (B - E)        -0.006  -0.006  -0.007  +0.049  +0.034  +0.043  +0.023     -23  +0.003    -0.02     -0.03
+SAMLoRA ViT-L  nDSM em vez do NIR (E - A)  +0.010  +0.010  +0.011  +0.027  +0.053  +0.039  -0.015     -28  +0.028    -0.25     -0.15
+
+4. F1 POR OBJETO POR ORTOFOTO (U-Net ResNet-50)
+ortofoto                 A      B      C      D      E
+------------------------------------------------------
+126-I-3 (urbana)     0.619  0.693  0.640  0.603  0.689
+126-II-3 (mista)     0.529  0.668  0.547  0.503  0.693
+126-IV-1 (dispersa)  0.567  0.653  0.583  0.556  0.675
+
+5. DETECAO POR CLASSE DE AREA (IoU >= 0,5, %, U-Net ResNet-50)
+area           n     A     B     C     D     E
+----------------------------------------------
+< 25 m2      240   9.6  13.8  10.4   9.2  12.9
+25-50 m2     484  30.8  37.0  30.8  28.1  35.7
+50-100 m2    677  42.1  55.8  44.2  41.1  54.1
+100-200 m2  1006  64.9  79.4  67.6  61.5  78.9
+> 200 m2     994  73.5  81.9  74.7  72.7  82.1
+
+6. CLASSIFICACAO DE TODOS OS MODELOS AVALIADOS (por F1 por objeto)
+#   fase  bandas        modelo                                F1obj   F1px
+--------------------------------------------------------------------------
+1   E     RGB+nDSM      unet_resnet50_b8_20261207_094740      0.686  0.826
+2   E     RGB+nDSM      unet_resnet152_b8_20261208_082718     0.681  0.828
+3   B     RGB+NIR+nDSM  unet_resnet50_b8_20261030_000624      0.673  0.830
+4   B     RGB+NIR+nDSM  unet_resnet152_b8_20261031_071215     0.671  0.828
+5   B     RGB+NIR+nDSM  deeplab_resnet101_b8_20261029_175624  0.595  0.779
+6   C     RGB           unet_resnet50_b8_20261127_182626      0.592  0.778
+7   B     RGB+NIR+nDSM  samlora_vit_l_b8_20261030_151830      0.586  0.758
+8   A     RGB+NIR       unet_resnet152_b8_20261024_050812     0.577  0.779
+9   E     RGB+nDSM      deeplab_resnet101_b8_20261207_070745  0.576  0.799
+10  A     RGB+NIR       unet_resnet50_b8_20261022_112403      0.574  0.775
+11  A     RGB+NIR       unet_resnet101_b8_20261023_002415     0.568  0.776
+12  A     RGB+NIR       unet_resnet34_b8_20261021_143934      0.560  0.770
+13  C     RGB           samlora_vit_l_b8_20261128_103246      0.556  0.786
+14  D     RGB+NIR+MDS   unet_resnet50_b8_20261206_174346      0.556  0.770
+15  E     RGB+nDSM      samlora_vit_l_b8_20261207_213139      0.544  0.764
+16  A     RGB+NIR       deeplab_resnet101_b8_20261021_231023  0.538  0.760
+17  A     RGB+NIR       deeplab_resnet50_b8_20261021_184251   0.532  0.772
+18  C     RGB           unet_resnet152_b8_20261129_121435     0.519  0.746
+19  A     RGB+NIR       deeplab_resnet34_b8_20261021_105825   0.513  0.760
+20  A     RGB+NIR       samlora_vit_l_b8_20261023_134009      0.505  0.753
+21  C     RGB           deeplab_resnet101_b8_20261127_150815  0.496  0.747
+22  A     RGB+NIR       samlora_vit_b_b8_20261022_045159      0.473  0.713
+
+Legenda: F1px = F1 ao pixel (classificacao); kappa = kappa (classificacao); F1pg = F1 ao pixel (poligonos regularizados); P = precisao por objeto; R = sensibilidade por objeto; F1obj = F1 por objeto; cob = cobertura >= 50 %; fus = fusoes; IoUob = IoU medio dos detetados; desl = deslocamento do centroide (m); dcont = distancia media entre contornos (m).
+Nota: as fases C e E usaram paragem antecipada; cada configuracao tem um so treino, por isso
+diferencas de cerca de 0,02 nao sao conclusivas.

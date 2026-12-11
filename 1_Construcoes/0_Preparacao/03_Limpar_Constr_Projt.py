@@ -24,7 +24,7 @@ removidos por estarem fora ou no limite do ortomosaico, os removidos por
 palavra-chave (por palavra e por valor de "source") e o número final.
 
 Pode correr na janela Python do ArcGIS Pro ou no Python Command Prompt:
-    python "D:\\Users\\Cap_Almeida\\Projeto\\Python\\03_Limpar_Constr_Projt.py"
+    python "D:\\Users\\Cap_Almeida\\Projeto\\Python\\1_Construcoes\\0_Preparacao\\03_Limpar_Constr_Projt.py"
 Os parâmetros estão na secção "PARÂMETROS".
 """
 

@@ -1,0 +1,20 @@
+AVALIACAO DOS MODELOS - total das ortos de teste, referencias na posicao original
+Data: 2026-12-10 00:03
+
+REFERENCIA: edicao  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\a_constr_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseE_rgb_ndsm  unet_resnet50_b8_20261207_094740        0.849  0.805  0.9923  0.822  0.826  0.824 |  0.740 0.641  0.687 0.802  194 0.713    -0.9  1.52   1.01
+faseE_rgb_ndsm  unet_resnet152_b8_20261208_082718       0.850  0.807  0.9923  0.824  0.828  0.825 |  0.717 0.644  0.679 0.813  191 0.713    -2.3  1.49   1.00
+faseE_rgb_ndsm  deeplab_resnet101_b8_20261207_070745    0.791  0.808  0.9907  0.795  0.800  0.797 |  0.639 0.524  0.576 0.801  289 0.682     6.1  1.82   1.23
+faseE_rgb_ndsm  samlora_vit_l_b8_20261207_213139        0.738  0.792  0.9888  0.758  0.764  0.763 |  0.520 0.571  0.544 0.809  267 0.692     7.7  1.72   1.15
+
+REFERENCIA: fotogrametria  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\construcoes_fotogrametria_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseE_rgb_ndsm  unet_resnet50_b8_20261207_094740        0.849  0.805  0.9923  0.822  0.826  0.824 |  0.737 0.641  0.686 0.803  186 0.715    -1.0  1.51   1.00
+faseE_rgb_ndsm  unet_resnet152_b8_20261208_082718       0.850  0.808  0.9924  0.824  0.828  0.826 |  0.719 0.648  0.681 0.814  183 0.714    -2.3  1.49   0.99
+faseE_rgb_ndsm  deeplab_resnet101_b8_20261207_070745    0.790  0.808  0.9907  0.794  0.799  0.796 |  0.638 0.526  0.576 0.801  278 0.682     6.0  1.81   1.24
+faseE_rgb_ndsm  samlora_vit_l_b8_20261207_213139        0.737  0.792  0.9888  0.758  0.763  0.762 |  0.518 0.571  0.544 0.808  258 0.693     7.6  1.71   1.14
+
+UA, PA, OA, kappa, F1px: ao pixel, classificacao, classe edificio. F1pg: F1 ao pixel dos poligonos regularizados (produto final). P, R, F1obj: por objeto, poligonos regularizados (IoU >= 0.5). cob: cobertura >= 50 %. fus: fusoes. erroA%: erro de area medio. desl: deslocamento do centroide (m). dcont: distancia media entre contornos (m).

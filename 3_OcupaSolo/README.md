@@ -69,6 +69,7 @@ A organização segue a das pastas `1_Construcoes/` e `2_RedeViaria/`: uma pasta
 │   ├── 24_verificar_chips_sem_rotulo.py     diagnóstico de chips sem rótulo
 │   ├── 25_treinar_fase1_ocupacao.py         treino U-Net, DeepLabV3, PSPNet
 │   ├── 30_avaliar_ocupacao_TTA.py           avaliação com TTA (inclui o SAMLoRA v1)
+│   ├── 1_Resultados_Treino/                 relatórios dos treinos v1 e v2
 │   └── 2_Avaliacao/                         resultados com TTA; sem_TTA/ = avaliação antiga
 ├── 2_5bandas_nDSM/                          R, G, B, NIR, nDSM
 │   ├── 23 · 24 · 25_treinar_ocupacao.py     DeepLabV3 e SAMLoRA

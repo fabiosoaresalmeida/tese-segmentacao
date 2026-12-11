@@ -1,0 +1,60 @@
+==============================================================================
+RELATÓRIO - TREINO FASE 1 - OCUPAÇÃO DO SOLO
+==============================================================================
+Data/hora:   2026-11-09 09:21:18
+ArcGIS Pro:  3.6
+
+PARÂMETROS COMUNS
+  CHIPS          = D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\33_Training_unet\chips_ocupacao_256_128
+  PASTA_MODELOS  = D:\DL\Modelos\126_modelos_ocupacao_2v
+  IGNORE         = 8
+  CHIP_SIZE      = 256
+  EPOCHS         = 50
+  VALIDACAO      = 10
+  LEARNING_RATE  = 0.0002
+  ARGS_COMUNS    = class_balancing True;ignore_classes [0,8]
+  FREEZE         = FREEZE_MODEL
+  WEIGHT_INIT    = None
+  ordem          = ['unet_r50', 'deeplabv3_r50', 'pspnet_r50']
+
+Chips: 30892 imagens | 30892 rótulos
+
+------------------------------------------------------------------------------
+MODELO: unet_r50  (UNET, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0,8]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-09 09:21:27
+  OK com batch 8 - 3276.0 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 7.0678e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_ocupacao_2v\unet_r50\model_metrics.html
+------------------------------------------------------------------------------
+MODELO: deeplabv3_r50  (DEEPLAB, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0,8]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-11 15:57:29
+  OK com batch 8 - 1295.2 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 7.9051e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_ocupacao_2v\deeplabv3_r50\model_metrics.html
+------------------------------------------------------------------------------
+MODELO: pspnet_r50  (PSPNET, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0,8]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-12 13:32:39
+  OK com batch 8 - 554.6 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 6.5773e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_ocupacao_2v\pspnet_r50\model_metrics.html
+==============================================================================
+RESUMO
+  unet_r50        OK                     batch 8    3276.0 min
+  deeplabv3_r50   OK                     batch 8    1295.2 min
+  pspnet_r50      OK                     batch 8    554.6 min
+Tempo total: 85.43 h
+
+PRÓXIMO PASSO: Classify Pixels Using Deep Learning nas 3 ortofotos de teste
+(126-I-3, 126-II-4, 126-IV-3) e avaliação com rotulos_teste.shp

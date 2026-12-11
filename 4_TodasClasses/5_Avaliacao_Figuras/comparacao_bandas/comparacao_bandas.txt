@@ -1,0 +1,369 @@
+TODAS AS CLASSES: bandas de entrada - total das 3 ortos de teste, com TTA
+Data: 2026-12-11 15:09
+Avaliacoes usadas:
+  RGB+NIR   /home/claude/tese-segmentacao/4_TodasClasses/1_4bandas_NIR/2_Avaliacao
+  RGB       /home/claude/tese-segmentacao/4_TodasClasses/3_3bandas_RGB/2_Avaliacao
+Diferencas em pontos (positivo = a primeira variante e melhor):
+  RGB - RGB+NIR: tirar o NIR
+
+==============================================================================================================
+AGRUPAMENTO: completa
+==============================================================================================================
+
+OA                  RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.771    0.787                  +1.6
+deeplabv3_todas       0.732    0.744                  +1.2
+unet_todas            0.666    0.722                  +5.6
+
+kappa               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.714    0.734                  +2.0
+deeplabv3_todas       0.674    0.687                  +1.3
+unet_todas            0.598    0.664                  +6.6
+
+mIoU                RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.460    0.484                  +2.5
+deeplabv3_todas       0.439    0.453                  +1.4
+unet_todas            0.424    0.458                  +3.4
+
+fwIoU               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.631    0.652                  +2.1
+deeplabv3_todas       0.592    0.605                  +1.3
+unet_todas            0.512    0.584                  +7.2
+
+F1mac               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.582    0.604                  +2.2
+deeplabv3_todas       0.565    0.581                  +1.5
+unet_todas            0.567    0.597                  +3.0
+
+  F1 samlora_todas         RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.875    0.882                  +0.7
+  Pomar_vinha                0.661    0.697                  +3.6
+  Pomar                      0.220    0.330                 +11.0
+  Arvoredo_denso             0.775    0.807                  +3.1
+  Arvoredo_esparso           0.297    0.111                 -18.6
+  Mato_denso                 0.714    0.754                  +4.0
+  Agua                       0.969    0.975                  +0.6
+  Sem_representacao          0.760    0.763                  +0.3
+  Construcao                 0.690    0.749                  +5.9
+  Via_pavimentada            0.617    0.644                  +2.7
+  Via_nao_pavimentada        0.253    0.291                  +3.8
+  Ferrovia                   0.158    0.246                  +8.8
+
+  F1 deeplabv3_todas       RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.842    0.861                  +1.9
+  Pomar_vinha                0.648    0.655                  +0.7
+  Pomar                      0.131    0.250                 +11.9
+  Arvoredo_denso             0.790    0.777                  -1.2
+  Arvoredo_esparso           0.317    0.342                  +2.5
+  Mato_denso                 0.684    0.726                  +4.2
+  Agua                       0.944    0.950                  +0.5
+  Sem_representacao          0.688    0.688                  +0.0
+  Construcao                 0.708    0.717                  +0.9
+  Via_pavimentada            0.586    0.577                  -0.8
+  Via_nao_pavimentada        0.189    0.129                  -5.9
+  Ferrovia                   0.260    0.298                  +3.9
+
+  F1 unet_todas            RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.826    0.854                  +2.8
+  Pomar_vinha                0.543    0.617                  +7.4
+  Pomar                      0.404    0.308                  -9.6
+  Arvoredo_denso             0.758    0.764                  +0.7
+  Arvoredo_esparso           0.257    0.327                  +7.0
+  Mato_denso                 0.630    0.682                  +5.2
+  Agua                       0.938    0.926                  -1.3
+  Sem_representacao          0.470    0.660                 +19.0
+  Construcao                 0.617    0.754                 +13.7
+  Via_pavimentada            0.578    0.593                  +1.5
+  Via_nao_pavimentada        0.272    0.253                  -1.9
+  Ferrovia                   0.507    0.422                  -8.5
+
+==============================================================================================================
+AGRUPAMENTO: generalizada
+==============================================================================================================
+
+OA                  RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.803    0.816                  +1.2
+deeplabv3_todas       0.777    0.784                  +0.6
+unet_todas            0.728    0.769                  +4.1
+
+kappa               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.735    0.753                  +1.7
+deeplabv3_todas       0.704    0.711                  +0.7
+unet_todas            0.633    0.695                  +6.2
+
+mIoU                RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.461    0.484                  +2.3
+deeplabv3_todas       0.443    0.455                  +1.2
+unet_todas            0.434    0.466                  +3.2
+
+fwIoU               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.681    0.697                  +1.7
+deeplabv3_todas       0.651    0.657                  +0.6
+unet_todas            0.572    0.644                  +7.2
+
+F1mac               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.578    0.598                  +2.0
+deeplabv3_todas       0.563    0.578                  +1.5
+unet_todas            0.573    0.599                  +2.6
+
+  F1 samlora_todas         RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.905    0.910                  +0.5
+  Pomar                      0.220    0.330                 +11.0
+  Arvoredo_denso             0.775    0.807                  +3.1
+  Arvoredo_esparso           0.297    0.111                 -18.6
+  Mato_denso                 0.714    0.754                  +4.0
+  Agua                       0.969    0.975                  +0.6
+  Sem_representacao          0.760    0.763                  +0.3
+  Construcao                 0.690    0.749                  +5.9
+  Via_pavimentada            0.617    0.644                  +2.7
+  Via_nao_pavimentada        0.253    0.291                  +3.8
+  Ferrovia                   0.158    0.246                  +8.8
+
+  F1 deeplabv3_todas       RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.895    0.899                  +0.5
+  Pomar                      0.131    0.250                 +11.9
+  Arvoredo_denso             0.790    0.777                  -1.2
+  Arvoredo_esparso           0.317    0.342                  +2.5
+  Mato_denso                 0.684    0.726                  +4.2
+  Agua                       0.944    0.950                  +0.5
+  Sem_representacao          0.688    0.688                  +0.0
+  Construcao                 0.708    0.717                  +0.9
+  Via_pavimentada            0.586    0.577                  -0.8
+  Via_nao_pavimentada        0.189    0.129                  -5.9
+  Ferrovia                   0.260    0.298                  +3.9
+
+  F1 unet_todas            RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.868    0.900                  +3.2
+  Pomar                      0.404    0.308                  -9.6
+  Arvoredo_denso             0.758    0.764                  +0.7
+  Arvoredo_esparso           0.257    0.327                  +7.0
+  Mato_denso                 0.630    0.682                  +5.2
+  Agua                       0.938    0.926                  -1.3
+  Sem_representacao          0.470    0.660                 +19.0
+  Construcao                 0.617    0.754                 +13.7
+  Via_pavimentada            0.578    0.593                  +1.5
+  Via_nao_pavimentada        0.272    0.253                  -1.9
+  Ferrovia                   0.507    0.422                  -8.5
+
+==============================================================================================================
+AGRUPAMENTO: rede_viaria
+==============================================================================================================
+
+OA                  RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.772    0.788                  +1.6
+deeplabv3_todas       0.734    0.746                  +1.2
+unet_todas            0.668    0.724                  +5.6
+
+kappa               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.715    0.736                  +2.1
+deeplabv3_todas       0.676    0.689                  +1.3
+unet_todas            0.600    0.666                  +6.6
+
+mIoU                RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.476    0.501                  +2.5
+deeplabv3_todas       0.463    0.481                  +1.8
+unet_todas            0.443    0.482                  +3.9
+
+fwIoU               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.632    0.653                  +2.1
+deeplabv3_todas       0.595    0.608                  +1.3
+unet_todas            0.514    0.587                  +7.2
+
+F1mac               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.600    0.621                  +2.1
+deeplabv3_todas       0.592    0.615                  +2.2
+unet_todas            0.588    0.623                  +3.5
+
+  F1 samlora_todas         RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.875    0.882                  +0.7
+  Pomar_vinha                0.661    0.697                  +3.6
+  Pomar                      0.220    0.330                 +11.0
+  Arvoredo_denso             0.775    0.807                  +3.1
+  Arvoredo_esparso           0.297    0.111                 -18.6
+  Mato_denso                 0.714    0.754                  +4.0
+  Agua                       0.969    0.975                  +0.6
+  Sem_representacao          0.760    0.763                  +0.3
+  Construcao                 0.690    0.749                  +5.9
+  Via_pavimentada+Via_na     0.476    0.512                  +3.6
+  Ferrovia                   0.158    0.246                  +8.8
+
+  F1 deeplabv3_todas       RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.842    0.861                  +1.9
+  Pomar_vinha                0.648    0.655                  +0.7
+  Pomar                      0.131    0.250                 +11.9
+  Arvoredo_denso             0.790    0.777                  -1.2
+  Arvoredo_esparso           0.317    0.342                  +2.5
+  Mato_denso                 0.684    0.726                  +4.2
+  Agua                       0.944    0.950                  +0.5
+  Sem_representacao          0.688    0.688                  +0.0
+  Construcao                 0.708    0.717                  +0.9
+  Via_pavimentada+Via_na     0.503    0.498                  -0.5
+  Ferrovia                   0.260    0.298                  +3.9
+
+  F1 unet_todas            RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.826    0.854                  +2.8
+  Pomar_vinha                0.543    0.617                  +7.4
+  Pomar                      0.404    0.308                  -9.6
+  Arvoredo_denso             0.758    0.764                  +0.7
+  Arvoredo_esparso           0.257    0.327                  +7.0
+  Mato_denso                 0.630    0.682                  +5.2
+  Agua                       0.938    0.926                  -1.3
+  Sem_representacao          0.470    0.660                 +19.0
+  Construcao                 0.617    0.754                 +13.7
+  Via_pavimentada+Via_na     0.523    0.543                  +2.0
+  Ferrovia                   0.507    0.422                  -8.5
+
+==============================================================================================================
+AGRUPAMENTO: ocupacao_sem_constr_vias
+==============================================================================================================
+
+OA                  RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.788    0.802                  +1.4
+deeplabv3_todas       0.744    0.756                  +1.3
+unet_todas            0.676    0.729                  +5.3
+
+kappa               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.731    0.749                  +1.8
+deeplabv3_todas       0.683    0.696                  +1.4
+unet_todas            0.604    0.667                  +6.3
+
+mIoU                RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.547    0.562                  +1.4
+deeplabv3_todas       0.514    0.536                  +2.2
+unet_todas            0.474    0.514                  +4.0
+
+fwIoU               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.661    0.679                  +1.8
+deeplabv3_todas       0.616    0.630                  +1.4
+unet_todas            0.531    0.603                  +7.2
+
+F1mac               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.665    0.671                  +0.5
+deeplabv3_todas       0.636    0.662                  +2.6
+unet_todas            0.610    0.648                  +3.8
+
+  F1 samlora_todas         RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.883    0.889                  +0.6
+  Pomar_vinha                0.666    0.703                  +3.6
+  Pomar                      0.222    0.332                 +11.1
+  Arvoredo_denso             0.781    0.813                  +3.2
+  Arvoredo_esparso           0.297    0.111                 -18.6
+  Mato_denso                 0.715    0.755                  +4.0
+  Agua                       0.970    0.975                  +0.6
+  Sem_representacao          0.787    0.787                  +0.0
+
+  F1 deeplabv3_todas       RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.850    0.871                  +2.1
+  Pomar_vinha                0.658    0.664                  +0.7
+  Pomar                      0.132    0.255                 +12.2
+  Arvoredo_denso             0.797    0.784                  -1.3
+  Arvoredo_esparso           0.318    0.343                  +2.5
+  Mato_denso                 0.688    0.730                  +4.2
+  Agua                       0.945    0.950                  +0.5
+  Sem_representacao          0.702    0.700                  -0.1
+
+  F1 unet_todas            RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha                      0.834    0.861                  +2.8
+  Pomar_vinha                0.557    0.624                  +6.6
+  Pomar                      0.411    0.315                  -9.6
+  Arvoredo_denso             0.764    0.771                  +0.7
+  Arvoredo_esparso           0.259    0.328                  +7.0
+  Mato_denso                 0.633    0.685                  +5.2
+  Agua                       0.939    0.927                  -1.2
+  Sem_representacao          0.481    0.672                 +19.1
+
+==============================================================================================================
+AGRUPAMENTO: ocupacao_sem_constr_vias_gen
+==============================================================================================================
+
+OA                  RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.823    0.833                  +1.0
+deeplabv3_todas       0.792    0.798                  +0.7
+unet_todas            0.742    0.780                  +3.8
+
+kappa               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.754    0.769                  +1.5
+deeplabv3_todas       0.715    0.722                  +0.8
+unet_todas            0.642    0.701                  +5.9
+
+mIoU                RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.561    0.571                  +1.0
+deeplabv3_todas       0.530    0.550                  +2.0
+unet_todas            0.497    0.533                  +3.6
+
+fwIoU               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.714    0.728                  +1.4
+deeplabv3_todas       0.680    0.687                  +0.7
+unet_todas            0.598    0.668                  +7.1
+
+F1mac               RGB+NIR      RGB           RGB-RGB+NIR
+----------------------------------------------------------
+samlora_todas         0.669    0.670                  +0.1
+deeplabv3_todas       0.641    0.667                  +2.6
+unet_todas            0.624    0.658                  +3.4
+
+  F1 samlora_todas         RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.913    0.918                  +0.4
+  Pomar                      0.222    0.332                 +11.1
+  Arvoredo_denso             0.781    0.813                  +3.2
+  Arvoredo_esparso           0.297    0.111                 -18.6
+  Mato_denso                 0.715    0.755                  +4.0
+  Agua                       0.970    0.975                  +0.6
+  Sem_representacao          0.787    0.787                  +0.0
+
+  F1 deeplabv3_todas       RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.905    0.910                  +0.5
+  Pomar                      0.132    0.255                 +12.2
+  Arvoredo_denso             0.797    0.784                  -1.3
+  Arvoredo_esparso           0.318    0.343                  +2.5
+  Mato_denso                 0.688    0.730                  +4.2
+  Agua                       0.945    0.950                  +0.5
+  Sem_representacao          0.702    0.700                  -0.1
+
+  F1 unet_todas            RGB+NIR      RGB           RGB-RGB+NIR
+  ---------------------------------------------------------------
+  Vinha+Pomar_vinha          0.881    0.908                  +2.7
+  Pomar                      0.411    0.315                  -9.6
+  Arvoredo_denso             0.764    0.771                  +0.7
+  Arvoredo_esparso           0.259    0.328                  +7.0
+  Mato_denso                 0.633    0.685                  +5.2
+  Agua                       0.939    0.927                  -1.2
+  Sem_representacao          0.481    0.672                 +19.1

@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
 r"""
-comum_todas_rgb_ndsm.py - configuracao e funcoes partilhadas pelos scripts da experiencia
-"TODAS AS CLASSES com RGB + nDSM" (4 bandas: R, G, B, nDSM), para comparar com:
-  - o modelo de todas as classes de 4 bandas RGB + NIR (pasta 4_TodasClasses);
-  - o modelo de todas as classes so com RGB (pasta 4_TodasClasses\TodasClasses_RGB).
+comum_todas_rgb.py - configuracao e funcoes partilhadas pelos scripts da experiencia
+"TODAS AS CLASSES so com RGB" (3 bandas), para comparar com o modelo de todas as classes
+de 4 bandas (RGB + NIR) da pasta 4_TodasClasses\1_4bandas_NIR (esta pasta e 4_TodasClasses\3_3bandas_RGB).
 
 Os scripts desta pasta NAO alteram os originais: importam o 53, o 54 e o 55, mudam so a
 configuracao (ortomosaico, pastas, nomes dos modelos) e chamam o main() de cada um.
 Assim os rotulos, a mascara de treino, os chips (256/128), os parametros de treino e as
-metricas sao exatamente os dos outros modelos de todas as classes; a unica diferenca e a
-4.a banda: nDSM em vez de NIR.
+metricas sao exatamente os do modelo de 4 bandas; a unica diferenca e a falta do NIR.
 """
 import os
 import sys
@@ -21,43 +19,37 @@ import importlib.util
 PROJETO = r"D:\Users\Cap_Almeida\Projeto"
 PYTHON = os.path.join(PROJETO, "Python")
 PASTA = os.path.dirname(os.path.abspath(__file__))
-# onde procurar os scripts originais 53, 54 e 55 (por esta ordem): a pasta de cima
-# (4_TodasClasses, onde esta subpasta fica), depois Python\4_TodasClasses, esta pasta e Python
-PASTAS_SCRIPTS = [os.path.dirname(PASTA), os.path.join(PYTHON, "4_TodasClasses"), PASTA, PYTHON]
+# onde procurar os scripts originais 53, 54 e 55 (por esta ordem): a pasta irma 1_4bandas_NIR
+# (4_TodasClasses\1_4bandas_NIR), a pasta de cima (organizacao antiga), as mesmas em
+# Python\4_TodasClasses, esta pasta e Python
+TODAS = os.path.dirname(PASTA)
+PASTAS_SCRIPTS = [os.path.join(TODAS, "1_4bandas_NIR"), TODAS,
+                  os.path.join(PYTHON, "4_TodasClasses", "1_4bandas_NIR"), os.path.join(PYTHON, "4_TodasClasses"),
+                  PASTA, PYTHON]
 
 # ortomosaicos
-ORTO_RGB_NDSM = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126_ndsm", "126_RGB_nDSM.tif")  # R, G, B, nDSM
-# para a verificacao do 1 (o 126_RGB_nDSM.tif foi feito pelo 0_Ortomosaico\04b_Adiciona_nDSM_RGB.py
-# a partir destes dois):
-ORTO_126_RGB = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126.tif")                       # R, G, B
-ORTO_5BANDAS = os.path.join(PROJETO, "126", "Ortomosaico", "126_ndsm", "126_nDSM_5bandas_v2.tif")  # banda 5 = nDSM
-BANDA_NDSM_5B = 5
-N_BANDAS = 4
+ORTO_126 = os.path.join(PROJETO, "126", "Ortomosaico", "126.tif")              # 4 bandas
+ORTO_126_RGB = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126.tif")      # bandas 1-3 do 126.tif
+# (o mesmo RGB do 6_RGB_vs_NIR e do MTRE_RGB; o 1_preparar_orto_rgb.py so o cria se faltar)
 
-# rotulos e mascara (do 52, os mesmos dos outros modelos de todas as classes)
+# rotulos e mascara (do 52, os mesmos do modelo de 4 bandas)
 SEP = os.path.join(PROJETO, "126", "126_TodasClasses", "52_separacao")
 ROTULOS_TREINO = os.path.join(SEP, "rotulos_treino.shp")
 MASCARA_TREINO = os.path.join(SEP, "mascara_treino.shp")
 
-# chips RGB + nDSM (mesmos parametros do 53: 256 px, passo 128, ALL_TILES)
-CHIPS = os.path.join(PROJETO, "126", "126_TodasClasses", "53_Training", "chips_todas_rgb_ndsm_256_128")
+# chips RGB (mesmos parametros do 53: 256 px, passo 128, ALL_TILES)
+CHIPS_RGB = os.path.join(PROJETO, "126", "126_TodasClasses", "53_Training", "chips_todas_rgb_256_128")
 
 # modelos
-PASTA_MODELOS = r"D:\DL\Modelos\126_todas_classes_rgb_ndsm"        # novo
+PASTA_MODELOS_4B = r"D:\DL\Modelos\126_modelos_todas_classes"      # 4 bandas (54)
+PASTA_MODELOS_RGB = r"D:\DL\Modelos\126_todas_classes_rgb"          # novo, 3 bandas
 
 # avaliacoes (com TTA, como no 55)
-AVAL = r"D:\DL\Avaliacao\126_todas_classes_rgb_ndsm_TTA"           # novo
-# variantes a comparar no 5 (nome, pasta da avaliacao, sufixo do rotulo do modelo);
-# uma variante cuja avaliacao ainda nao exista e saltada com um aviso
-VARIANTES = [
-    ("RGB+NIR",  r"D:\DL\Avaliacao\126_todas_classes_TTA",     ""),
-    ("RGB",      r"D:\DL\Avaliacao\126_todas_classes_rgb_TTA", "_rgb"),
-    ("RGB+nDSM", AVAL,                                         "_rgb_ndsm"),
-]
-SUFIXO = "_rgb_ndsm"
+AVAL_4B = r"D:\DL\Avaliacao\126_todas_classes_TTA"                  # 4 bandas (55)
+AVAL_RGB = r"D:\DL\Avaliacao\126_todas_classes_rgb_TTA"             # novo, 3 bandas
 
-# modelos a treinar e a avaliar: pasta do modelo -> rotulo base na avaliacao
-# (os rotulos desta experiencia sao estes com o SUFIXO)
+# modelos a treinar e a avaliar: pasta do modelo -> rotulo na avaliacao de 4 bandas
+# (os rotulos RGB sao estes com o sufixo _rgb)
 MODELOS = {
     "samlora":       "samlora_todas",
     "deeplabv3_r50": "deeplabv3_todas",

@@ -14,7 +14,7 @@ Os modelos ainda sem .emd sao saltados com um aviso: pode correr antes de todos 
 acabarem e voltar a correr no fim (as classificacoes feitas sao reutilizadas).
 
 Resultados em D:\DL\Avaliacao\126_todas_classes_rgb_ndsm_TTA (tabela_comparativa.txt, CSV,
-matrizes, log). A comparacao com RGB + NIR e com RGB e feita pelo 5_comparar_variantes.py.
+matrizes, log). A comparacao com RGB + NIR e com RGB e feita pelo ..\5_Avaliacao_Figuras\56_comparar_bandas.py.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
     python 4_avaliar_rgb_ndsm_TTA.py

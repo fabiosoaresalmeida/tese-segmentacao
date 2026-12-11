@@ -1,0 +1,4 @@
+modelo;model_type;backbone;batch;batches_tentados;argumentos;learning_rate;estado;minutos;pasta
+samlora;SAMLORA;VIT_B;8;8;"class_balancing True;ignore_classes [0]";0.0002;OK;1678.7;D:\DL\Modelos\126_modelos_todas_classes\samlora
+deeplabv3_r50;DEEPLAB;RESNET50;8;8;"class_balancing True;ignore_classes [0]";0.0002;OK;1302.1;D:\DL\Modelos\126_modelos_todas_classes\deeplabv3_r50
+unet_r50;UNET;RESNET50;8;8;"class_balancing True;ignore_classes [0]";0.0002;OK;1852.7;D:\DL\Modelos\126_modelos_todas_classes\unet_r50

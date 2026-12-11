@@ -1,0 +1,4 @@
+﻿experiencia;modo_teste;estado;batch;inicio;fim;duracao_min;lr_min;lr_max;chip;pasta_modelo
+unet_resnet50;True;concluido;8;2026-10-29T11:08:13;2026-10-29T12:20:38;72.4;2e-05;0.0002;256;D:\DL\Modelos\126_RViaria_Resnet50\unet_resnet50_b8_lr2e-4_focal_teste_20261029_1108
+unet_resnet50_rede_binario;True;concluido;8;2026-11-01T02:34:49;2026-11-01T03:45:31;70.7;3.68694506451957e-05;0.000368694506451957;0.0003686945064519575;0.0003686945064519575;256;D:\DL\Modelos\126_RViaria_Resnet50\unet_resnet50_rede_binario_b8_binario_lrlim_teste_20261101_0234
+unet_resnet50_rede_binario;False;concluido;8;2026-11-02T14:29:09;2026-11-03T09:08:38;1119.5;5.01187233627273e-05;0.000501187233627273;0.0005011872336272725;0.0005011872336272725;256;D:\DL\Modelos\126_RViaria_Resnet50\unet_resnet50_rede_binario_b8_binario_lrlim_treino_20261102_1429

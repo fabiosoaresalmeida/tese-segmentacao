@@ -119,6 +119,6 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 Os valores das outras fases estão em:
 - `../../1_4bandas_NIR/2_Avaliacao` (A);
 - `../../2_5bandas_nDSM/2_Avaliacao` (B);
-- `../../6_4bandas_RGB_nDSM/2_Avaliacao` (E).
+- `../../5_4bandas_RGB_nDSM/2_Avaliacao` (E).
 
-A tabela A × B × C × E também pode ser gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
+A tabela A × B × C × E também pode ser gerada pelo `6_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.

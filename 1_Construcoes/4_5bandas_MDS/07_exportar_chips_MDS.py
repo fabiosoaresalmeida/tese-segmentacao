@@ -10,7 +10,7 @@ r"""
 
 Se os chips ja existirem, sao reutilizados e verificados (5 bandas).
 
-Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\5_5bandas_MDS:
+Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\4_5bandas_MDS:
     python 07_exportar_chips_MDS.py
 """
 import glob

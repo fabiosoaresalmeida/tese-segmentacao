@@ -16,7 +16,7 @@ Saidas em AVAL_RGB:
 
 Le as pastas do comum_RGB.py (em ..\3_3bandas_RGB).
 
-Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\4_Avaliacao_Figuras:
+Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 13_comparar_fases.py
     python 13_comparar_fases.py fotogrametria      (outra referencia)
 """

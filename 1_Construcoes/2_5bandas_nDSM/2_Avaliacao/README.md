@@ -96,8 +96,8 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 7. **A U-Net continua a ser a melhor arquitetura.** A ResNet-50 e a ResNet-152 ficam praticamente iguais (0,670 e 0,669), por isso o codificador continua a contar pouco. O DeepLab melhora a precisão, mas continua a falhar os edifícios pequenos. O SAMLoRA continua com polígonos a mais (precisão 0,569).
 
 As fases seguintes testam de onde vem este ganho:
-- **fase D** (`../../5_5bandas_MDS/2_Avaliacao`): o MDS, com a altitude absoluta, **não** dá ganho;
-- **fase E** (`../../6_4bandas_RGB_nDSM/2_Avaliacao`): sem o NIR, o RGB + nDSM chega aos mesmos resultados.
+- **fase D** (`../../4_5bandas_MDS/2_Avaliacao`): o MDS, com a altitude absoluta, **não** dá ganho;
+- **fase E** (`../../5_4bandas_RGB_nDSM/2_Avaliacao`): sem o NIR, o RGB + nDSM chega aos mesmos resultados.
 
 O ganho vem, portanto, da altura normalizada dos objetos.
 

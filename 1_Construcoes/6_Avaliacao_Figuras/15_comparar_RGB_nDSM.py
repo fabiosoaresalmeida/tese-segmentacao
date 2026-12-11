@@ -1,39 +1,48 @@
 # -*- coding: utf-8 -*-
 r"""
-14_comparar_MDS.py - compara a fase D (4 bandas + MDS em 8 bits) com as fases A e B para a
-U-Net ResNet-50 (o unico modelo da fase D), a partir dos CSV ja produzidos pelo 09
-(nao usa o arcpy nem a GPU):
+15_comparar_RGB_nDSM.py - compara a fase E (R, G, B + nDSM) com as fases A, B e C para os
+quatro modelos, a partir dos CSV ja produzidos pelo 09 (nao usa o arcpy nem a GPU):
 
-  A  ortomosaico com 4 bandas (R, G, B, NIR)       AVAL_A
-  B  4 bandas + nDSM (5 bandas)                    AVAL_B
-  D  4 bandas + MDS (altitude absoluta, 8 bits)    AVAL_MDS
+  A  R, G, B, NIR (4 bandas)                       AVAL_A
+  B  R, G, B, NIR + nDSM (5 bandas)                AVAL_B
+  C  R, G, B (3 bandas)                            AVAL_RGB        (comum_RGB.py)
+  E  R, G, B + nDSM (4 bandas)                     AVAL_RGB_NDSM   (comum_RGB_nDSM.py)
+
+Diferencas mostradas por modelo:
+  E - C : efeito do nDSM sem NIR          B - A : efeito do nDSM com NIR
+  B - E : efeito do NIR com nDSM          E - A : trocar o NIR pelo nDSM
 
 Usa o TOTAL das 3 ortos de teste, a referencia REFERENCIA e os poligonos regularizados
-(produto final); o F1 e o kappa da classificacao tambem sao mostrados.
+(produto final); o F1 e o kappa da classificacao tambem sao mostrados. Uma fase ainda sem
+resultados aparece com "-".
 
-Saidas em AVAL_MDS:
-  comparacao_fases_ABD.txt   tabela para ler (e para a tese), com as diferencas B - A e D - A
-  comparacao_fases_ABD.csv   os mesmos valores, para o Excel (separador ;)
+Saidas em AVAL_RGB_NDSM:
+  comparacao_fases_ABCE.txt   tabela para ler (e para a tese)
+  comparacao_fases_ABCE.csv   os mesmos valores, para o Excel (separador ;)
 
-Le as pastas do comum_MDS.py (em ..\5_5bandas_MDS).
-
-Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\4_Avaliacao_Figuras:
-    python 14_comparar_MDS.py
-    python 14_comparar_MDS.py fotogrametria      (outra referencia)
+Correr em qualquer Python (por exemplo, o do ArcGIS Pro), na pasta 1_Construcoes\6_Avaliacao_Figuras:
+    python 15_comparar_RGB_nDSM.py
+    python 15_comparar_RGB_nDSM.py fotogrametria      (outra referencia)
 """
 import os
 import sys
 import csv
 from datetime import datetime
 
-# o comum_MDS.py esta na pasta da fase D (..\5_5bandas_MDS)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "5_5bandas_MDS"))
-import comum_MDS as C  # noqa: E402
+# os comum_*.py estao nas pastas das fases C (..\3_3bandas_RGB) e E (..\5_4bandas_RGB_nDSM)
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_RAIZ, "3_3bandas_RGB"))
+sys.path.insert(0, os.path.join(_RAIZ, "5_4bandas_RGB_nDSM"))
+import comum_RGB as CC  # noqa: E402
+import comum_RGB_nDSM as C  # noqa: E402
 
 REFERENCIA = sys.argv[1] if len(sys.argv) > 1 else "edicao"
-FASES = [("A", "4 bandas (RGB+NIR)", C.AVAL_A),
-         ("B", "4 bandas + nDSM", C.AVAL_B),
-         ("D", "4 bandas + MDS", C.AVAL_MDS)]
+FASES = [("A", "RGB + NIR", C.AVAL_A),
+         ("B", "RGB + NIR + nDSM", C.AVAL_B),
+         ("C", "RGB", CC.AVAL_RGB),
+         ("E", "RGB + nDSM", C.AVAL_RGB_NDSM)]
+DIFERENCAS = [("E - C (nDSM sem NIR)", "E", "C"), ("B - A (nDSM com NIR)", "B", "A"),
+              ("B - E (NIR com nDSM)", "B", "E"), ("E - A (nDSM em vez do NIR)", "E", "A")]
 NOMES = {"DEEPLAB": "DeepLabV3", "UNET": "U-Net", "SAMLORA": "SAMLoRA"}
 
 # metricas: (chave, ficheiro, coluna, produto/etapa, legenda, casas decimais)
@@ -84,7 +93,7 @@ def main():
         tab = {"pixel": ler(pasta, "pixel"), "objeto": ler(pasta, "objeto")}
         if tab["pixel"] is None:
             print(f"AVISO: sem resultados da fase {fase} em {pasta}")
-        for tipo, backbone, _ in C.MODELOS_FASE_D:
+        for tipo, backbone, _ in C.MODELOS_FASE_E:
             pref = f"{tipo.lower()}_{backbone.lower()}_b"
             for chave, fich, col, prod, _, _ in METRICAS:
                 v, nome = valor(tab[fich], pref, col, prod)
@@ -95,11 +104,11 @@ def main():
     chaves = [m[0] for m in METRICAS]
     larg = [7 if k in ("fus",) else 6 for k in chaves]
     cab = f"{'modelo':22s} {'fase':4s} " + " ".join(f"{k:>{w}s}" for k, w in zip(chaves, larg))
-    linhas = [f"COMPARACAO DAS FASES A (4 bandas), B (+ nDSM) e D (+ MDS 8 bits) - edificios, folha 126",
+    linhas = [f"COMPARACAO DAS FASES A (RGB+NIR), B (RGB+NIR+nDSM), C (RGB) e E (RGB+nDSM) - edificios, folha 126",
               f"Data: {datetime.now():%Y-%m-%d %H:%M} | referencia: {REFERENCIA} | total das 3 ortos de teste",
               "", cab, "-" * len(cab)]
     csv_linhas = [["modelo", "fase", "pasta_modelo"] + chaves]
-    for tipo, backbone, _ in C.MODELOS_FASE_D:
+    for tipo, backbone, _ in C.MODELOS_FASE_E:
         pref = f"{tipo.lower()}_{backbone.lower()}_b"
         rot = f"{NOMES.get(tipo, tipo)} {backbone.replace('RESNET', 'ResNet-').replace('VIT_', 'ViT-')}"
         for fase, _, _ in FASES:
@@ -108,8 +117,7 @@ def main():
                 f"{fmt(v, m[5]):>{w}s}" for v, m, w in zip(vals, METRICAS, larg)))
             csv_linhas.append([rot, fase, usados.get((pref, fase), "")] +
                               ["" if v is None else v for v in vals])
-        # diferencas: efeito do nDSM (B - A), do MDS (D - A) e do nDSM em relacao ao MDS (B - D)
-        for rotulo, f1, f2 in (("B - A (nDSM)", "B", "A"), ("D - A (MDS)", "D", "A"), ("B - D (nDSM vs MDS)", "B", "D")):
+        for rotulo, f1, f2 in DIFERENCAS:
             difs = [None if dados[(pref, f1, k)] is None or dados[(pref, f2, k)] is None
                     else dados[(pref, f1, k)] - dados[(pref, f2, k)] for k in chaves]
             linhas.append(f"{'':22s} {'':4s} " + " ".join(
@@ -118,7 +126,8 @@ def main():
         linhas.append("")
     linhas.append("Metricas:")
     linhas += [f"  {k:6s} {leg}" for k, _, _, _, leg, _ in METRICAS]
-    linhas.append("B - A: ganho do nDSM; D - A: ganho do MDS (8 bits, 4,15 m por nivel); B - D: vantagem do nDSM sobre o MDS.")
+    linhas.append("Diferencas: E - C e B - A = ganho do nDSM (sem / com NIR); B - E = ganho do NIR com nDSM;")
+    linhas.append("E - A = trocar o NIR pelo nDSM.")
     linhas.append("Nas distancias (desl, dcont) e nas fusoes, valores negativos nas diferencas sao melhorias.")
     linhas.append("")
     linhas.append("Modelos usados:")
@@ -127,13 +136,13 @@ def main():
 
     texto = "\n".join(linhas)
     print(texto)
-    os.makedirs(C.AVAL_MDS, exist_ok=True)
+    os.makedirs(C.AVAL_RGB_NDSM, exist_ok=True)
     suf = "" if REFERENCIA == "edicao" else f"_{REFERENCIA}"
-    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABD{suf}.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_RGB_NDSM, f"comparacao_fases_ABCE{suf}.txt"), "w", encoding="utf-8") as f:
         f.write(texto + "\n")
-    with open(os.path.join(C.AVAL_MDS, f"comparacao_fases_ABD{suf}.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(C.AVAL_RGB_NDSM, f"comparacao_fases_ABCE{suf}.csv"), "w", newline="", encoding="utf-8") as f:
         csv.writer(f, delimiter=";").writerows(csv_linhas)
-    print(f"\nGravado em {C.AVAL_MDS}")
+    print(f"\nGravado em {C.AVAL_RGB_NDSM}")
 
 
 if __name__ == "__main__":

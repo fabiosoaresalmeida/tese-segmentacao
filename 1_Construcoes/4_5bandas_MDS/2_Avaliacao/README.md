@@ -84,4 +84,4 @@ Com a referência da fotogrametria os resultados são praticamente iguais: F1 po
 | `metricas_por_area.csv` | deteção e cobertura por classe de área |
 | `log_avaliacao.txt` | registo da avaliação |
 
-Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/2_Avaliacao` e `../../2_5bandas_nDSM/2_Avaliacao`. A tabela A × B × D também pode ser gerada pelo `4_Avaliacao_Figuras/14_comparar_MDS.py`.
+Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/2_Avaliacao` e `../../2_5bandas_nDSM/2_Avaliacao`. A tabela A × B × D também pode ser gerada pelo `6_Avaliacao_Figuras/14_comparar_MDS.py`.

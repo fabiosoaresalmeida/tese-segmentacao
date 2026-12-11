@@ -17,15 +17,15 @@ Ortomosaico de entrada: o 126_MDS.tif criado pelo 0_Ortomosaico\04_Adiciona_MDS.
 (4 bandas + MDS em 8 bits: DN = 1 + round((MDS - VMIN) / (VMAX - VMIN) x 254), 0 = sem dados;
 escala em 126_MDS_escala.txt, 4,15 m por nivel na folha 126).
 
-Ordem (na pasta 1_Construcoes\5_5bandas_MDS):
+Ordem (na pasta 1_Construcoes\4_5bandas_MDS):
     python 07_exportar_chips_MDS.py    verifica o ortomosaico e exporta os chips   (CPU, horas)
     python 08_treinar_modelos_MDS.py   treino da U-Net ResNet-50                   (GPU, ~10 h)
     python 09_avaliar_modelos_MDS.py   avaliacao nas 3 ortos de teste              (GPU)
-e depois, na pasta 1_Construcoes\4_Avaliacao_Figuras:
+e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 14_comparar_MDS.py          tabela A (4 bandas) x B (nDSM) x D (MDS)
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 4_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys
@@ -34,7 +34,7 @@ import importlib.util
 
 # ============================================================ CONFIGURACAO
 PROJETO = r"D:\Users\Cap_Almeida\Projeto"
-PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (5_5bandas_MDS)
+PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (4_5bandas_MDS)
 PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, com as subpastas das fases
 
 # Ortomosaico de 4 bandas (R, G, B, NIR), so para verificar que o de 5 bandas tem a mesma grelha,

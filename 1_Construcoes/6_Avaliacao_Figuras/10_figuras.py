@@ -22,7 +22,7 @@ Os recortes podem ser indicados por coordenadas (centro e lado, em metros) ou
 escolhidos automaticamente (a janela com mais area edificada na referencia).
 
 Correr no Python Command Prompt do ArcGIS Pro:
-    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\4_Avaliacao_Figuras\10_figuras.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\6_Avaliacao_Figuras\10_figuras.py"
 """
 
 import os

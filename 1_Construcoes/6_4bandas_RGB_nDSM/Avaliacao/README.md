@@ -118,7 +118,21 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 
 ## Comparação com a fase C (só RGB)
 
-A diferença E − C mede o efeito do nDSM sem NIR. Só pode ser calculada nas ortofotos de teste quando houver a avaliação da fase C (`3_3bandas_RGB/09_avaliar_modelos_RGB.py`). Para já, só há o F1 de validação: a U-Net R50 passa de 0,788 (C) para 0,825 (E), e a U-Net R152 de 0,758 (C, com paragem antecipada) para 0,828 (E). A tabela completa A × B × C × E é gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
+A diferença E − C mede o efeito do nDSM quando não há NIR. As duas fases usaram o mesmo regime de treino (até 50 épocas com paragem antecipada). Os resultados da fase C estão em `../../3_3bandas_RGB/Avaliacao`.
+
+| Modelo | C (RGB) | **E (RGB+nDSM)** | E − C | Épocas C / E |
+|---|---|---|---|---|
+| U-Net ResNet-50 | 0,596 | **0,687** | **+0,091** | 25 / 18 |
+| U-Net ResNet-152 | 0,524 | **0,679** | +0,154 * | 12 / 28 |
+| DeepLabV3 ResNet-101 | 0,497 | **0,576** | +0,079 | 12 / 9 |
+| SAMLoRA ViT-L | 0,558 | **0,544** | −0,013 † | 34 / 14 |
+
+Os valores são o F1 por objeto, com polígonos regularizados e a referência da edição.
+
+\* A U-Net R152 da fase C ficou subtreinada (parou na época 11), por isso o ganho está sobrestimado.
+† O SAMLoRA da fase E ficou subtreinado (parou na época 13); o da fase C treinou 34 épocas.
+
+Na U-Net R50, o caso mais limpo, o nDSM dá **+0,091 no F1 por objeto**, +0,048 no F1 ao píxel, −0,28 m no deslocamento do centroide e −21 fusões. É a mesma ordem de grandeza do ganho do nDSM sobre as 4 bandas (B − A = +0,097). O efeito do nDSM é, portanto, o mesmo com ou sem NIR, e o NIR não acrescenta nada (C ≈ A, E ≈ B). A tabela completa A × B × C × E é gerada pelo `4_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
 
 ## Ficheiros
 

@@ -1,0 +1,98 @@
+[2026-12-10 00:04:34] ============================================================
+[2026-12-10 00:04:34] Avaliacao iniciada | modo_teste=False | grupos=['faseC_rgb'] | referencias=['edicao', 'fotogrametria']
+[2026-12-10 00:04:35] Referencia edicao: 3415 edificios na zona de teste, 60 nas margens (a_constr_Limpa.shp)
+[2026-12-10 00:04:36] Referencia fotogrametria: 3401 edificios na zona de teste, 60 nas margens (construcoes_fotogrametria_Limpa.shp)
+[2026-12-10 00:04:36] GRUPO faseC_rgb | modelos em D:\DL\Modelos\126_construcoes_rgb_e50_pa | ortomosaico D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif
+[2026-12-10 00:04:36]    4 modelos: ['deeplab_resnet101_b8_20261127_150815', 'samlora_vit_l_b8_20261128_103246', 'unet_resnet152_b8_20261129_121435', 'unet_resnet50_b8_20261127_182626']
+[2026-12-10 00:04:36]    [faseC_rgb] a recortar 126-I-3 com 256 m de contexto
+[2026-12-10 00:04:56]    [faseC_rgb] 126-I-3 | edicao: 1295 edificios de referencia, 34 nas margens
+[2026-12-10 00:04:59]    [faseC_rgb] 126-I-3 | fotogrametria: 1287 edificios de referencia, 34 nas margens
+[2026-12-10 00:04:59]    [faseC_rgb] a recortar 126-II-3 com 256 m de contexto
+[2026-12-10 00:05:27]       bordas espelhadas: baixo 512 px
+[2026-12-10 00:05:31]    [faseC_rgb] 126-II-3 | edicao: 1063 edificios de referencia, 14 nas margens
+[2026-12-10 00:05:34]    [faseC_rgb] 126-II-3 | fotogrametria: 1058 edificios de referencia, 14 nas margens
+[2026-12-10 00:05:34]    [faseC_rgb] a recortar 126-IV-1 com 256 m de contexto
+[2026-12-10 00:06:01]       bordas espelhadas: cima 512 px
+[2026-12-10 00:06:06]    [faseC_rgb] 126-IV-1 | edicao: 1057 edificios de referencia, 12 nas margens
+[2026-12-10 00:06:09]    [faseC_rgb] 126-IV-1 | fotogrametria: 1056 edificios de referencia, 12 nas margens
+[2026-12-10 00:06:09] MODELO faseC_rgb | deeplab_resnet101_b8_20261127_150815 | 3 bandas
+[2026-12-10 00:09:33]    126-I-3: classificacao em 3.4 min
+[2026-12-10 00:10:22]    126-I-3 | edicao: pixel F1=0.761 | objeto F1=0.547 R=0.489 fusoes=128 IoU=0.656 dist.contorno=1.42 m
+[2026-12-10 00:10:48]    126-I-3 | fotogrametria: pixel F1=0.762 | objeto F1=0.552 R=0.495 fusoes=120 IoU=0.659 dist.contorno=1.40 m
+[2026-12-10 00:10:48]    126-I-3: concluida em 4.7 min
+[2026-12-10 00:13:15]    126-II-3: classificacao em 2.4 min
+[2026-12-10 00:13:58]    126-II-3 | edicao: pixel F1=0.737 | objeto F1=0.483 R=0.469 fusoes=55 IoU=0.637 dist.contorno=1.52 m
+[2026-12-10 00:14:21]    126-II-3 | fotogrametria: pixel F1=0.732 | objeto F1=0.466 R=0.455 fusoes=54 IoU=0.635 dist.contorno=1.54 m
+[2026-12-10 00:14:21]    126-II-3: concluida em 3.6 min
+[2026-12-10 00:16:47]    126-IV-1: classificacao em 2.4 min
+[2026-12-10 00:17:25]    126-IV-1 | edicao: pixel F1=0.734 | objeto F1=0.449 R=0.385 fusoes=95 IoU=0.642 dist.contorno=1.29 m
+[2026-12-10 00:17:44]    126-IV-1 | fotogrametria: pixel F1=0.737 | objeto F1=0.456 R=0.391 fusoes=94 IoU=0.644 dist.contorno=1.28 m
+[2026-12-10 00:17:44]    126-IV-1: concluida em 3.4 min
+[2026-12-10 00:17:44]    TOTAL deeplab_resnet101_b8_20261127_150815 | edicao: pixel F1=0.747 | objeto F1=0.497 fusoes=278 dist.contorno=1.42 m
+[2026-12-10 00:17:44]    TOTAL deeplab_resnet101_b8_20261127_150815 | fotogrametria: pixel F1=0.747 | objeto F1=0.496 fusoes=268 dist.contorno=1.41 m
+[2026-12-10 00:17:44] MODELO faseC_rgb | samlora_vit_l_b8_20261128_103246 | 3 bandas
+[2026-12-10 00:24:15]    126-I-3: classificacao em 6.5 min
+[2026-12-10 00:25:05]    126-I-3 | edicao: pixel F1=0.813 | objeto F1=0.615 R=0.581 fusoes=140 IoU=0.684 dist.contorno=1.23 m
+[2026-12-10 00:25:33]    126-I-3 | fotogrametria: pixel F1=0.815 | objeto F1=0.620 R=0.587 fusoes=134 IoU=0.689 dist.contorno=1.21 m
+[2026-12-10 00:25:33]    126-I-3: concluida em 7.8 min
+[2026-12-10 00:31:43]    126-II-3: classificacao em 6.2 min
+[2026-12-10 00:32:29]    126-II-3 | edicao: pixel F1=0.757 | objeto F1=0.518 R=0.554 fusoes=65 IoU=0.646 dist.contorno=1.44 m
+[2026-12-10 00:32:52]    126-II-3 | fotogrametria: pixel F1=0.752 | objeto F1=0.502 R=0.538 fusoes=62 IoU=0.644 dist.contorno=1.46 m
+[2026-12-10 00:32:52]    126-II-3: concluida em 7.3 min
+[2026-12-10 00:39:02]    126-IV-1: classificacao em 6.2 min
+[2026-12-10 00:39:42]    126-IV-1 | edicao: pixel F1=0.774 | objeto F1=0.533 R=0.507 fusoes=102 IoU=0.673 dist.contorno=1.10 m
+[2026-12-10 00:40:02]    126-IV-1 | fotogrametria: pixel F1=0.777 | objeto F1=0.540 R=0.514 fusoes=102 IoU=0.677 dist.contorno=1.08 m
+[2026-12-10 00:40:02]    126-IV-1: concluida em 7.2 min
+[2026-12-10 00:40:02]    TOTAL samlora_vit_l_b8_20261128_103246 | edicao: pixel F1=0.786 | objeto F1=0.558 fusoes=307 dist.contorno=1.26 m
+[2026-12-10 00:40:02]    TOTAL samlora_vit_l_b8_20261128_103246 | fotogrametria: pixel F1=0.786 | objeto F1=0.556 fusoes=298 dist.contorno=1.25 m
+[2026-12-10 00:40:02] MODELO faseC_rgb | unet_resnet152_b8_20261129_121435 | 3 bandas
+[2026-12-10 00:46:02]    126-I-3: classificacao em 6.0 min
+[2026-12-10 00:46:50]    126-I-3 | edicao: pixel F1=0.761 | objeto F1=0.571 R=0.529 fusoes=93 IoU=0.664 dist.contorno=1.31 m
+[2026-12-10 00:47:16]    126-I-3 | fotogrametria: pixel F1=0.763 | objeto F1=0.577 R=0.536 fusoes=86 IoU=0.668 dist.contorno=1.29 m
+[2026-12-10 00:47:16]    126-I-3: concluida em 7.2 min
+[2026-12-10 00:53:19]    126-II-3: classificacao em 6.1 min
+[2026-12-10 00:54:02]    126-II-3 | edicao: pixel F1=0.726 | objeto F1=0.493 R=0.498 fusoes=30 IoU=0.645 dist.contorno=1.40 m
+[2026-12-10 00:54:24]    126-II-3 | fotogrametria: pixel F1=0.721 | objeto F1=0.468 R=0.473 fusoes=28 IoU=0.646 dist.contorno=1.41 m
+[2026-12-10 00:54:24]    126-II-3: concluida em 7.1 min
+[2026-12-10 01:00:27]    126-IV-1: classificacao em 6.0 min
+[2026-12-10 01:01:04]    126-IV-1 | edicao: pixel F1=0.746 | objeto F1=0.500 R=0.447 fusoes=77 IoU=0.653 dist.contorno=1.20 m
+[2026-12-10 01:01:25]    126-IV-1 | fotogrametria: pixel F1=0.748 | objeto F1=0.503 R=0.450 fusoes=76 IoU=0.656 dist.contorno=1.19 m
+[2026-12-10 01:01:25]    126-IV-1: concluida em 7.0 min
+[2026-12-10 01:01:25]    TOTAL unet_resnet152_b8_20261129_121435 | edicao: pixel F1=0.746 | objeto F1=0.524 fusoes=200 dist.contorno=1.31 m
+[2026-12-10 01:01:25]    TOTAL unet_resnet152_b8_20261129_121435 | fotogrametria: pixel F1=0.746 | objeto F1=0.519 fusoes=190 dist.contorno=1.29 m
+[2026-12-10 01:01:25] MODELO faseC_rgb | unet_resnet50_b8_20261127_182626 | 3 bandas
+[2026-12-10 01:07:06]    126-I-3: classificacao em 5.7 min
+[2026-12-10 01:07:57]    126-I-3 | edicao: pixel F1=0.799 | objeto F1=0.634 R=0.585 fusoes=104 IoU=0.690 dist.contorno=1.16 m
+[2026-12-10 01:08:23]    126-I-3 | fotogrametria: pixel F1=0.800 | objeto F1=0.640 R=0.592 fusoes=100 IoU=0.693 dist.contorno=1.15 m
+[2026-12-10 01:08:23]    126-I-3: concluida em 7.0 min
+[2026-12-10 01:14:07]    126-II-3: classificacao em 5.7 min
+[2026-12-10 01:14:52]    126-II-3 | edicao: pixel F1=0.757 | objeto F1=0.566 R=0.572 fusoes=32 IoU=0.658 dist.contorno=1.34 m
+[2026-12-10 01:15:16]    126-II-3 | fotogrametria: pixel F1=0.752 | objeto F1=0.547 R=0.554 fusoes=30 IoU=0.657 dist.contorno=1.34 m
+[2026-12-10 01:15:16]    126-II-3: concluida em 6.9 min
+[2026-12-10 01:21:02]    126-IV-1: classificacao em 5.8 min
+[2026-12-10 01:21:39]    126-IV-1 | edicao: pixel F1=0.770 | objeto F1=0.580 R=0.516 fusoes=79 IoU=0.668 dist.contorno=1.11 m
+[2026-12-10 01:22:00]    126-IV-1 | fotogrametria: pixel F1=0.773 | objeto F1=0.583 R=0.518 fusoes=78 IoU=0.671 dist.contorno=1.09 m
+[2026-12-10 01:22:00]    126-IV-1: concluida em 6.7 min
+[2026-12-10 01:22:00]    TOTAL unet_resnet50_b8_20261127_182626 | edicao: pixel F1=0.779 | objeto F1=0.596 fusoes=215 dist.contorno=1.20 m
+[2026-12-10 01:22:00]    TOTAL unet_resnet50_b8_20261127_182626 | fotogrametria: pixel F1=0.778 | objeto F1=0.592 fusoes=208 dist.contorno=1.19 m
+[2026-12-10 01:22:00] AVALIACAO DOS MODELOS - total das ortos de teste, referencias na posicao original
+Data: 2026-12-10 01:22
+
+REFERENCIA: edicao  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\a_constr_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseC_rgb       unet_resnet50_b8_20261127_182626        0.804  0.755  0.9902  0.774  0.779  0.775 |  0.637 0.560  0.596 0.774  215 0.674    -5.3  1.80   1.20
+faseC_rgb       samlora_vit_l_b8_20261128_103246        0.750  0.825  0.9897  0.780  0.786  0.783 |  0.566 0.550  0.558 0.864  307 0.669    10.4  1.94   1.26
+faseC_rgb       unet_resnet152_b8_20261129_121435       0.798  0.700  0.9891  0.740  0.746  0.742 |  0.559 0.494  0.524 0.738  200 0.655    -7.0  1.98   1.31
+faseC_rgb       deeplab_resnet101_b8_20261127_150815    0.774  0.723  0.9888  0.742  0.747  0.743 |  0.554 0.451  0.497 0.746  278 0.646    -3.6  2.12   1.42
+
+REFERENCIA: fotogrametria  (D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\SHP_vf\construcoes_fotogrametria_Limpa.shp)
+grupo           modelo                                     UA     PA      OA  kappa   F1px   F1pg |      P     R  F1obj   cob  fus   IoU  erroA%  desl  dcont
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+faseC_rgb       unet_resnet50_b8_20261127_182626        0.803  0.755  0.9902  0.773  0.778  0.775 |  0.631 0.557  0.592 0.773  208 0.675    -5.4  1.78   1.19
+faseC_rgb       samlora_vit_l_b8_20261128_103246        0.750  0.825  0.9897  0.780  0.786  0.783 |  0.563 0.549  0.556 0.864  298 0.672    10.0  1.92   1.25
+faseC_rgb       unet_resnet152_b8_20261129_121435       0.798  0.700  0.9891  0.740  0.746  0.742 |  0.552 0.490  0.519 0.736  190 0.658    -7.2  1.95   1.29
+faseC_rgb       deeplab_resnet101_b8_20261127_150815    0.773  0.723  0.9888  0.741  0.747  0.743 |  0.551 0.450  0.496 0.740  268 0.647    -3.9  2.11   1.41
+
+UA, PA, OA, kappa, F1px: ao pixel, classificacao, classe edificio. F1pg: F1 ao pixel dos poligonos regularizados (produto final). P, R, F1obj: por objeto, poligonos regularizados (IoU >= 0.5). cob: cobertura >= 50 %. fus: fusoes. erroA%: erro de area medio. desl: deslocamento do centroide (m). dcont: distancia media entre contornos (m).
+[2026-12-10 01:22:00] Avaliacao terminada

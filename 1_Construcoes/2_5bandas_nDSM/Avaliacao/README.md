@@ -96,8 +96,8 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 7. **A U-Net continua a ser a melhor arquitetura.** A ResNet-50 e a ResNet-152 ficam praticamente iguais (0,670 e 0,669), por isso o codificador continua a contar pouco. O DeepLab melhora a precisão, mas continua a falhar os edifícios pequenos. O SAMLoRA continua com polígonos a mais (precisão 0,569).
 
 As fases seguintes testam de onde vem este ganho:
-- **fase D** (`5_5bandas_MDS/Avaliacao`): o MDS, com a altitude absoluta, **não** dá ganho;
-- **fase E** (`6_4bandas_RGB_nDSM/Avaliacao`): sem o NIR, o RGB + nDSM chega aos mesmos resultados.
+- **fase D** (`../../5_5bandas_MDS/Avaliacao`): o MDS, com a altitude absoluta, **não** dá ganho;
+- **fase E** (`../../6_4bandas_RGB_nDSM/Avaliacao`): sem o NIR, o RGB + nDSM chega aos mesmos resultados.
 
 O ganho vem, portanto, da altura normalizada dos objetos.
 
@@ -111,4 +111,4 @@ O ganho vem, portanto, da altura normalizada dos objetos.
 | `metricas_por_area.csv` | deteção e cobertura por classe de área |
 | `log_avaliacao.txt` | registo da avaliação |
 
-Os valores da fase A estão em `../../../1_4bandas_NIR/resultados/126-4bandas`.
+Os valores da fase A estão em `../../1_4bandas_NIR/Avaliacao`.

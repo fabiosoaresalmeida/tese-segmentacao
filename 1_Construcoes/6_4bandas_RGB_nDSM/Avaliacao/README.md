@@ -144,4 +144,4 @@ Na U-Net R50, o caso mais limpo, o nDSM dá **+0,091 no F1 por objeto**, +0,048 
 | `metricas_por_area.csv` | deteção e cobertura por classe de área |
 | `log_avaliacao.txt` | registo da avaliação |
 
-Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/resultados/126-4bandas` e `../../2_5bandas_nDSM/resultados/126-5bandas`.
+Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/Avaliacao` e `../../2_5bandas_nDSM/Avaliacao`.

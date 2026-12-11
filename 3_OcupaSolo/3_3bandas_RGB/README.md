@@ -33,6 +33,17 @@ Com 3 bandas, os pesos pré-treinados da primeira camada são usados tal como es
 
 O 30 sem TTA está em `../_arquivo/30_sem_TTA/30_avaliar_ocupacao_3bandas_RGB.py`. O 33 lê os CSV das avaliações em `D:\DL\Avaliacao`; as que ainda não existam aparecem como "sem avaliação".
 
+## Treinos (`1_Resultados_Treino/`)
+
+| Treino | Modelo | Lote | Tempo | Exatidão de validação | Notas |
+|---|---|---|---|---|---|
+| 1.º (05/12/2026) | DeepLabV3 | 8 | — | 0,654 | parou na época 8 (melhor época: 2); guardado em `deeplabv3_r50_anterior_20261205` |
+| 1.º (05–09/12/2026) | SAMLoRA | 8 | — | 0,791 | fez as 50 épocas |
+| 2.º (10/12/2026) | DeepLabV3 | 8 | 1197,8 min (20,0 h) | 0,797 | novo treino pelo `REFAZER` |
+| 2.º (desde 11/12/2026 00:08) | U-Net | 8 | em curso | — | |
+
+O relatório do 1.º treino não está nesta pasta; os valores vêm do log desse treino. Os ficheiros `treino_fase1_relatorio_20261210_0410.txt` e `treino_fase1_resumo_20261210_0410.csv` são do 2.º. O SAMLoRA aparece aí como "saltado (já existia)". O relatório ainda não tem o fim da U-Net.
+
 ## Novo treino da DeepLabV3
 
-O primeiro treino da DeepLabV3 RGB (05/12/2026) parou na época 8 pela paragem antecipada. A melhor época foi a 2, com três épocas de treino útil. O `REFAZER` do 25 treina-a de novo e guarda o modelo antigo em `deeplabv3_r50_anterior_<data>`, para o poder avaliar e comparar (linha comentada no 30 TTA). O novo treino usa a mesma paragem antecipada das outras versões. Se voltar a parar nas primeiras épocas, `PARAGEM = {"deeplabv3_r50": "CONTINUE_TRAINING"}` faz as 50 épocas; nesse caso, registá-lo na tese.
+O primeiro treino da DeepLabV3 RGB (05/12/2026) parou na época 8 pela paragem antecipada. A melhor época foi a 2, com três épocas de treino útil. O `REFAZER` do 25 treinou-a de novo (10/12/2026) e guardou o modelo antigo em `deeplabv3_r50_anterior_20261205`, para o poder avaliar e comparar (linha comentada no 30 TTA). O novo treino usou a mesma paragem antecipada das outras versões e durou 20 h, como a DeepLabV3 de 4 bandas (21,6 h, 50 épocas), em vez de parar no início. A exatidão de validação passou de 0,654 para 0,797, ao nível das de 4 bandas (0,791) e de 5 bandas (0,780). O primeiro treino foi, portanto, uma paragem prematura e não um limite do RGB.

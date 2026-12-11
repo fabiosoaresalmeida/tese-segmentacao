@@ -5,9 +5,9 @@ das pastas 2_Avaliacao/ deste repositorio. Nao usa o arcpy, a GPU nem as pastas 
 Python com a biblioteca padrao (o matplotlib, se existir, e usado so para o grafico).
 
   A  R, G, B, NIR                 1_4bandas_NIR/2_Avaliacao
-  B  R, G, B, NIR + nDSM          2_5bandas_nDSM/2_Avaliacao
-  C  R, G, B                      3_3bandas_RGB/2_Avaliacao
-  D  R, G, B, NIR + MDS           4_5bandas_MDS/2_Avaliacao
+  B  R, G, B, NIR + MDS           2_5bandas_MDS/2_Avaliacao
+  C  R, G, B, NIR + nDSM          3_5bandas_nDSM/2_Avaliacao
+  D  R, G, B                      4_3bandas_RGB/2_Avaliacao
   E  R, G, B + nDSM               5_4bandas_RGB_nDSM/2_Avaliacao
 
 Usa o TOTAL das 3 ortos de teste e a referencia REFERENCIA (edicao, por omissao). As metricas por
@@ -45,9 +45,9 @@ RAIZ = os.path.dirname(PASTA_SCRIPT)                     # 1_Construcoes
 # (letra, descricao curta, pasta com os CSV, regime de treino)
 FASES = [
     ("A", "RGB+NIR",      "1_4bandas_NIR/2_Avaliacao",      "20 epocas fixas"),
-    ("B", "RGB+NIR+nDSM", "2_5bandas_nDSM/2_Avaliacao",     "20 epocas fixas"),
-    ("C", "RGB",          "3_3bandas_RGB/2_Avaliacao",      "ate 50 epocas, paragem antecipada"),
-    ("D", "RGB+NIR+MDS",  "4_5bandas_MDS/2_Avaliacao",      "20 epocas fixas"),
+    ("B", "RGB+NIR+MDS",  "2_5bandas_MDS/2_Avaliacao",      "20 epocas fixas"),
+    ("C", "RGB+NIR+nDSM", "3_5bandas_nDSM/2_Avaliacao",     "20 epocas fixas"),
+    ("D", "RGB",          "4_3bandas_RGB/2_Avaliacao",      "ate 50 epocas, paragem antecipada"),
     ("E", "RGB+nDSM",     "5_4bandas_RGB_nDSM/2_Avaliacao", "ate 50 epocas, paragem antecipada"),
 ]
 # Modelos comparados entre fases: (inicio do nome da pasta do modelo, nome a mostrar)
@@ -59,11 +59,11 @@ MODELOS = [
 ]
 # Diferencas entre fases: (rotulo, fase 1, fase 2) -> fase 1 - fase 2
 DIFERENCAS = [
-    ("nDSM com NIR (B - A)",       "B", "A"),
-    ("nDSM sem NIR (E - C)",       "E", "C"),
-    ("NIR sem nDSM (A - C)",       "A", "C"),
-    ("NIR com nDSM (B - E)",       "B", "E"),
-    ("MDS (D - A)",                "D", "A"),
+    ("nDSM com NIR (C - A)",       "C", "A"),
+    ("nDSM sem NIR (E - D)",       "E", "D"),
+    ("NIR sem nDSM (A - D)",       "A", "D"),
+    ("NIR com nDSM (C - E)",       "C", "E"),
+    ("MDS (B - A)",                "B", "A"),
     ("nDSM em vez do NIR (E - A)", "E", "A"),
 ]
 # Metricas: (chave, ficheiro, coluna, produto/etapa, legenda, casas decimais, maior_e_melhor)
@@ -84,7 +84,7 @@ ORTOS = [("126-I-3", "urbana"), ("126-II-3", "mista"), ("126-IV-1", "dispersa")]
 CLASSES_AREA = [("0-25", "< 25"), ("25-50", "25-50"), ("50-100", "50-100"), ("100-200", "100-200"), ("200-inf", "> 200")]
 MODELO_DETALHE = "unet_resnet50_b"        # modelo das tabelas por ortofoto e por area
 # Modelos que a paragem antecipada cortou cedo (marcados no grafico e nas tabelas com *)
-CORTADOS = {("C", "unet_resnet152_b"), ("C", "deeplab_resnet101_b"),
+CORTADOS = {("D", "unet_resnet152_b"), ("D", "deeplab_resnet101_b"),
             ("E", "deeplab_resnet101_b"), ("E", "samlora_vit_l_b")}
 # ============================================================
 
@@ -246,7 +246,7 @@ def main():
                   alinhar_esq=4)
     txt.append("")
     txt.append("Legenda: " + "; ".join(f"{k} = {m[4]}" for k, m in zip(chaves, METRICAS)) + ".")
-    txt.append("Nota: as fases C e E usaram paragem antecipada; cada configuracao tem um so treino, por isso")
+    txt.append("Nota: as fases D e E usaram paragem antecipada; cada configuracao tem um so treino, por isso")
     txt.append("diferencas de cerca de 0,02 nao sao conclusivas.")
 
     # ------------------------------------------------------------ gravar
@@ -276,7 +276,7 @@ def grafico(dados, ficheiro, ref):
         print("(sem matplotlib: grafico nao gerado)")
         return
     virg = lambda x, casas: f"{arred(x, casas):.{casas}f}".replace(".", ",")
-    cores = {"A": "#9AA5B1", "B": "#1F5FA8", "C": "#D9C7A7", "D": "#8C6D46", "E": "#2E9E4A"}
+    cores = {"A": "#9AA5B1", "C": "#1F5FA8", "D": "#D9C7A7", "B": "#8C6D46", "E": "#2E9E4A"}
     fig, ax = plt.subplots(figsize=(10, 4.8))
     n = len(FASES)
     w = 0.8 / n

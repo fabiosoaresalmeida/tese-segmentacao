@@ -1,16 +1,16 @@
-# Fase D – avaliação do MDS como 5.ª banda
+# Fase B – avaliação do MDS como 5.ª banda
 
-Resultados da avaliação da **fase D**: U-Net ResNet-50 treinada com o ortomosaico de 4 bandas (R, G, B, NIR) e o **MDS** (modelo digital de superfície, ou seja, a altitude absoluta) como 5.ª banda.
+Resultados da avaliação da **fase B**: U-Net ResNet-50 treinada com o ortomosaico de 4 bandas (R, G, B, NIR) e o **MDS** (modelo digital de superfície, ou seja, a altitude absoluta) como 5.ª banda.
 
-**Conclusão: o MDS não melhora a extração de edifícios.** Os resultados ficam ao nível da fase A, sem a 5.ª banda, e muito abaixo da fase B, com o nDSM. O ganho da fase B vem da **altura dos objetos acima do terreno**, não de qualquer informação de elevação.
+**Conclusão: o MDS não melhora a extração de edifícios.** Os resultados ficam ao nível da fase A, sem a 5.ª banda, e muito abaixo da fase C, com o nDSM. O ganho da fase C vem da **altura dos objetos acima do terreno**, não de qualquer informação de elevação.
 
 ## O que foi testado
 
 | Fase | Bandas | 5.ª banda em 8 bits |
 |---|---|---|
 | A | R, G, B, NIR | — |
-| **D** | R, G, B, NIR + **MDS** | altitude absoluta, mínimo–máximo da folha → 1–255 (**≈ 4,15 m por nível**) |
-| B | R, G, B, NIR + **nDSM** | altura acima do terreno (MDS − MDT), 0–40 m → 0–255 (**≈ 0,16 m por nível**) |
+| **B** | R, G, B, NIR + **MDS** | altitude absoluta, mínimo–máximo da folha → 1–255 (**≈ 4,15 m por nível**) |
+| C | R, G, B, NIR + **nDSM** | altura acima do terreno (MDS − MDT), 0–40 m → 0–255 (**≈ 0,16 m por nível**) |
 
 A experiência só muda a 5.ª banda. Mantém-se o resto:
 - **modelo e treino:** U-Net ResNet-50, lote 8, 20 épocas fixas, taxa de aprendizagem 2 × 10⁻⁴, codificador congelado;
@@ -26,7 +26,7 @@ O ortomosaico com o MDS é criado pelo `0_Ortomosaico/04_Adiciona_MDS.py`. Os sc
 
 Os valores são do total das 3 ortofotos de teste (3415 edifícios de referência), com a referência da edição cartográfica e os polígonos regularizados (produto final). Ao píxel, é a classificação.
 
-| Métrica | A (RGB+NIR) | **D (+ MDS)** | B (+ nDSM) | D − A | B − A |
+| Métrica | A (RGB+NIR) | **B (+ MDS)** | C (+ nDSM) | B − A | C − A |
 |---|---|---|---|---|---|
 | F1 ao píxel | 0,775 | **0,770** | 0,830 | −0,005 | +0,055 |
 | Kappa | 0,770 | **0,765** | 0,826 | −0,005 | +0,056 |
@@ -41,7 +41,7 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 
 ### Por ortofoto (F1 por objeto)
 
-| Ortofoto | Tipo | A | **D** | B |
+| Ortofoto | Tipo | A | **B** | C |
 |---|---|---|---|---|
 | 126-I-3 | urbana | 0,612 | **0,598** | 0,687 |
 | 126-II-3 | mista | 0,543 | **0,523** | 0,677 |
@@ -49,7 +49,7 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 
 ### Deteção por classe de área (IoU ≥ 0,5)
 
-| Área do edifício | N.º | A | **D** | B |
+| Área do edifício | N.º | A | **B** | C |
 |---|---|---|---|---|
 | < 25 m² | 237 | 9,7 % | **8,9 %** | 13,5 % |
 | 25–50 m² | 489 | 29,0 % | **27,6 %** | 36,0 % |
@@ -61,9 +61,9 @@ Com a referência da fotogrametria os resultados são praticamente iguais: F1 po
 
 ## Conclusões
 
-1. **O MDS não acrescenta informação útil.** Em todas as métricas, ortofotos e classes de área, a fase D fica igual à A ou ligeiramente abaixo (−0,005 no F1 ao píxel e −0,017 no F1 por objeto). Diferenças desta ordem estão dentro da variação esperada entre treinos, porque cada fase tem um só treino. Por isso, a conclusão segura é que **o MDS não melhora** os resultados, e não que os piora.
+1. **O MDS não acrescenta informação útil.** Em todas as métricas, ortofotos e classes de área, a fase B fica igual à A ou ligeiramente abaixo (−0,005 no F1 ao píxel e −0,017 no F1 por objeto). Diferenças desta ordem estão dentro da variação esperada entre treinos, porque cada fase tem um só treino. Por isso, a conclusão segura é que **o MDS não melhora** os resultados, e não que os piora.
 
-2. **O ganho da fase B vem da altura normalizada (nDSM).** O nDSM melhora todas as métricas: +0,097 no F1 por objeto, +0,104 na sensibilidade e −22 fusões. O MDS, que vem dos mesmos dados LiDAR, não melhora nenhuma. O que ajuda o modelo é saber **quanto um objeto se eleva acima do terreno**, não a que altitude está.
+2. **O ganho da fase C vem da altura normalizada (nDSM).** O nDSM melhora todas as métricas: +0,097 no F1 por objeto, +0,104 na sensibilidade e −22 fusões. O MDS, que vem dos mesmos dados LiDAR, não melhora nenhuma. O que ajuda o modelo é saber **quanto um objeto se eleva acima do terreno**, não a que altitude está.
 
 3. **Porque é que o MDS não funciona:**
    - **O valor depende sobretudo do relevo.** Na folha 126 a altitude varia mais de 1000 m. Um telhado no vale e um campo na encosta podem ter o mesmo valor, por isso o MDS, sozinho, não distingue um edifício do terreno.
@@ -84,4 +84,4 @@ Com a referência da fotogrametria os resultados são praticamente iguais: F1 po
 | `metricas_por_area.csv` | deteção e cobertura por classe de área |
 | `log_avaliacao.txt` | registo da avaliação |
 
-Os valores das fases A e B usados na comparação estão em `../../1_4bandas_NIR/2_Avaliacao` e `../../2_5bandas_nDSM/2_Avaliacao`. A tabela A × B × D também pode ser gerada pelo `6_Avaliacao_Figuras/14_comparar_MDS.py`.
+Os valores das fases A e C usados na comparação estão em `../../1_4bandas_NIR/2_Avaliacao` e `../../3_5bandas_nDSM/2_Avaliacao`. A tabela A × B × C também pode ser gerada pelo `6_Avaliacao_Figuras/14_comparar_MDS.py`.

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 r"""
-08_treinar_modelos_RGB.py  (ArcGIS Pro 3.6) - FASE C (so RGB)
+08_treinar_modelos_RGB.py  (ArcGIS Pro 3.6) - FASE D (so RGB)
 
-Treina os MESMOS quatro modelos da fase B (DeepLabV3 ResNet-101, U-Net ResNet-50,
+Treina os MESMOS quatro modelos da fase C (DeepLabV3 ResNet-101, U-Net ResNet-50,
 SAMLoRA ViT-L e U-Net ResNet-152) so com R, G e B, usando o 08_treinar_modelos_nDSM.py
 ORIGINAL (que tem o SALTAR_CONCLUIDOS) e mudando so os chips, a pasta dos modelos e a
-lista de experiencias. Regras das fases A e B: batch 8 (4 ou 2 se faltar memoria), LR
+lista de experiencias. Regras das fases A e C: batch 8 (4 ou 2 se faltar memoria), LR
 fixo 2e-4, 10 % de validacao, codificador congelado, class_balancing, chip 256. O numero
 de epocas e a paragem antecipada vem do comum_RGB.py (EPOCAS, PARAGEM).
 
@@ -15,11 +15,11 @@ depois de uma interrupcao).
 Registos em PASTA_MODELOS_RGB: log_treinos.txt, resumo_treinos.csv, epocas_treinos.csv.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, GPU livre), na pasta
-1_Construcoes\3_3bandas_RGB:
+1_Construcoes\4_3bandas_RGB:
     python 08_treinar_modelos_RGB.py            treino completo
     python 08_treinar_modelos_RGB.py teste      1 epoca de cada tipo de modelo (verificacao)
 ANTES DE CORRER: "CUDA - Sysmem Fallback Policy" = "Prefer No Sysmem Fallback" e
-"Modo de Edicao Rapida" desativado (como nas fases A e B).
+"Modo de Edicao Rapida" desativado (como nas fases A e C).
 """
 import os
 import sys
@@ -49,7 +49,7 @@ def main():
         for tipo, backbone, batches in C.MODELOS_FASE_B
     ]
     os.makedirs(m.PASTA_MODELOS, exist_ok=True)
-    print(f"Treino FASE C (RGB) | {'MODO TESTE | ' if teste else ''}chips {m.PASTA_CHIPS} ({len(imgs)} imagens) | "
+    print(f"Treino FASE D (RGB) | {'MODO TESTE | ' if teste else ''}chips {m.PASTA_CHIPS} ({len(imgs)} imagens) | "
           f"modelos {m.PASTA_MODELOS} | ate {m.EPOCAS} epocas | paragem {m.PARAGEM}", flush=True)
     for e in m.EXPERIENCIAS:
         print(f"   {e[1]} {e[2]} | batch {e[3]} | lr {e[5]} | epocas {e[6]} | '{e[4]}'", flush=True)

@@ -1,6 +1,6 @@
-# Fase C – avaliação só com RGB (3 bandas)
+# Fase D – avaliação só com RGB (3 bandas)
 
-Resultados da avaliação da **fase C**: os quatro modelos da fase B (U-Net ResNet-50 e ResNet-152, DeepLabV3 ResNet-101, SAMLoRA ViT-L) treinados **só com R, G e B**, sem NIR e sem nDSM.
+Resultados da avaliação da **fase D**: os quatro modelos da fase C (U-Net ResNet-50 e ResNet-152, DeepLabV3 ResNet-101, SAMLoRA ViT-L) treinados **só com R, G e B**, sem NIR e sem nDSM.
 
 **Conclusão: o NIR quase não contribui.** O modelo bem treinado, a U-Net ResNet-50, obtém só com RGB o mesmo F1 ao píxel da fase A (RGB + NIR) e um F1 por objeto até ligeiramente superior (0,596 contra 0,574). As diferenças entre os outros modelos explicam-se sobretudo pelo regime de treino, não pelas bandas. Juntar o nDSM ao RGB (fase E) dá +0,09 no F1 por objeto, por isso a informação que falta ao RGB é a altura, não o infravermelho.
 
@@ -9,15 +9,15 @@ Resultados da avaliação da **fase C**: os quatro modelos da fase B (U-Net ResN
 | Fase | Bandas | Regime de treino |
 |---|---|---|
 | A | R, G, B, NIR | 20 épocas fixas |
-| **C** | **R, G, B** | **até 50 épocas com paragem antecipada** |
+| C | R, G, B, NIR + nDSM | 20 épocas fixas |
+| **D** | **R, G, B** | **até 50 épocas com paragem antecipada** |
 | E | R, G, B + nDSM | até 50 épocas com paragem antecipada |
-| B | R, G, B, NIR + nDSM | 20 épocas fixas |
 
 Mantêm-se os chips (os mesmos 16 508, de 256 × 256 px com passo 128, nas mesmas posições), a avaliação (as mesmas 3 ortofotos de teste, com as mesmas referências e métricas) e os parâmetros de treino: lote 8, taxa de aprendizagem 2 × 10⁻⁴, codificador congelado. O ortomosaico RGB são as bandas 1–3 do ortomosaico de 4 bandas (`07_exportar_chips_RGB.py`).
 
-**Diferença de regime:** a fase C usou até 50 épocas com paragem antecipada (`EPOCAS` e `PARAGEM` no `comum_RGB.py`). As fases A e B usaram 20 épocas fixas. O número de épocas efetivo variou muito entre modelos, por isso **as comparações C × A misturam o efeito das bandas com o do treino**.
+**Diferença de regime:** a fase D usou até 50 épocas com paragem antecipada (`EPOCAS` e `PARAGEM` no `comum_RGB.py`). As fases A e C usaram 20 épocas fixas. O número de épocas efetivo variou muito entre modelos, por isso **as comparações A × D misturam o efeito das bandas com o do treino**.
 
-| Modelo (fase C) | Épocas feitas | Melhor época | F1 validação |
+| Modelo (fase D) | Épocas feitas | Melhor época | F1 validação |
 |---|---|---|---|
 | U-Net ResNet-50 (`unet_resnet50_b8_20261127_182626`) | 25 | 18 | 0,788 |
 | U-Net ResNet-152 (`unet_resnet152_b8_20261129_121435`) | **12** | 6 | 0,758 |
@@ -34,19 +34,19 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 
 ### Resumo dos quatro modelos (F1 por objeto)
 
-| Modelo | A (RGB+NIR) | **C (RGB)** | E (RGB+nDSM) | B (RGB+NIR+nDSM) | C − A | E − C |
+| Modelo | A (RGB+NIR) | C (RGB+NIR+nDSM) | **D (RGB)** | E (RGB+nDSM) | D − A | E − D |
 |---|---|---|---|---|---|---|
-| U-Net ResNet-50 | 0,574 | **0,596** | 0,687 | 0,670 | +0,022 | +0,091 |
-| U-Net ResNet-152 | 0,580 | **0,524** | 0,679 | 0,669 | −0,055 * | +0,154 * |
-| DeepLabV3 ResNet-101 | 0,539 | **0,497** | 0,576 | 0,593 | −0,042 | +0,079 |
-| SAMLoRA ViT-L | 0,505 | **0,558** | 0,544 | 0,586 | +0,053 † | −0,013 † |
+| U-Net ResNet-50 | 0,574 | 0,670 | **0,596** | 0,687 | +0,022 | +0,091 |
+| U-Net ResNet-152 | 0,580 | 0,669 | **0,524** | 0,679 | −0,055 * | +0,154 * |
+| DeepLabV3 ResNet-101 | 0,539 | 0,593 | **0,497** | 0,576 | −0,042 | +0,079 |
+| SAMLoRA ViT-L | 0,505 | 0,586 | **0,558** | 0,544 | +0,053 † | −0,013 † |
 
-\* A U-Net R152 da fase C parou na época 11 e ficou subtreinada.
-† O SAMLoRA treinou 34 épocas na fase C, contra 20 na fase A e 14 na fase E.
+\* A U-Net R152 da fase D parou na época 11 e ficou subtreinada.
+† O SAMLoRA treinou 34 épocas na fase D, contra 20 na fase A e 14 na fase E.
 
 ### U-Net ResNet-50 (o modelo com treino comparável)
 
-| Métrica | A (RGB+NIR) | **C (RGB)** | E (RGB+nDSM) | C − A | E − C |
+| Métrica | A (RGB+NIR) | **D (RGB)** | E (RGB+nDSM) | D − A | E − D |
 |---|---|---|---|---|---|
 | F1 ao píxel | 0,775 | **0,779** | 0,826 | +0,004 | +0,048 |
 | Kappa | 0,770 | **0,774** | 0,822 | +0,004 | +0,049 |
@@ -61,7 +61,7 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 
 ### Por ortofoto (F1 por objeto, U-Net ResNet-50)
 
-| Ortofoto | Tipo | A | **C** | E |
+| Ortofoto | Tipo | A | **D** | E |
 |---|---|---|---|---|
 | 126-I-3 | urbana | 0,612 | **0,634** | 0,686 |
 | 126-II-3 | mista | 0,543 | **0,566** | 0,703 |
@@ -69,7 +69,7 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 
 ### Deteção por classe de área (IoU ≥ 0,5, U-Net ResNet-50)
 
-| Área do edifício | N.º | A | **C** | E |
+| Área do edifício | N.º | A | **D** | E |
 |---|---|---|---|---|
 | < 25 m² | 237 | 9,7 % | **10,6 %** | 13,9 % |
 | 25–50 m² | 489 | 29,0 % | **30,3 %** | 35,2 % |
@@ -77,7 +77,7 @@ Os valores são do total das 3 ortofotos de teste (3415 edifícios de referênci
 | 100–200 m² | 1011 | 65,6 % | **68,8 %** | 79,0 % |
 | > 200 m² | 994 | 73,9 % | **75,0 %** | 82,1 % |
 
-### Todas as métricas (fase C)
+### Todas as métricas (fase D)
 
 | Modelo | Kappa | F1 píxel | Precisão | Sensib. | **F1 objeto** | Cobertura | Fusões | IoU médio | Desloc. | Dist. contornos |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -94,10 +94,10 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 
 2. **As outras diferenças vêm do regime de treino:**
    - **U-Net R152 (−0,055):** a paragem antecipada cortou o treino na época 11, com a melhor época na 6. O mesmo modelo, treinado com 20 épocas, teve um F1 de validação muito superior (0,794 contra 0,758). O resultado reflete um modelo subtreinado, não a falta do NIR.
-   - **SAMLoRA (+0,053):** treinou 34 épocas, contra 20 na fase A, onde a melhor época foi a última (19). Continuava a melhorar, por isso o ganho vem sobretudo do treino mais longo. Tem também o maior F1 ao píxel da fase C (0,786), mas continua com polígonos a mais e com 307 fusões.
+   - **SAMLoRA (+0,053):** treinou 34 épocas, contra 20 na fase A, onde a melhor época foi a última (19). Continuava a melhorar, por isso o ganho vem sobretudo do treino mais longo. Tem também o maior F1 ao píxel da fase D (0,786), mas continua com polígonos a mais e com 307 fusões.
    - **DeepLab (−0,042):** também parou cedo (época 11), mas na fase A a melhor época já tinha sido a 6. Pode haver uma perda real do NIR neste modelo, mas com um só treino não é possível separá-la do efeito da paragem antecipada. O DeepLab continua a ser o modelo mais fraco nos edifícios pequenos (3,8 % abaixo de 25 m²).
 
-3. **O que falta ao RGB é a altura.** Na U-Net R50, juntar o nDSM ao RGB (E − C) dá **+0,091 no F1 por objeto**, +0,048 no F1 ao píxel, −0,28 m no deslocamento do centroide e −21 fusões. É a mesma ordem de grandeza do ganho do nDSM sobre as 4 bandas (B − A = +0,097). O nDSM traz informação que a imagem não tem, com ou sem NIR. O NIR não acrescenta.
+3. **O que falta ao RGB é a altura.** Na U-Net R50, juntar o nDSM ao RGB (E − D) dá **+0,091 no F1 por objeto**, +0,048 no F1 ao píxel, −0,28 m no deslocamento do centroide e −21 fusões. É a mesma ordem de grandeza do ganho do nDSM sobre as 4 bandas (C − A = +0,097). O nDSM traz informação que a imagem não tem, com ou sem NIR. O NIR não acrescenta.
 
 4. **A geometria só com RGB é igual à das 4 bandas.** Os centroides ficam a cerca de 1,8 m e os contornos a cerca de 1,2 m da referência. Só o nDSM baixa estes valores para cerca de 1,5 m e 1,0 m.
 
@@ -118,7 +118,7 @@ Com a referência da fotogrametria os resultados são praticamente iguais: difer
 
 Os valores das outras fases estão em:
 - `../../1_4bandas_NIR/2_Avaliacao` (A);
-- `../../2_5bandas_nDSM/2_Avaliacao` (B);
+- `../../3_5bandas_nDSM/2_Avaliacao` (C);
 - `../../5_4bandas_RGB_nDSM/2_Avaliacao` (E).
 
-A tabela A × B × C × E também pode ser gerada pelo `6_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.
+A tabela A × C × D × E também pode ser gerada pelo `6_Avaliacao_Figuras/15_comparar_RGB_nDSM.py`.

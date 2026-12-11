@@ -13,7 +13,7 @@ foram feitas a partir dos resultados ou ja existem na pasta "figuras"):
   Figura 13 - erros tipicos do melhor modelo (fusao, omissao, falso positivo)
 
 Usa as saidas do 06_separar_treino_teste.py, do 07_exportar_chips_nDSM.py e do
-09_avaliar_modelos.py (pastas de avaliacao das fases A e B). Nao usa a GPU.
+09_avaliar_modelos.py (pastas de avaliacao das fases A e C). Nao usa a GPU.
 
 Os recortes sao escolhidos automaticamente (ver cada funcao), e o centro de cada
 um fica escrito no ecra; para usar outro sitio, indica as coordenadas em RECORTES
@@ -45,7 +45,7 @@ GRELHA      = r"D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Orto\ortos_grel
 CAMPO_NOME  = "NOME"
 CHIPS_NDSM  = r"D:\Users\Cap_Almeida\Projeto\126\126_Construcoes\Training\original1_nDSM_256_s128"
 
-AVAL_B = r"D:\DL\Avaliacao\126_Construcao_ndsm"    # avaliacao da fase B
+AVAL_B = r"D:\DL\Avaliacao\126_Construcao_ndsm"    # avaliacao da fase C
 GRUPO_B = "faseB_ndsm"
 MODELO_B = "unet_resnet50"                       # inicio do nome do modelo das figuras 7 e 13
 
@@ -533,13 +533,13 @@ def figura_13():
 
 # ------------------------------------------------------------------ principal
 def localizar_avaliacao():
-    """Se AVAL_B nao tiver a avaliacao da fase B, procura-a em D:\\DL\\Avaliacao."""
+    """Se AVAL_B nao tiver a avaliacao da fase C, procura-a em D:\\DL\\Avaliacao."""
     global AVAL_B
     alvo = os.path.join("ortos_teste", GRUPO_B, f"orto_{ns(ORTO_URBANA)}.tif")
     if os.path.exists(os.path.join(AVAL_B, alvo)):
         return
     raiz = os.path.dirname(AVAL_B)
-    print(f"A avaliacao da fase B nao esta em {AVAL_B}; a procurar em {raiz} ...")
+    print(f"A avaliacao da fase C nao esta em {AVAL_B}; a procurar em {raiz} ...")
     for d, subs, _ in os.walk(raiz):
         if os.path.exists(os.path.join(d, alvo)) and os.path.isdir(os.path.join(d, "classificacoes", GRUPO_B)):
             AVAL_B = d

@@ -6,7 +6,7 @@ Exporta os chips de treino (Export Training Data For Deep Learning) a partir do
 ortomosaico e dos edifícios de TREINO na posição original da restituição,
 limitados à máscara de treino (saídas do 06_separar_treino_teste.py).
 
-Fase B: ortomosaico com 5 bandas (R, G, B, NIR, nDSM normalizado 0-40 m)
+Fase C: ortomosaico com 5 bandas (R, G, B, NIR, nDSM normalizado 0-40 m)
 
 Os parâmetros dos chips (256 px, passo de 128 px, 0,5 m) e as entradas são iguais
 nas duas fases; só muda o ortomosaico.
@@ -27,7 +27,7 @@ Depois de exportar:
 Opcional: no fim, lança o script de treino (só no Python Command Prompt).
 
 Pode correr na janela Python do ArcGIS Pro ou no Python Command Prompt:
-    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\07_exportar_chips_nDSM.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\3_5bandas_nDSM\07_exportar_chips_nDSM.py"
 """
 
 import os

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 r"""
-09_avaliar_modelos_RGB.py  (ArcGIS Pro 3.6) - FASE C (so RGB)
+09_avaliar_modelos_RGB.py  (ArcGIS Pro 3.6) - FASE D (so RGB)
 
 Avalia os quatro modelos RGB nas 3 ortos de teste da 126 (126-I-3, 126-II-3, 126-IV-1)
 com o 09_avaliar_modelos.py ORIGINAL: mesmas ortos com 256 m de contexto e bordas
 espelhadas, mesma limpeza e regularizacao, mesmas metricas ao pixel e por objeto e
-mesmas referencias ("edicao" e "fotogrametria") das fases A e B.
+mesmas referencias ("edicao" e "fotogrametria") das fases A e C.
 
 Grupo "faseC_rgb": modelos de PASTA_MODELOS_RGB no ortomosaico RGB (3 bandas).
 Resultados em AVAL_RGB (D:\DL\Avaliacao\126_Construcao_rgb): tabela_comparativa.txt,
@@ -14,7 +14,7 @@ classificacoes e poligonos.gdb. As classificacoes ja feitas sao reaproveitadas, 
 isso pode-se correr outra vez depois de uma interrupcao.
 
 Correr no Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO, sem treinos na GPU),
-na pasta 1_Construcoes\3_3bandas_RGB:
+na pasta 1_Construcoes\4_3bandas_RGB:
     python 09_avaliar_modelos_RGB.py
 """
 import os
@@ -39,7 +39,7 @@ def main():
     m.FICHEIRO_LOG = os.path.join(C.AVAL_RGB, "log_avaliacao.txt")
     m.GDB = os.path.join(C.AVAL_RGB, "poligonos.gdb")
     m.MODO_TESTE = False
-    print(f"Avaliacao FASE C (RGB) | modelos {m.MODELOS} | ortos {m.ORTOS_TESTE} | saida {m.PASTA_AVALIACAO}",
+    print(f"Avaliacao FASE D (RGB) | modelos {m.MODELOS} | ortos {m.ORTOS_TESTE} | saida {m.PASTA_AVALIACAO}",
           flush=True)
     m.main()
 

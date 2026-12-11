@@ -5,7 +5,7 @@ r"""
 Gera as figuras da tese que NAO precisam do ArcGIS (so matplotlib):
 
   Figura 1  - fluxo de trabalho (esquema das etapas e dos scripts)
-  Figura 6  - perda de validacao por epoca (lida dos log_treinos.txt das fases A e B)
+  Figura 6  - perda de validacao por epoca (lida dos log_treinos.txt das fases A e C)
   Figura 8  - criterio de detecao por objeto (detetado, deslocado, fusao)
   Figura 9  - areas VP / FP / FN e formulas das metricas ao pixel
   Figura 12 - detecao e cobertura por classe de area (lidas dos metricas_por_area.csv)
@@ -33,14 +33,14 @@ from matplotlib.lines import Line2D
 PASTA_FIGURAS = r"D:\DL\Avaliacao\126_Construcao_figuras\figuras_2"
 
 # Figura 6: registos de treino do 08_treinar_modelos.py (fase A) e do
-# 08_treinar_modelos_nDSM.py (fase B), e nomes das pastas dos modelos a mostrar
+# 08_treinar_modelos_nDSM.py (fase C), e nomes das pastas dos modelos a mostrar
 LOG_FASE_A = r"D:\DL\Modelos\126_construcoes\log_treinos.txt"
 LOG_FASE_B = r"D:\DL\Modelos\126_construcoes_ndsm\log_treinos.txt"
 CURVAS = [  # (legenda, fase, nome do modelo no log, cor, tipo de linha)
     ("U-Net ResNet-50 – fase A",      "A", "unet_resnet50_b8_20261022_112403",     "#1F5FA8", "--"),
-    ("U-Net ResNet-50 – fase B",      "B", "unet_resnet50_b8_20261030_000624",     "#1F5FA8", "-"),
+    ("U-Net ResNet-50 – fase C",      "B", "unet_resnet50_b8_20261030_000624",     "#1F5FA8", "-"),
     ("DeepLabV3 ResNet-101 – fase A", "A", "deeplab_resnet101_b8_20261021_231023", "#C8102E", "--"),
-    ("DeepLabV3 ResNet-101 – fase B", "B", "deeplab_resnet101_b8_20261029_175624", "#C8102E", "-"),
+    ("DeepLabV3 ResNet-101 – fase C", "B", "deeplab_resnet101_b8_20261029_175624", "#C8102E", "-"),
 ]
 N_EPOCAS = 20
 
@@ -100,7 +100,7 @@ def fig1():
           ("7. Figuras e\ncomparação\n(10, 11)", 4.7, 0.4)]
     ax.text(6.1, 5.95, "Processamento", ha="center", fontweight="bold")
     for t, x, y in et:
-        ndsm = "nDSM" in t                               # a caixa do nDSM so existe na fase B
+        ndsm = "nDSM" in t                               # a caixa do nDSM so existe na fase C
         caixa(x, y, 1.8, 1.05, t, "#FFF4DD" if ndsm else "#E6F2E6", fs=7.6 if ndsm else 8.5)
 
     # Ligacoes entre caixas
@@ -108,8 +108,8 @@ def fig1():
     seta(2.0, 2.65, 2.5, 2.55)                           # LiDAR -> nDSM
     seta(4.3, 4.1, 4.7, 4.1); seta(6.5, 4.1, 6.9, 4.1); seta(8.7, 4.1, 9.1, 4.1)
     seta(10.0, 3.6, 10.0, 3.05)                          # treino -> classificacao
-    seta(4.3, 2.5, 6.9, 3.65)                            # nDSM -> chips (so fase B)
-    ax.text(5.7, 2.75, "fase B", fontsize=8, color="#8A6100", rotation=24)
+    seta(4.3, 2.5, 6.9, 3.65)                            # nDSM -> chips (so fase C)
+    ax.text(5.7, 2.75, "fase C", fontsize=8, color="#8A6100", rotation=24)
     seta(9.1, 2.3, 8.7, 1.1); seta(6.9, 0.92, 6.5, 0.92)
     # Fotogrametria -> avaliacao: linha por baixo das caixas, para nao as cruzar
     ax.plot([1.05, 1.05, 7.8], [0.8, 0.12, 0.12], color="#444", lw=1.2)
@@ -122,7 +122,7 @@ def fig1():
 
     ax.legend(handles=[Patch(fc="#EEF2F7", ec="#444", label="Dados de entrada"),
                        Patch(fc="#E6F2E6", ec="#444", label="Etapa (script)"),
-                       Patch(fc="#FFF4DD", ec="#444", label="Só na fase B")],
+                       Patch(fc="#FFF4DD", ec="#444", label="Só na fase C")],
               loc="upper right", fontsize=8, frameon=False, bbox_to_anchor=(1.0, 1.02))
     gravar(fig, "fig01_fluxo_trabalho.png", bbox_inches="tight")
 
@@ -148,7 +148,7 @@ def ler_perdas(log, modelo):
 
 
 def fig6():
-    """Perda de validacao por epoca (escala logaritmica), fase A a tracejado e fase B a cheio."""
+    """Perda de validacao por epoca (escala logaritmica), fase A a tracejado e fase C a cheio."""
     logs = {"A": LOG_FASE_A, "B": LOG_FASE_B}
     fig, ax = plt.subplots(figsize=(8, 4.6))
     for legenda, fase, modelo, cor, ls in CURVAS:
@@ -237,15 +237,15 @@ def ler_area(f, modelo_pref):
 
 
 def fig12():
-    """Barras: % de edificios detetados (IoU >= 0,5) e cobertos (>= 50 %) por classe de area, fases A e B."""
+    """Barras: % de edificios detetados (IoU >= 0,5) e cobertos (>= 50 %) por classe de area, fases A e C."""
     a, b = ler_area(AREA_FASE_A, MODELO_AREA), ler_area(AREA_FASE_B, MODELO_AREA)
     cl = ["0-25", "25-50", "50-100", "100-200", "200-inf"]          # classes no CSV
     rot = ["< 25", "25–50", "50–100", "100–200", "> 200"]           # rotulos no grafico
     fig, ax = plt.subplots(figsize=(8, 4.6))
     w, x = .2, range(len(cl))
     # (dados, indice: 0 = detecao, 1 = cobertura, legenda, cor, padrao)
-    series = [(a, 0, "Detetados – fase A", "#9DB9DE", None), (b, 0, "Detetados – fase B", "#1F5FA8", None),
-              (a, 1, "Cobertos – fase A", "#F2C29B", "//"), (b, 1, "Cobertos – fase B", "#D96B1C", "//")]
+    series = [(a, 0, "Detetados – fase A", "#9DB9DE", None), (b, 0, "Detetados – fase C", "#1F5FA8", None),
+              (a, 1, "Cobertos – fase A", "#F2C29B", "//"), (b, 1, "Cobertos – fase C", "#D96B1C", "//")]
     for k, (d, i, legenda, cor, padrao) in enumerate(series):
         vals = [d[c][i] * 100 for c in cl]
         barras = ax.bar([xi + (k - 1.5) * w for xi in x], vals, w, label=legenda, color=cor, hatch=padrao, ec="white")

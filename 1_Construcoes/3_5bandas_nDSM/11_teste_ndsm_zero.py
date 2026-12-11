@@ -2,7 +2,7 @@
 r"""
 11_teste_ndsm_zero.py  (ArcGIS Pro 3.6)
 
-Verifica se os modelos treinados com o nDSM (fase B) usam de facto essa banda.
+Verifica se os modelos treinados com o nDSM (fase C) usam de facto essa banda.
 
 Para cada modelo e cada orto de teste indicados:
   1. cria uma copia da orto de teste (5 bandas) com a banda do nDSM SUBSTITUIDA
@@ -18,7 +18,7 @@ Interpretacao:
   - se a classificacao mudar muito e as metricas descerem, o modelo USA o nDSM.
 
 Correr no Python Command Prompt do ArcGIS Pro (com a GPU livre):
-    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\11_teste_ndsm_zero.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\3_5bandas_nDSM\11_teste_ndsm_zero.py"
 """
 
 import os
@@ -32,7 +32,7 @@ from datetime import datetime
 # ============================================================
 # CONFIGURACAO
 # ============================================================
-PASTA_AVALIACAO = r"D:\DL\Avaliacao\126_original_ndsm"     # avaliacao da fase B (09_avaliar_modelos.py)
+PASTA_AVALIACAO = r"D:\DL\Avaliacao\126_original_ndsm"     # avaliacao da fase C (09_avaliar_modelos.py)
 GRUPO           = "faseB_ndsm"
 PASTA_MODELOS   = r"D:\DL\Modelos\126_original_ndsm"
 REFERENCIA      = "edicao"

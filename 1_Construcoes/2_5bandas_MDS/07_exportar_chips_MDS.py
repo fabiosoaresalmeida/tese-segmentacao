@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 r"""
-07_exportar_chips_MDS.py  (ArcGIS Pro 3.6) - FASE D (4 bandas + MDS)
+07_exportar_chips_MDS.py  (ArcGIS Pro 3.6) - FASE B (4 bandas + MDS)
 
 1. Verifica o ortomosaico com o MDS (126_MDS.tif, criado pelo 0_Ortomosaico\04_Adiciona_MDS.py):
    5 bandas de 8 bits e a mesma grelha, pixel e sistema de coordenadas do ortomosaico de 4 bandas.
 2. Exporta os chips de treino com o 07_exportar_chips.py ORIGINAL, mudando so o ortomosaico e
    a pasta de saida: edificios de treino, mascara, zona de teste, campo de classe, 256 px,
-   passo 128, 0,5 m - iguais as fases A e B.
+   passo 128, 0,5 m - iguais as fases A e C.
 
 Se os chips ja existirem, sao reutilizados e verificados (5 bandas).
 
-Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\4_5bandas_MDS:
+Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\2_5bandas_MDS:
     python 07_exportar_chips_MDS.py
 """
 import glob

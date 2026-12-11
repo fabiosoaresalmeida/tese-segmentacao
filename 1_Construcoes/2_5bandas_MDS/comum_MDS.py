@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
 r"""
-comum_MDS.py - configuracao partilhada da FASE D (R, G, B, NIR + MDS) das construcoes.
+comum_MDS.py - configuracao partilhada da FASE B (R, G, B, NIR + MDS) das construcoes.
 
-Fase D: teste da variante "4 bandas + MDS" (altitude absoluta em 8 bits, 5.a banda) com UM
+Fase B: teste da variante "4 bandas + MDS" (altitude absoluta em 8 bits, 5.a banda) com UM
 so modelo, a U-Net ResNet-50, para comparar com as fases A (4 bandas) e B (4 bandas + nDSM).
-Regras de treino iguais as das fases A e B (batch 8, LR fixo 2e-4, 10 % de validacao,
+Regras de treino iguais as das fases A e C (batch 8, LR fixo 2e-4, 10 % de validacao,
 codificador congelado, class_balancing, chips 256 px com passo 128, 20 epocas SEM paragem
 antecipada), para a comparacao ser direta. Os chips sao os mesmos (mesmas posicoes e mesmos
 rotulos); so muda o ortomosaico.
 
-Os scripts da fase D NAO alteram os originais: importam o 07, o 08 e o 09 das outras pastas,
+Os scripts da fase B NAO alteram os originais: importam o 07, o 08 e o 09 das outras pastas,
 mudam so a configuracao (ortomosaico, pastas, lista de modelos) e chamam o main() de cada
-um. Assim os chips, o treino e as metricas sao exatamente os das fases A e B.
+um. Assim os chips, o treino e as metricas sao exatamente os das fases A e C.
 
 Ortomosaico de entrada: o 126_MDS.tif criado pelo 0_Ortomosaico\04_Adiciona_MDS.py
 (4 bandas + MDS em 8 bits: DN = 1 + round((MDS - VMIN) / (VMAX - VMIN) x 254), 0 = sem dados;
 escala em 126_MDS_escala.txt, 4,15 m por nivel na folha 126).
 
-Ordem (na pasta 1_Construcoes\4_5bandas_MDS):
+Ordem (na pasta 1_Construcoes\2_5bandas_MDS):
     python 07_exportar_chips_MDS.py    verifica o ortomosaico e exporta os chips   (CPU, horas)
     python 08_treinar_modelos_MDS.py   treino da U-Net ResNet-50                   (GPU, ~10 h)
     python 09_avaliar_modelos_MDS.py   avaliacao nas 3 ortos de teste              (GPU)
@@ -25,7 +25,7 @@ e depois, na pasta 1_Construcoes\6_Avaliacao_Figuras:
     python 14_comparar_MDS.py          tabela A (4 bandas) x B (nDSM) x D (MDS)
 
 Os scripts originais sao procurados nesta pasta e nas outras subpastas de 1_Construcoes
-(07 em 1_4bandas_NIR, 08_nDSM em 2_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
+(07 em 1_4bandas_NIR, 08_nDSM em 3_5bandas_nDSM, 09 em 6_Avaliacao_Figuras).
 """
 import os
 import sys
@@ -34,7 +34,7 @@ import importlib.util
 
 # ============================================================ CONFIGURACAO
 PROJETO = r"D:\Users\Cap_Almeida\Projeto"
-PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (4_5bandas_MDS)
+PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (2_5bandas_MDS)
 PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, com as subpastas das fases
 
 # Ortomosaico de 4 bandas (R, G, B, NIR), so para verificar que o de 5 bandas tem a mesma grelha,
@@ -42,18 +42,18 @@ PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, c
 ORTO_4BANDAS = os.path.join(PROJETO, "126", "Ortomosaico", "126.tif")
 ORTO_MDS = os.path.join(PROJETO, "126", "Ortomosaico", "126_mds", "126_MDS.tif")
 
-# Chips (mesmos parametros das fases A e B: 256 px, passo 128, 0,5 m)
+# Chips (mesmos parametros das fases A e C: 256 px, passo 128, 0,5 m)
 CHIPS_MDS = os.path.join(PROJETO, "126", "126_Construcoes", "Training", "mds_256_s128")
 
-# Regime de treino: o das fases A e B (20 epocas fixas, "CONTINUE_TRAINING").
+# Regime de treino: o das fases A e C (20 epocas fixas, "CONTINUE_TRAINING").
 # Se mudar, os modelos vao para uma pasta propria, para nao misturar regimes.
 EPOCAS = 20
-PARAGEM = "CONTINUE_TRAINING"      # "STOP_TRAINING" = paragem antecipada (como na fase C)
+PARAGEM = "CONTINUE_TRAINING"      # "STOP_TRAINING" = paragem antecipada (como na fase D)
 
 PASTA_MODELOS_MDS = (r"D:\DL\Modelos\126_construcoes_mds" if (EPOCAS, PARAGEM) == (20, "CONTINUE_TRAINING")
                      else rf"D:\DL\Modelos\126_construcoes_mds_e{EPOCAS}" + ("_pa" if PARAGEM == "STOP_TRAINING" else ""))
 
-# Avaliacao da fase D e avaliacoes ja feitas das fases A e B (para a comparacao)
+# Avaliacao da fase B e avaliacoes ja feitas das fases A e C (para a comparacao)
 GRUPO_MDS = "faseD_mds"
 AVAL_MDS = os.path.join(r"D:\DL\Avaliacao",
                         os.path.basename(PASTA_MODELOS_MDS).replace("126_construcoes", "126_Construcao"))
@@ -63,7 +63,7 @@ AVAL_B = r"D:\DL\Avaliacao\126_Construcao_ndsm"
 # Nucleos usados na exportacao dos chips
 FATOR_PARALELO = "85%"
 
-# O modelo da fase D (o mesmo da fase B): (tipo, backbone, batch sizes a tentar por ordem)
+# O modelo da fase B (o mesmo da fase C): (tipo, backbone, batch sizes a tentar por ordem)
 MODELOS_FASE_D = [
     ("UNET", "RESNET50", [8, 4]),       # ~10 h
 ]
@@ -105,7 +105,7 @@ def modelos_mds():
 
 
 def modelos_mds_da_fase_d():
-    """Dos modelos MDS concluidos, os que correspondem aos da fase D (o ultimo de cada)."""
+    """Dos modelos MDS concluidos, os que correspondem aos da fase B (o ultimo de cada)."""
     feitos = modelos_mds()
     escolhidos = []
     for tipo, backbone, _ in MODELOS_FASE_D:

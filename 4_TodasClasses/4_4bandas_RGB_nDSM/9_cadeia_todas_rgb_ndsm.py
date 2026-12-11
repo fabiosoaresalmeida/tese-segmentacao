@@ -20,7 +20,7 @@ comparar com os modelos RGB + NIR e RGB.
 Tudo fica registado em log_cadeia_todas_rgb_ndsm.txt (nesta pasta) e nos logs de cada script.
 
 Correr numa janela do Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
-    cd D:\Users\Cap_Almeida\Projeto\Python\4_TodasClasses\TodasClasses_RGB_nDSM
+    cd D:\Users\Cap_Almeida\Projeto\Python\4_TodasClasses\4_4bandas_RGB_nDSM
     python 9_cadeia_todas_rgb_ndsm.py
 NAO fechar essa janela. Numa maquina virtual por ambiente remoto: DESLIGAR a ligacao
 (fechar a janela do Ambiente de Trabalho Remoto), NUNCA "Terminar sessao".
@@ -40,7 +40,7 @@ SCRIPTS = [
     "2_exportar_chips_rgb_ndsm.py",    # chips RGB + nDSM com o 53 (horas, CPU)
     "3_treinar_rgb_ndsm.py",           # SAMLoRA, DeepLabV3, U-Net com o 54 (~20-32 h cada, GPU)
     "4_avaliar_rgb_ndsm_TTA.py",       # 3 ortos de teste com TTA, com o 55 (~2-3 h)
-    "5_comparar_variantes.py",         # RGB+NIR vs RGB vs RGB+nDSM (segundos)
+    os.path.join("..", "5_Avaliacao_Figuras", "56_comparar_bandas.py"),  # RGB+NIR x RGB x RGB+nDSM (segundos)
 ]
 ESPERAR_PID = None          # PID de um processo a esperar (ex.: o treino em curso); None = nao esperar
 INTERVALO_S = 300           # verificar de 5 em 5 minutos

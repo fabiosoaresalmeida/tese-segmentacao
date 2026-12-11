@@ -1,0 +1,60 @@
+==============================================================================
+RELATÓRIO - TREINO - TODAS AS CLASSES
+==============================================================================
+Data/hora:   2026-11-16 14:18:40
+ArcGIS Pro:  3.6
+
+PARÂMETROS COMUNS
+  CHIPS          = D:\Users\Cap_Almeida\Projeto\126\126_TodasClasses\53_Training\chips_todas_256_128
+  PASTA_MODELOS  = D:\DL\Modelos\126_modelos_todas_classes
+  IGNORE         = [0]
+  CHIP_SIZE      = 256
+  EPOCHS         = 50
+  VALIDACAO      = 10
+  LEARNING_RATE  = 0.0002
+  ARGS_COMUNS    = class_balancing True;ignore_classes [0]
+  FREEZE         = FREEZE_MODEL
+  WEIGHT_INIT    = None
+  ordem          = ['samlora', 'deeplabv3_r50', 'unet_r50']
+
+Chips: 30892 imagens | 30892 rótulos
+
+------------------------------------------------------------------------------
+MODELO: samlora  (SAMLORA, backbone VIT_B, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-16 14:18:53
+  OK com batch 8 - 1678.7 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 7.7249e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_todas_classes\samlora\model_metrics.html
+------------------------------------------------------------------------------
+MODELO: deeplabv3_r50  (DEEPLAB, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-17 18:17:36
+  OK com batch 8 - 1302.1 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 7.6414e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_todas_classes\deeplabv3_r50\model_metrics.html
+------------------------------------------------------------------------------
+MODELO: unet_r50  (UNET, backbone RESNET50, batch sizes a tentar [8, 4, 2])
+  argumentos: class_balancing True;ignore_classes [0]
+  learning rate: 0.0002
+  batch 8 - início: 2026-11-18 15:59:39
+  OK com batch 8 - 1852.7 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13]
+  bandas usadas (ExtractBands): [0, 1, 2, 3]
+  métricas no .emd: 5.9537e-01
+  métricas de validação: D:\DL\Modelos\126_modelos_todas_classes\unet_r50\model_metrics.html
+==============================================================================
+RESUMO
+  samlora         OK                     batch 8    1678.7 min
+  deeplabv3_r50   OK                     batch 8    1302.1 min
+  unet_r50        OK                     batch 8    1852.7 min
+Tempo total: 80.56 h
+
+PRÓXIMO PASSO: Classify Pixels Using Deep Learning nas 3 ortofotos de teste
+(126-I-3, 126-II-4, 126-IV-3) e avaliação com rotulos_teste.shp

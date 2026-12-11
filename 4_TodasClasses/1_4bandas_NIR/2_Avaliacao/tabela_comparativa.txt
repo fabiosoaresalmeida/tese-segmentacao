@@ -1,0 +1,39 @@
+AVALIACAO DOS MODELOS COM TODAS AS CLASSES (TTA) - total das ortos de teste
+Data: 2026-11-20 00:58 | referencia: D:\Users\Cap_Almeida\Projeto\126\126_TodasClasses\52_separacao\rotulos_teste.shp
+
+AGRUPAMENTO: completa  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim Via_nao_p  Ferrovia
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.771  0.714  0.459  0.631  0.582 |      0.875     0.661     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.617     0.253     0.158
+deeplabv3_todas         0.732  0.674  0.439  0.592  0.565 |      0.842     0.648     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.586     0.188     0.260
+unet_todas              0.666  0.598  0.424  0.512  0.567 |      0.826     0.543     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.578     0.272     0.507
+
+AGRUPAMENTO: generalizada  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim Via_nao_p  Ferrovia
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.803  0.735  0.461  0.681  0.578 |      0.905     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.617     0.253     0.158
+deeplabv3_todas         0.777  0.704  0.443  0.651  0.563 |      0.895     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.586     0.188     0.260
+unet_todas              0.728  0.633  0.434  0.572  0.572 |      0.868     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.578     0.272     0.507
+
+AGRUPAMENTO: rede_viaria  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim  Ferrovia
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.772  0.715  0.476  0.632  0.599 |      0.875     0.661     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.476     0.158
+deeplabv3_todas         0.734  0.676  0.463  0.595  0.592 |      0.842     0.648     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.504     0.260
+unet_todas              0.668  0.600  0.443  0.515  0.588 |      0.826     0.543     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.523     0.507
+
+AGRUPAMENTO: ocupacao_sem_constr_vias  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+--------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.788  0.731  0.547  0.661  0.665 |      0.883     0.666     0.221     0.781     0.297     0.715     0.969     0.787
+deeplabv3_todas         0.744  0.683  0.514  0.616  0.636 |      0.850     0.658     0.132     0.797     0.318     0.688     0.945     0.701
+unet_todas              0.676  0.604  0.474  0.531  0.610 |      0.834     0.557     0.411     0.764     0.258     0.633     0.939     0.481
+
+AGRUPAMENTO: ocupacao_sem_constr_vias_gen  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+----------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.823  0.754  0.561  0.714  0.669 |      0.913     0.221     0.781     0.297     0.715     0.969     0.787
+deeplabv3_todas         0.792  0.715  0.530  0.680  0.641 |      0.905     0.132     0.797     0.318     0.688     0.945     0.701
+unet_todas              0.742  0.642  0.497  0.598  0.624 |      0.881     0.411     0.764     0.258     0.633     0.939     0.481
+
+OA: exatidao global. kappa: coeficiente kappa. mIoU: IoU medio das classes. fwIoU: IoU ponderado pela area de cada classe. F1mac: F1 medio das classes. Excluidos da avaliacao: pixeis da referencia com [0, 8] e fora da zona de teste.

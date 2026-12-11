@@ -1,0 +1,135 @@
+[2026-11-19 22:57:01] ============================================================
+[2026-11-19 22:57:01] Avaliacao iniciada | modo_teste=False | forcar_cpu=False | modelos=['samlora_todas', 'deeplabv3_todas', 'unet_todas']
+[2026-11-19 22:57:02] ORTOMOSAICO: D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif | 4 bandas | pixel 0.5 m
+[2026-11-19 22:57:02] GPU: 15.6 GB livres -> GPU (verificado antes de cada orto)
+[2026-11-19 22:57:03]    a recortar 126-I-3 com 256 m de contexto
+[2026-11-19 22:57:31]    126-I-3: 39,999,999 pixeis avaliados | excluidos: 0 Ignorar/residuais, 1 sem referencia
+[2026-11-19 22:57:31]    a recortar 126-II-4 com 256 m de contexto
+[2026-11-19 22:57:58]    126-II-4: 40,000,000 pixeis avaliados | excluidos: 0 Ignorar/residuais, 0 sem referencia
+[2026-11-19 22:57:58]    a recortar 126-IV-3 com 256 m de contexto
+[2026-11-19 22:58:35]       bordas espelhadas: esquerda 512 px
+[2026-11-19 22:58:43]    126-IV-3: 40,000,000 pixeis avaliados | excluidos: 0 Ignorar/residuais, 0 sem referencia
+[2026-11-19 22:58:43] MODELO samlora_todas | D:\DL\Modelos\126_modelos_todas_classes\samlora\samlora.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-11-19 22:58:43]    bandas: modelo 4 | orto de teste 4
+[2026-11-19 22:58:43]       processador: GPU (GPU com 15.6 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-19 23:14:07]    126-I-3: classificacao em 15.4 min (GPU)
+[2026-11-19 23:14:09]    126-I-3 | completa: OA=0.829 kappa=0.734 mIoU=0.389 F1macro=0.488
+[2026-11-19 23:14:09]    126-I-3 | generalizada: OA=0.847 kappa=0.749 mIoU=0.404 F1macro=0.498
+[2026-11-19 23:14:09]    126-I-3 | rede_viaria: OA=0.830 kappa=0.735 mIoU=0.404 F1macro=0.501
+[2026-11-19 23:14:09]    126-I-3 | ocupacao_sem_constr_vias: OA=0.856 kappa=0.759 mIoU=0.451 F1macro=0.533
+[2026-11-19 23:14:09]    126-I-3 | ocupacao_sem_constr_vias_gen: OA=0.874 kappa=0.778 mIoU=0.482 F1macro=0.555
+[2026-11-19 23:14:09]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-19 23:28:37]    126-II-4: classificacao em 14.5 min (GPU)
+[2026-11-19 23:28:39]    126-II-4 | completa: OA=0.730 kappa=0.665 mIoU=0.473 F1macro=0.603
+[2026-11-19 23:28:39]    126-II-4 | generalizada: OA=0.810 kappa=0.712 mIoU=0.482 F1macro=0.603
+[2026-11-19 23:28:39]    126-II-4 | rede_viaria: OA=0.730 kappa=0.665 mIoU=0.482 F1macro=0.613
+[2026-11-19 23:28:39]    126-II-4 | ocupacao_sem_constr_vias: OA=0.742 kappa=0.674 mIoU=0.558 F1macro=0.685
+[2026-11-19 23:28:39]    126-II-4 | ocupacao_sem_constr_vias_gen: OA=0.825 kappa=0.724 mIoU=0.585 F1macro=0.698
+[2026-11-19 23:28:39]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-19 23:43:11]    126-IV-3: classificacao em 14.5 min (GPU)
+[2026-11-19 23:43:12]    126-IV-3 | completa: OA=0.753 kappa=0.659 mIoU=0.384 F1macro=0.506
+[2026-11-19 23:43:12]    126-IV-3 | generalizada: OA=0.754 kappa=0.660 mIoU=0.411 F1macro=0.538
+[2026-11-19 23:43:12]    126-IV-3 | rede_viaria: OA=0.755 kappa=0.661 mIoU=0.399 F1macro=0.524
+[2026-11-19 23:43:12]    126-IV-3 | ocupacao_sem_constr_vias: OA=0.769 kappa=0.674 mIoU=0.409 F1macro=0.521
+[2026-11-19 23:43:12]    126-IV-3 | ocupacao_sem_constr_vias_gen: OA=0.770 kappa=0.674 mIoU=0.454 F1macro=0.570
+[2026-11-19 23:43:12]    TOTAL samlora_todas | completa: OA=0.771 kappa=0.714 mIoU=0.459 fwIoU=0.631 F1macro=0.582
+[2026-11-19 23:43:12]    TOTAL samlora_todas | generalizada: OA=0.803 kappa=0.735 mIoU=0.461 fwIoU=0.681 F1macro=0.578
+[2026-11-19 23:43:12]    TOTAL samlora_todas | rede_viaria: OA=0.772 kappa=0.715 mIoU=0.476 fwIoU=0.632 F1macro=0.599
+[2026-11-19 23:43:12]    TOTAL samlora_todas | ocupacao_sem_constr_vias: OA=0.788 kappa=0.731 mIoU=0.547 fwIoU=0.661 F1macro=0.665
+[2026-11-19 23:43:12]    TOTAL samlora_todas | ocupacao_sem_constr_vias_gen: OA=0.823 kappa=0.754 mIoU=0.561 fwIoU=0.714 F1macro=0.669
+[2026-11-19 23:43:12] MODELO deeplabv3_todas | D:\DL\Modelos\126_modelos_todas_classes\deeplabv3_r50\deeplabv3_r50.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-11-19 23:43:12]    bandas: modelo 4 | orto de teste 4
+[2026-11-19 23:43:13]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-19 23:50:19]    126-I-3: classificacao em 7.1 min (GPU)
+[2026-11-19 23:50:21]    126-I-3 | completa: OA=0.793 kappa=0.691 mIoU=0.414 F1macro=0.530
+[2026-11-19 23:50:21]    126-I-3 | generalizada: OA=0.835 kappa=0.730 mIoU=0.434 F1macro=0.546
+[2026-11-19 23:50:21]    126-I-3 | rede_viaria: OA=0.795 kappa=0.693 mIoU=0.435 F1macro=0.553
+[2026-11-19 23:50:21]    126-I-3 | ocupacao_sem_constr_vias: OA=0.810 kappa=0.698 mIoU=0.475 F1macro=0.583
+[2026-11-19 23:50:21]    126-I-3 | ocupacao_sem_constr_vias_gen: OA=0.854 kappa=0.743 mIoU=0.515 F1macro=0.614
+[2026-11-19 23:50:21]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-19 23:57:24]    126-II-4: classificacao em 7.0 min (GPU)
+[2026-11-19 23:57:26]    126-II-4 | completa: OA=0.709 kappa=0.639 mIoU=0.446 F1macro=0.572
+[2026-11-19 23:57:26]    126-II-4 | generalizada: OA=0.797 kappa=0.687 mIoU=0.453 F1macro=0.570
+[2026-11-19 23:57:26]    126-II-4 | rede_viaria: OA=0.711 kappa=0.641 mIoU=0.466 F1macro=0.596
+[2026-11-19 23:57:26]    126-II-4 | ocupacao_sem_constr_vias: OA=0.719 kappa=0.645 mIoU=0.525 F1macro=0.645
+[2026-11-19 23:57:26]    126-II-4 | ocupacao_sem_constr_vias_gen: OA=0.812 kappa=0.696 mIoU=0.549 F1macro=0.653
+[2026-11-19 23:57:26]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-20 00:04:48]    126-IV-3: classificacao em 7.4 min (GPU)
+[2026-11-20 00:04:50]    126-IV-3 | completa: OA=0.693 kappa=0.597 mIoU=0.359 F1macro=0.486
+[2026-11-20 00:04:50]    126-IV-3 | generalizada: OA=0.700 kappa=0.606 mIoU=0.395 F1macro=0.533
+[2026-11-20 00:04:50]    126-IV-3 | rede_viaria: OA=0.696 kappa=0.601 mIoU=0.385 F1macro=0.518
+[2026-11-20 00:04:50]    126-IV-3 | ocupacao_sem_constr_vias: OA=0.704 kappa=0.603 mIoU=0.379 F1macro=0.503
+[2026-11-20 00:04:50]    126-IV-3 | ocupacao_sem_constr_vias_gen: OA=0.711 kappa=0.613 mIoU=0.437 F1macro=0.576
+[2026-11-20 00:04:50]    TOTAL deeplabv3_todas | completa: OA=0.732 kappa=0.674 mIoU=0.439 fwIoU=0.592 F1macro=0.565
+[2026-11-20 00:04:50]    TOTAL deeplabv3_todas | generalizada: OA=0.777 kappa=0.704 mIoU=0.443 fwIoU=0.651 F1macro=0.563
+[2026-11-20 00:04:50]    TOTAL deeplabv3_todas | rede_viaria: OA=0.734 kappa=0.676 mIoU=0.463 fwIoU=0.595 F1macro=0.592
+[2026-11-20 00:04:50]    TOTAL deeplabv3_todas | ocupacao_sem_constr_vias: OA=0.744 kappa=0.683 mIoU=0.514 fwIoU=0.616 F1macro=0.636
+[2026-11-20 00:04:50]    TOTAL deeplabv3_todas | ocupacao_sem_constr_vias_gen: OA=0.792 kappa=0.715 mIoU=0.530 fwIoU=0.680 F1macro=0.641
+[2026-11-20 00:04:50] MODELO unet_todas | D:\DL\Modelos\126_modelos_todas_classes\unet_r50\unet_r50.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-11-20 00:04:50]    bandas: modelo 4 | orto de teste 4
+[2026-11-20 00:04:50]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-20 00:22:43]    126-I-3: classificacao em 17.9 min (GPU)
+[2026-11-20 00:22:45]    126-I-3 | completa: OA=0.760 kappa=0.643 mIoU=0.396 F1macro=0.515
+[2026-11-20 00:22:45]    126-I-3 | generalizada: OA=0.815 kappa=0.686 mIoU=0.416 F1macro=0.534
+[2026-11-20 00:22:45]    126-I-3 | rede_viaria: OA=0.761 kappa=0.646 mIoU=0.411 F1macro=0.529
+[2026-11-20 00:22:45]    126-I-3 | ocupacao_sem_constr_vias: OA=0.777 kappa=0.649 mIoU=0.421 F1macro=0.520
+[2026-11-20 00:22:45]    126-I-3 | ocupacao_sem_constr_vias_gen: OA=0.837 kappa=0.697 mIoU=0.457 F1macro=0.548
+[2026-11-20 00:22:45]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-20 00:40:54]    126-II-4: classificacao em 18.2 min (GPU)
+[2026-11-20 00:40:56]    126-II-4 | completa: OA=0.669 kappa=0.588 mIoU=0.443 F1macro=0.591
+[2026-11-20 00:40:56]    126-II-4 | generalizada: OA=0.776 kappa=0.651 mIoU=0.458 F1macro=0.598
+[2026-11-20 00:40:56]    126-II-4 | rede_viaria: OA=0.670 kappa=0.590 mIoU=0.459 F1macro=0.612
+[2026-11-20 00:40:56]    126-II-4 | ocupacao_sem_constr_vias: OA=0.680 kappa=0.595 mIoU=0.513 F1macro=0.659
+[2026-11-20 00:40:56]    126-II-4 | ocupacao_sem_constr_vias_gen: OA=0.793 kappa=0.663 mIoU=0.549 F1macro=0.680
+[2026-11-20 00:40:56]       processador: GPU (GPU com 15.1 GB livres; minimo para usar a GPU: 12 GB)
+[2026-11-20 00:58:57]    126-IV-3: classificacao em 18.0 min (GPU)
+[2026-11-20 00:58:59]    126-IV-3 | completa: OA=0.568 kappa=0.467 mIoU=0.295 F1macro=0.419
+[2026-11-20 00:58:59]    126-IV-3 | generalizada: OA=0.591 kappa=0.489 mIoU=0.316 F1macro=0.451
+[2026-11-20 00:58:59]    126-IV-3 | rede_viaria: OA=0.571 kappa=0.470 mIoU=0.314 F1macro=0.442
+[2026-11-20 00:58:59]    126-IV-3 | ocupacao_sem_constr_vias: OA=0.575 kappa=0.467 mIoU=0.298 F1macro=0.414
+[2026-11-20 00:58:59]    126-IV-3 | ocupacao_sem_constr_vias_gen: OA=0.598 kappa=0.490 mIoU=0.331 F1macro=0.461
+[2026-11-20 00:58:59]    TOTAL unet_todas | completa: OA=0.666 kappa=0.598 mIoU=0.424 fwIoU=0.512 F1macro=0.567
+[2026-11-20 00:58:59]    TOTAL unet_todas | generalizada: OA=0.728 kappa=0.633 mIoU=0.434 fwIoU=0.572 F1macro=0.572
+[2026-11-20 00:58:59]    TOTAL unet_todas | rede_viaria: OA=0.668 kappa=0.600 mIoU=0.443 fwIoU=0.515 F1macro=0.588
+[2026-11-20 00:58:59]    TOTAL unet_todas | ocupacao_sem_constr_vias: OA=0.676 kappa=0.604 mIoU=0.474 fwIoU=0.531 F1macro=0.610
+[2026-11-20 00:58:59]    TOTAL unet_todas | ocupacao_sem_constr_vias_gen: OA=0.742 kappa=0.642 mIoU=0.497 fwIoU=0.598 F1macro=0.624
+[2026-11-20 00:58:59] AVALIACAO DOS MODELOS COM TODAS AS CLASSES (TTA) - total das ortos de teste
+Data: 2026-11-20 00:58 | referencia: D:\Users\Cap_Almeida\Projeto\126\126_TodasClasses\52_separacao\rotulos_teste.shp
+
+AGRUPAMENTO: completa  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim Via_nao_p  Ferrovia
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.771  0.714  0.459  0.631  0.582 |      0.875     0.661     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.617     0.253     0.158
+deeplabv3_todas         0.732  0.674  0.439  0.592  0.565 |      0.842     0.648     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.586     0.188     0.260
+unet_todas              0.666  0.598  0.424  0.512  0.567 |      0.826     0.543     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.578     0.272     0.507
+
+AGRUPAMENTO: generalizada  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim Via_nao_p  Ferrovia
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.803  0.735  0.461  0.681  0.578 |      0.905     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.617     0.253     0.158
+deeplabv3_todas         0.777  0.704  0.443  0.651  0.563 |      0.895     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.586     0.188     0.260
+unet_todas              0.728  0.633  0.434  0.572  0.572 |      0.868     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.578     0.272     0.507
+
+AGRUPAMENTO: rede_viaria  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre Construca Via_pavim  Ferrovia
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.772  0.715  0.476  0.632  0.599 |      0.875     0.661     0.220     0.775     0.297     0.714     0.969     0.760     0.690     0.476     0.158
+deeplabv3_todas         0.734  0.676  0.463  0.595  0.592 |      0.842     0.648     0.131     0.790     0.317     0.684     0.944     0.687     0.708     0.504     0.260
+unet_todas              0.668  0.600  0.443  0.515  0.588 |      0.826     0.543     0.404     0.758     0.257     0.630     0.938     0.470     0.617     0.523     0.507
+
+AGRUPAMENTO: ocupacao_sem_constr_vias  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+--------------------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.788  0.731  0.547  0.661  0.665 |      0.883     0.666     0.221     0.781     0.297     0.715     0.969     0.787
+deeplabv3_todas         0.744  0.683  0.514  0.616  0.636 |      0.850     0.658     0.132     0.797     0.318     0.688     0.945     0.701
+unet_todas              0.676  0.604  0.474  0.531  0.610 |      0.834     0.557     0.411     0.764     0.258     0.633     0.939     0.481
+
+AGRUPAMENTO: ocupacao_sem_constr_vias_gen  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+----------------------------------------------------------------------------------------------------------------------------------
+samlora_todas           0.823  0.754  0.561  0.714  0.669 |      0.913     0.221     0.781     0.297     0.715     0.969     0.787
+deeplabv3_todas         0.792  0.715  0.530  0.680  0.641 |      0.905     0.132     0.797     0.318     0.688     0.945     0.701
+unet_todas              0.742  0.642  0.497  0.598  0.624 |      0.881     0.411     0.764     0.258     0.633     0.939     0.481
+
+OA: exatidao global. kappa: coeficiente kappa. mIoU: IoU medio das classes. fwIoU: IoU ponderado pela area de cada classe. F1mac: F1 medio das classes. Excluidos da avaliacao: pixeis da referencia com [0, 8] e fora da zona de teste.
+[2026-11-20 00:58:59] Avaliacao terminada

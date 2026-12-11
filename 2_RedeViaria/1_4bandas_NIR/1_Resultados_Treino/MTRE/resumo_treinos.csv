@@ -1,0 +1,4 @@
+﻿experiencia;modo_teste;estado;batch;inicio;fim;duracao_min;lr_min;lr_max;chip;pasta_modelo
+unet_resnet50;False;erro;4;2026-10-16T11:32:51;2026-10-16T11:37:10;4.3;;;512;D:\DL\Modelos\126_RViaria\unet_resnet50_b4_lrauto_treino_20261016_1132
+mtre_rede_viaria_resnet50;False;concluido;8;2026-10-16T11:37:10;2026-10-17T02:09:26;872.3;0.00027122725793320287;0.00027122725793320287;512;D:\DL\Modelos\126_RViaria\mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137
+mtre_ferrovia_resnet50;False;concluido;8;2026-10-17T02:09:26;2026-10-17T02:48:40;39.2;0.00013043213867190053;0.00013043213867190053;512;D:\DL\Modelos\126_RViaria\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209

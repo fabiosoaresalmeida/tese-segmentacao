@@ -1,0 +1,27 @@
+{
+  "experiencia": "mtre_rede_viaria_resnet50",
+  "modo_teste": false,
+  "pasta_treino": "D:\\Users\\Cap_Almeida\\Projeto\\126\\126_RedeViaria\\Training\\rede_viaria_chip512_binario",
+  "n_chips": 6694,
+  "max_epocas": 50,
+  "paragem": "STOP_TRAINING",
+  "monitor": "VALID_LOSS",
+  "validacao_pct": 10,
+  "batch": 8,
+  "chip": 512,
+  "model_type": "MULTITASK_ROADEXTRACTOR",
+  "backbone_model": "RESNET50",
+  "arguments": "gaussian_thresh 0.76;orient_bin_size 20;mtl_model linknet",
+  "learning_rate": "automatico",
+  "ambiente": {
+    "arcgis_pro": "3.6",
+    "python": "3.13.7",
+    "sistema": "Windows-2022Server-10.0.20348-SP0",
+    "processador": "GPU",
+    "gpu_id": 0,
+    "torch": "2.5.1",
+    "cuda": "12.6",
+    "gpu": "NVIDIA RTX A4000",
+    "arcgis_api": "2.4.2"
+  }
+}

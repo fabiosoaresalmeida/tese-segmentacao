@@ -1,0 +1,149 @@
+{
+  "experiencia": "mtre_ferrovia_resnet50",
+  "modo_teste": false,
+  "estado": "concluido",
+  "batch": 8,
+  "inicio": "2026-10-17T02:09:26",
+  "fim": "2026-10-17T02:48:40",
+  "duracao_min": 39.2,
+  "lr_encontrado": {
+    "tipo": "valor",
+    "valor": 0.00013043213867190053
+  },
+  "pasta_modelo": "D:\\DL\\Modelos\\126_RViaria\\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
+  "emd": {
+    "Framework": "arcgis.learn.models._inferencing",
+    "InferenceFunction": "[Functions]System\\DeepLearning\\ArcGISLearn\\ArcGISImageClassifier.py",
+    "ModelConfiguration": "_road_infrencing",
+    "ModelType": "ImageClassification",
+    "ExtractBands": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "SupportsVariableTileSize": true,
+    "ModelParameters": {
+      "backbone": "resnet50",
+      "backend": "pytorch",
+      "opt_func": null,
+      "opt_func_args": "",
+      "loss": "road_orient_loss",
+      "loss_weights": [
+        1.0,
+        1.0
+      ],
+      "mtl_model": "linknet",
+      "model_init_kwargs": {},
+      "learner_params": {}
+    },
+    "Classes": [
+      {
+        "Value": 1,
+        "Name": 1,
+        "Color": [
+          145,
+          52,
+          30
+        ]
+      }
+    ],
+    "RoadOrientation": {
+      "class_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "orient_bin_size": 20,
+      "orient_theta": 8.0,
+      "multi_scale": null,
+      "transforms": "[[[RandomCrop(size=(512, 512), padding=None), Resize(size=512, interpolation=bilinear, max_size=None, antialias=True), RandomHorizontalFlip(p=0.5), RandomVerticalFlip(p=0.5), Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])], [ColorJitter(brightness=(0.9, 1.1), contrast=(0.9, 1.1), saturation=None, hue=None), ToTensor()]], [[Resize(size=512, interpolation=bilinear, max_size=None, antialias=True)], [ToTensor()], [Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])]]]"
+    },
+    "ModelFormat": "NCHW",
+    "MinCellSize": {
+      "x": 0.5,
+      "y": 0.5,
+      "spatialReference": {
+        "wkt": "PROJCS[\"90032629_WGS_84_WGS84_Militares_IgeoE\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",200000.0],PARAMETER[\"False_Northing\",300000.0],PARAMETER[\"Central_Meridian\",-8.13311],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Latitude_Of_Origin\",39.66825],UNIT[\"Meter\",1.0]]"
+      }
+    },
+    "MaxCellSize": {
+      "x": 0.5,
+      "y": 0.5,
+      "spatialReference": {
+        "wkt": "PROJCS[\"90032629_WGS_84_WGS84_Militares_IgeoE\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",200000.0],PARAMETER[\"False_Northing\",300000.0],PARAMETER[\"Central_Meridian\",-8.13311],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Latitude_Of_Origin\",39.66825],UNIT[\"Meter\",1.0]]"
+      }
+    },
+    "ArcGISLearnVersion": "2.4.2",
+    "monitored_valid_loss": 0.047143254429101944,
+    "ModelFile": "mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209.pth",
+    "ImageHeight": 512,
+    "ImageWidth": 512,
+    "ImageSpaceUsed": "MAP_SPACE",
+    "LearningRate": "1.3043e-04",
+    "ModelName": "MultiTaskRoadExtractor",
+    "backend": "pytorch",
+    "accuracy": "0.9972426891326904",
+    "mIoU": "0.9620438120386293",
+    "resize_to": 512,
+    "IsMultispectral": true,
+    "IsImageNetNormalization": true,
+    "Bands": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "ImageryType": "MultiSpectral",
+    "NormalizationStats": {
+      "band_min_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "band_max_values": [
+        255.0,
+        255.0,
+        255.0,
+        255.0
+      ],
+      "band_mean_values": [
+        73.57722473144531,
+        80.14470672607422,
+        75.5796127319336,
+        101.76348114013672
+      ],
+      "band_std_values": [
+        47.14263916015625,
+        40.54566192626953,
+        36.53578186035156,
+        57.764183044433594
+      ],
+      "scaled_min_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scaled_max_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scaled_mean_values": [
+        0.2885381281375885,
+        0.31429293751716614,
+        0.2963906228542328,
+        0.39907243847846985
+      ],
+      "scaled_std_values": [
+        0.1848730891942978,
+        0.15900258719921112,
+        0.14327757060527802,
+        0.2265262007713318
+      ]
+    },
+    "DoNormalize": true
+  }
+}

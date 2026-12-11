@@ -30,6 +30,7 @@ mesma de antes.
 │   │   └── 43_Treino_RViaria_LR_fixo.py
 │   ├── 44_avaliar_4bandas.py           MTRE e U-Net -> D:\DL\Avaliacao\126_RViaria
 │   ├── 46_uniao_MTRE_Unet_RViaria.py   união MTRE + U-Net
+│   ├── 1_Resultados_Treino/            registos dos treinos (parâmetros, mensagens, resumo, épocas)
 │   └── 2_Avaliacao/                    corridas 20261103_101943 (44) e 20261103_150702 (46)
 ├── 2_5bandas_nDSM/                     R, G, B, NIR, nDSM
 │   ├── 42_Export_RViaria_ndsm.py, 43_Treino_RViaria_ndsm.py, README.md

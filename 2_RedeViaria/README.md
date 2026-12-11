@@ -21,7 +21,7 @@ mesma de antes.
 │   ├── 41_Classificar_RViaria.py
 │   ├── 41b_Binario_RViaria.py
 │   └── verificar_chips.py              verifica uma exportação de chips (pares, map.txt, pares trocados)
-├── 1_4bandas_NIR/                      R, G, B, NIR (modelos de referência)
+├── 1_4bandas_NIR/                      R, G, B, NIR (modelos de referência; ver o README da pasta)
 │   ├── MTRE/
 │   │   ├── 42_Export_RViaria.py
 │   │   └── 43_Treino_RViaria.py

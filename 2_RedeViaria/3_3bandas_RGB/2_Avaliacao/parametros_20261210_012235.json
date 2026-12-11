@@ -1,0 +1,52 @@
+{
+  "corrida": "20261210_012235",
+  "modo_teste": false,
+  "versoes": [
+    "bruto",
+    "pos",
+    "centerline"
+  ],
+  "tolerancias": [
+    2.0,
+    3.0,
+    5.0
+  ],
+  "espessura_max": 20.0,
+  "troco_min": 10.0,
+  "margem_espelho_m": 32.0,
+  "janela_suave": 3,
+  "abertura_px": 1,
+  "area_min_m2": 50.0,
+  "buraco_max_m2": 8.0,
+  "dangle_m": 15.0,
+  "travessa_max_m": 20.0,
+  "angulo_travessa": 30.0,
+  "colinear_min": 150.0,
+  "suave_m": 12.0,
+  "extender_m": 20.0,
+  "simplificar_m": 1.0,
+  "batch_inferencia": 2,
+  "padding_max": 128,
+  "pasta_aval": "D:\\DL\\Avaliacao\\126_RViaria_RGB",
+  "pastas_reutilizar": [
+    "D:\\DL\\Avaliacao\\126_RViaria"
+  ],
+  "modelos": {
+    "mtre_rede_viaria": {
+      "pasta": "D:\\DL\\Modelos\\126_RViaria\\mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_1137",
+      "mosaico": null
+    },
+    "mtre_rede_viaria_rgb": {
+      "pasta": "D:\\DL\\Modelos\\126_RViaria_RGB\\mtre_rede_viaria_rgb_resnet50_b8_lrauto_treino_20261129_2012",
+      "mosaico": "D:\\Users\\Cap_Almeida\\Projeto\\126\\Ortomosaico_RGB\\126.tif"
+    },
+    "mtre_ferrovia_rgb": {
+      "pasta": "D:\\DL\\Modelos\\126_RViaria_RGB\\mtre_ferrovia_rgb_resnet50_b8_lrauto_treino_20261130_1308",
+      "mosaico": "D:\\Users\\Cap_Almeida\\Projeto\\126\\Ortomosaico_RGB\\126.tif"
+    },
+    "mtre_ferrovia": {
+      "pasta": "D:\\DL\\Modelos\\126_RViaria\\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
+      "mosaico": null
+    }
+  }
+}

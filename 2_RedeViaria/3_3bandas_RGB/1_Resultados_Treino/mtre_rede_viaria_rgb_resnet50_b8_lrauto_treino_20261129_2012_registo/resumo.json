@@ -1,0 +1,90 @@
+{
+  "experiencia": "mtre_rede_viaria_rgb_resnet50",
+  "modo_teste": false,
+  "estado": "concluido",
+  "batch": 8,
+  "inicio": "2026-11-29T20:12:32",
+  "fim": "2026-11-30T13:08:21",
+  "duracao_min": 1015.8,
+  "lr_encontrado": {
+    "tipo": "valor",
+    "valor": 0.00027122725793320287
+  },
+  "pasta_modelo": "D:\\DL\\Modelos\\126_RViaria_RGB\\mtre_rede_viaria_rgb_resnet50_b8_lrauto_treino_20261129_2012",
+  "emd": {
+    "Framework": "arcgis.learn.models._inferencing",
+    "InferenceFunction": "[Functions]System\\DeepLearning\\ArcGISLearn\\ArcGISImageClassifier.py",
+    "ModelConfiguration": "_road_infrencing",
+    "ModelType": "ImageClassification",
+    "ExtractBands": [
+      0,
+      1,
+      2
+    ],
+    "SupportsVariableTileSize": true,
+    "ModelParameters": {
+      "backbone": "resnet50",
+      "backend": "pytorch",
+      "opt_func": null,
+      "opt_func_args": "",
+      "loss": "road_orient_loss",
+      "loss_weights": [
+        1.0,
+        1.0
+      ],
+      "mtl_model": "linknet",
+      "model_init_kwargs": {},
+      "learner_params": {}
+    },
+    "Classes": [
+      {
+        "Value": 1,
+        "Name": 1,
+        "Color": [
+          24,
+          154,
+          128
+        ]
+      }
+    ],
+    "RoadOrientation": {
+      "class_mapping": {
+        "0": 0,
+        "1": 1
+      },
+      "orient_bin_size": 20,
+      "orient_theta": 8.0,
+      "multi_scale": null,
+      "transforms": "[[[RandomCrop(size=(512, 512), padding=None), Resize(size=512, interpolation=bilinear, max_size=None, antialias=True), RandomHorizontalFlip(p=0.5), RandomVerticalFlip(p=0.5), Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])], [ColorJitter(brightness=(0.9, 1.1), contrast=(0.9, 1.1), saturation=None, hue=None), ToTensor()]], [[Resize(size=512, interpolation=bilinear, max_size=None, antialias=True)], [ToTensor()], [Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])]]]"
+    },
+    "ModelFormat": "NCHW",
+    "MinCellSize": {
+      "x": 0.5,
+      "y": 0.5,
+      "spatialReference": {
+        "wkt": "PROJCS[\"90032629_WGS_84_WGS84_Militares_IgeoE\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",200000.0],PARAMETER[\"False_Northing\",300000.0],PARAMETER[\"Central_Meridian\",-8.13311],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Latitude_Of_Origin\",39.66825],UNIT[\"Meter\",1.0]]"
+      }
+    },
+    "MaxCellSize": {
+      "x": 0.5,
+      "y": 0.5,
+      "spatialReference": {
+        "wkt": "PROJCS[\"90032629_WGS_84_WGS84_Militares_IgeoE\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",200000.0],PARAMETER[\"False_Northing\",300000.0],PARAMETER[\"Central_Meridian\",-8.13311],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Latitude_Of_Origin\",39.66825],UNIT[\"Meter\",1.0]]"
+      }
+    },
+    "ArcGISLearnVersion": "2.4.2",
+    "monitored_valid_loss": 0.10757458955049515,
+    "ModelFile": "mtre_rede_viaria_rgb_resnet50_b8_lrauto_treino_20261129_2012.pth",
+    "ImageHeight": 512,
+    "ImageWidth": 512,
+    "ImageSpaceUsed": "MAP_SPACE",
+    "LearningRate": "2.7123e-04",
+    "ModelName": "MultiTaskRoadExtractor",
+    "backend": "pytorch",
+    "accuracy": "0.9910948872566223",
+    "mIoU": "0.9552407264962063",
+    "resize_to": 512,
+    "IsMultispectral": false,
+    "IsImageNetNormalization": true
+  }
+}

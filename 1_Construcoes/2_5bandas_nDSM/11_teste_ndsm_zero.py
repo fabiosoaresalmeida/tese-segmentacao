@@ -18,7 +18,7 @@ Interpretacao:
   - se a classificacao mudar muito e as metricas descerem, o modelo USA o nDSM.
 
 Correr no Python Command Prompt do ArcGIS Pro (com a GPU livre):
-    python "D:\Users\Cap_Almeida\Projeto\Python\11_teste_ndsm_zero.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\11_teste_ndsm_zero.py"
 """
 
 import os

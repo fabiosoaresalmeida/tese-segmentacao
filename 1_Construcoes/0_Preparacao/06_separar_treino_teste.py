@@ -30,7 +30,7 @@ Pode correr:
   - na janela Python do ArcGIS Pro (as camadas finais são abertas no mapa ativo);
   - no Python Command Prompt (sem abrir camadas; fechar antes o ArcGIS Pro ou
     remover do mapa as camadas de saída, para não haver ficheiros bloqueados):
-        python "D:\Users\Cap_Almeida\Projeto\Python\06_separar_treino_teste.py"
+        python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\0_Preparacao\06_separar_treino_teste.py"
 """
 
 import os

@@ -8,9 +8,9 @@ Foram comparadas três arquiteturas (U-Net, DeepLabV3 e SAMLoRA) com cinco combi
 |---|---|---|---|---|
 | **A** | `1_4bandas_NIR` | R, G, B, NIR | 9 (U-Net ResNet-34/50/101/152, DeepLabV3 ResNet-34/50/101, SAMLoRA ViT-B/L) | 20 épocas fixas |
 | **B** | `2_5bandas_nDSM` | R, G, B, NIR + nDSM | 4 (U-Net ResNet-50 e 152, DeepLabV3 ResNet-101, SAMLoRA ViT-L) | 20 épocas fixas |
-| **C** | `3_3bandas_RGB` | R, G, B | os 4 da fase B | até 50 épocas, paragem antecipada |
+| **C** | `3_3bandas_RGB` | R, G, B | os 4 da fase B | até 50 épocas, paragem antecipada (parou após: U-Net R50 25, U-Net R152 12, DeepLab 12, SAMLoRA 34 épocas) |
 | **D** | `5_5bandas_MDS` | R, G, B, NIR + MDS (altitude absoluta) | U-Net ResNet-50 | 20 épocas fixas |
-| **E** | `6_4bandas_RGB_nDSM` | R, G, B + nDSM | os 4 da fase B | até 50 épocas, paragem antecipada |
+| **E** | `6_4bandas_RGB_nDSM` | R, G, B + nDSM | os 4 da fase B | até 50 épocas, paragem antecipada (parou após: U-Net R50 18, U-Net R152 28, DeepLab 9, SAMLoRA 14 épocas) |
 
 Em todas as fases, os vetores de edifícios são usados na **posição original** da restituição (ao nível do telhado), e a avaliação é feita contra essa posição. Os chips (16 508, de 256 × 256 px com passo 128) são os mesmos em todas as fases; só mudam as bandas.
 
@@ -56,7 +56,7 @@ Total das 3 ortofotos de teste (3415 edifícios de referência), referência da 
 
 O desvio residual (cerca de 1,5 m) resulta de a ortofotografia ter sido retificada com o MDT, o que desloca os telhados até cerca de 2 m. As referências da edição e da fotogrametria dão resultados praticamente iguais (diferenças ≤ 0,006 no F1 por objeto).
 
-Cada fase tem a análise completa no README da sua pasta `Avaliacao/`:
+A tabela completa (todas as métricas e as diferenças entre fases) está em `4_Avaliacao_Figuras/comparacao_fases/comparacao_fases.txt`, gerada pelo `16_comparar_todas.py`. Cada fase tem a análise completa no README da sua pasta `Avaliacao/`:
 
 | Fase | Pasta | Conclusão |
 |---|---|---|
@@ -96,6 +96,8 @@ Cada fase tem a análise completa no README da sua pasta `Avaliacao/`:
 │   ├── 13_comparar_fases.py            tabela A × B × C (lê os CSV do 09)
 │   ├── 14_comparar_MDS.py              tabela A × B × D
 │   ├── 15_comparar_RGB_nDSM.py         tabela A × B × C × E
+│   ├── 16_comparar_todas.py            comparação de TODAS as fases a partir das pastas Avaliacao/ (sem arcpy)
+│   ├── comparacao_fases/               saídas do 16 (tabelas .txt/.csv e gráfico do F1 por objeto)
 │   └── figuras/                        figuras geradas pelo 10_figuras.py
 ├── 5_5bandas_MDS/                      fase D
 │   ├── comum_MDS.py                    configuração
@@ -128,7 +130,8 @@ Os scripts das fases C, D e E não copiam código. Carregam o 07, o 08 e o 09 or
 | 09 | `09_avaliar_modelos[_RGB\|_MDS\|_RGB_nDSM].py` | modelos, ortomosaico, `a_constr_Limpa.shp`, `zona_teste.shp` | `metricas_*.csv`, `tabela_comparativa.txt`, classificações, polígonos regularizados |
 | 10–12 | `10_figuras.py`, `11_figuras_2.py`, `12_figuras_sem_arcpy.py` | pastas de avaliação, logs de treino, vetores | figuras PNG |
 | 11 | `11_teste_ndsm_zero.py` | um modelo da fase B e a sua avaliação | comparação com o nDSM substituído por zeros |
-| 13–15 | `13_comparar_fases.py`, `14_comparar_MDS.py`, `15_comparar_RGB_nDSM.py` | `metricas_*.csv` das várias fases | `comparacao_fases_ABC`, `_ABD` e `_ABCE` (`.txt` e `.csv`) |
+| 13–15 | `13_comparar_fases.py`, `14_comparar_MDS.py`, `15_comparar_RGB_nDSM.py` | `metricas_*.csv` das várias fases (pastas do PC) | `comparacao_fases_ABC`, `_ABD` e `_ABCE` (`.txt` e `.csv`) |
+| 16 | `16_comparar_todas.py` | `metricas_*.csv` das 5 pastas `Avaliacao/` do repositório | `comparacao_fases/`: tabelas, diferenças entre fases e gráfico |
 
 ### Descrição dos passos
 
@@ -149,7 +152,7 @@ Os scripts das fases C, D e E não copiam código. Carregam o 07, o 08 e o 09 or
    - `10_figuras.py`: por arquitetura, melhores modelos e comparação fase A × fase B (mapas de erros: verde = correto, vermelho = falso positivo, azul = omitido);
    - `11_figuras_2.py` (com arcpy) e `12_figuras_sem_arcpy.py` (só matplotlib): figuras da tese (fluxo de trabalho, desvio dos telhados, nDSM, divisão treino/teste, chips, perda de validação, pós-processamento, critério de deteção, métricas, deteção por área, erros típicos). `python 11_figuras_2.py 4` refaz só a figura 4.
 7. **Teste do nDSM (11)** – classifica com a banda do nDSM a zeros para verificar se o modelo usa efetivamente a altura.
-8. **Comparação das fases (13, 14, 15)** – juntam os resultados de várias fases numa tabela, com as diferenças entre elas (efeito do NIR, do nDSM e do MDS).
+8. **Comparação das fases (13 a 16)** – o `16_comparar_todas.py` junta as 5 fases a partir das pastas `Avaliacao/` do repositório e não precisa do arcpy nem das pastas do PC: `python 16_comparar_todas.py` (ou `--referencia fotogrametria`). Produz o F1 por objeto modelo × fase, todas as métricas, as diferenças entre fases (efeito do nDSM com e sem NIR, do NIR com e sem nDSM, do MDS), o F1 por ortofoto, a deteção por classe de área, a classificação de todos os modelos e um gráfico de barras. Os 13, 14 e 15 fazem o mesmo para subconjuntos de fases, a partir das pastas de avaliação do PC.
 
 ### Ficheiros de cada pasta `Avaliacao/`
 

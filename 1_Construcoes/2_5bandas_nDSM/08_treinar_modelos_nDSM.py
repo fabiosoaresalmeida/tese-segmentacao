@@ -28,7 +28,7 @@ Funcionalidades:
       <modelo>\mensagens.txt  as mensagens completas da ferramenta
 
 Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro FECHADO):
-    python "D:\Users\Cap_Almeida\Projeto\Python\08_treinar_modelos_nDSM.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\08_treinar_modelos_nDSM.py"
 
 ANTES DE CORRER:
   - "CUDA - Sysmem Fallback Policy" = "Prefer No Sysmem Fallback" (Painel NVIDIA)

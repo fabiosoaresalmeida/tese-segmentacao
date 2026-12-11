@@ -27,7 +27,7 @@ Depois de exportar:
 Opcional: no fim, lança o script de treino (só no Python Command Prompt).
 
 Pode correr na janela Python do ArcGIS Pro ou no Python Command Prompt:
-    python "D:\Users\Cap_Almeida\Projeto\Python\07_exportar_chips.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\1_Construcoes\2_5bandas_nDSM\07_exportar_chips_nDSM.py"
 """
 
 import os

@@ -1,0 +1,5 @@
+﻿experiencia;modo_teste;estado;batch;inicio;fim;duracao_min;lr_min;lr_max;chip;pasta_modelo
+mtre_rede_viaria_ndsm_resnet50;True;concluido;8;2026-11-26T11:33:43;2026-11-26T12:28:02;54.3;0.0002928644564625237;0.0002928644564625237;512;D:\DL\Modelos\126_RViaria_nDSM\mtre_rede_viaria_ndsm_resnet50_b8_lrauto_teste_20261126_1133
+mtre_ferrovia_ndsm_resnet50;False;erro;8;2026-11-26T15:47:21;2026-11-26T16:03:46;16.4;0.00013043213867190053;0.00013043213867190053;512;D:\DL\Modelos\126_RViaria_nDSM\mtre_ferrovia_ndsm_resnet50_b8_lrauto_treino_20261126_1547
+mtre_rede_viaria_ndsm_resnet50;False;concluido;8;2026-11-26T13:39:37;2026-11-27T04:25:33;885.9;0.00027122725793320287;0.00027122725793320287;512;D:\DL\Modelos\126_RViaria_nDSM\mtre_rede_viaria_ndsm_resnet50_b8_lrauto_treino_20261126_1339
+mtre_ferrovia_ndsm_resnet50;False;concluido;8;2026-11-27T06:34:28;2026-11-27T07:20:14;45.8;0.00013043213867190053;0.00013043213867190053;512;D:\DL\Modelos\126_RViaria_nDSM\mtre_ferrovia_ndsm_resnet50_b8_lrauto_treino_20261127_0634

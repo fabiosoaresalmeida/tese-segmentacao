@@ -35,6 +35,7 @@ mesma de antes.
 ├── 2_5bandas_nDSM/                     R, G, B, NIR, nDSM
 │   ├── 42_Export_RViaria_ndsm.py, 43_Treino_RViaria_ndsm.py, README.md
 │   ├── 44_avaliar_nDSM.py              4 bandas vs nDSM -> 126_RViaria
+│   ├── 1_Resultados_Treino/            registos dos treinos
 │   └── 2_Avaliacao/                    corrida 20261127_111650
 ├── 3_3bandas_RGB/                      R, G, B
 │   ├── 42_Export_RViaria_rgb.py, 43_Treino_RViaria_rgb.py, README.md

@@ -1,8 +1,8 @@
 TODAS AS CLASSES: bandas de entrada - total das 3 ortos de teste, com TTA
-Data: 2026-12-11 15:09
+Data: 2026-12-11 15:10
 Avaliacoes usadas:
-  RGB+NIR   /home/claude/tese-segmentacao/4_TodasClasses/1_4bandas_NIR/2_Avaliacao
-  RGB       /home/claude/tese-segmentacao/4_TodasClasses/3_3bandas_RGB/2_Avaliacao
+  RGB+NIR   1_4bandas_NIR/2_Avaliacao
+  RGB       3_3bandas_RGB/2_Avaliacao
 Diferencas em pontos (positivo = a primeira variante e melhor):
   RGB - RGB+NIR: tirar o NIR
 

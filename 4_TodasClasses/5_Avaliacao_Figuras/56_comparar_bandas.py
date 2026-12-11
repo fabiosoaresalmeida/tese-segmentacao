@@ -101,7 +101,8 @@ def main():
 
     txt = ["TODAS AS CLASSES: bandas de entrada - total das 3 ortos de teste, com TTA",
            f"Data: {datetime.now():%Y-%m-%d %H:%M}", "Avaliacoes usadas:"]
-    txt += [f"  {v:<9} {origem[v]}" for v in vars_ok]
+    txt += [f"  {v:<9} {os.path.relpath(origem[v], TODAS) if origem[v].startswith(TODAS) else origem[v]}"
+            for v in vars_ok]
     txt += ["Diferencas em pontos (positivo = a primeira variante e melhor):"]
     txt += [f"  {a} - {b}: {o}" for a, b, o in difs]
 

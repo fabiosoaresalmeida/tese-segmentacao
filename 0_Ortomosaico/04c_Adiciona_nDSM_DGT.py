@@ -328,6 +328,7 @@ def main():
     print(f"Tipo de píxel: {b.pixelType} [{ok(b.pixelType == 'U8')}]")
     print(f"Sistema: {b.spatialReference.name} [{ok(params_sr(b.spatialReference) == params_sr(sr))}]")
     print(f"Grelha alinhada com o ortomosaico: [{ok(alinhada)}]")
+    ndsm_ok = False
     try:
         tmp = os.path.join(pasta, "tmp_banda_nDSM.tif")
         arcpy.sa.ExtractBand(saida, [b.bandCount]).save(tmp)
@@ -335,6 +336,10 @@ def main():
         banda = arcpy.Raster(tmp)
         print(f"Banda nDSM (banda {b.bandCount}): mín={banda.minimum}, máx={banda.maximum}, "
               f"média={banda.mean:.2f} (~{banda.mean * cap / 255:.1f} m; 126: 16,2 / 113: 26,5)")
+        ndsm_ok = bool(banda.maximum) and banda.maximum > 0
+        if not ndsm_ok:
+            print("  FALHA: a banda do nDSM está toda a 0 - o MDS/MDT não cobre a área "
+                  "ou a reprojeção falhou. Os intermédios ficam para análise.")
         del banda
         arcpy.management.Delete(tmp)
     except Exception as ex:
@@ -351,7 +356,7 @@ def main():
                 print(f"  {nome:<10} ({x}, {y}): NoData")
 
     if cfg["apagar_intermedios"]:
-        if b.bandCount == r_orto.bandCount + 1 and alinhada:
+        if b.bandCount == r_orto.bandCount + 1 and alinhada and ndsm_ok:
             print("\nA apagar os ficheiros intermédios...")
             for f in [ndsm_etrs, projetado, limitado, alinhado, nd8] + mosaicos:
                 if arcpy.Exists(f):

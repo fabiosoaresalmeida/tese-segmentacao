@@ -37,12 +37,15 @@ O 30 sem TTA está em `../_arquivo/30_sem_TTA/30_avaliar_ocupacao_3bandas_RGB.py
 
 | Treino | Modelo | Lote | Tempo | Exatidão de validação | Notas |
 |---|---|---|---|---|---|
-| 1.º (05/12/2026) | DeepLabV3 | 8 | — | 0,654 | parou na época 8 (melhor época: 2); guardado em `deeplabv3_r50_anterior_20261205` |
-| 1.º (a seguir à DeepLabV3) | SAMLoRA | 8 | — | 0,791 | fez as 50 épocas |
-| 2.º (10/12/2026) | DeepLabV3 | 8 | 1197,8 min (20,0 h) | 0,797 | novo treino pelo `REFAZER` |
-| 2.º (desde 11/12/2026 00:08) | U-Net | 8 | em curso | — | |
+| 1.º (05/12/2026 08:50) | DeepLabV3 | 8 | 222,8 min (3,7 h) | 0,654 | parou na época 8 (melhor época: 2); guardado em `deeplabv3_r50_anterior_20261205` |
+| 1.º (05/12/2026 12:32) | SAMLoRA | 8 | 1746,4 min (29,1 h) | 0,791 | fez as 50 épocas |
+| 2.º (10/12/2026 04:10) | DeepLabV3 | 8 | 1197,8 min (20,0 h) | 0,797 | novo treino pelo `REFAZER` |
+| 2.º | SAMLoRA | — | — | — | saltado (já treinado no 1.º) |
+| 2.º (11/12/2026 00:08) | U-Net | 8 | 2609,0 min (43,5 h) | 0,697 | |
 
-O relatório do 1.º treino não está nesta pasta; os valores vêm do log desse treino. Os ficheiros `treino_fase1_relatorio_20261210_0410.txt` e `treino_fase1_resumo_20261210_0410.csv` são do 2.º. O SAMLoRA aparece aí como "saltado (já existia)". O relatório ainda não tem o fim da U-Net.
+Tempo total: 32,8 h no 1.º treino e 63,5 h no 2.º. Cada treino tem um par de ficheiros com a data e hora de início no nome: `treino_fase1_relatorio_20261205_0849.txt` e `treino_fase1_resumo_20261205_0849.csv` para o 1.º, `..._20261210_0410` para o 2.º.
+
+Comparação com 4 bandas (R, G, B, NIR): a exatidão de validação é praticamente a mesma sem o NIR. Na DeepLabV3 é 0,797 contra 0,791, no SAMLoRA 0,791 contra 0,764 (este treinado com o sem representação como 0) e na U-Net 0,697 contra 0,707. A comparação que conta é a do teste (30 TTA e 33).
 
 ## Novo treino da DeepLabV3
 

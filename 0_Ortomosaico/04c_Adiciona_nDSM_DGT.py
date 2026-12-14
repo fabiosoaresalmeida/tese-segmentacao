@@ -1,0 +1,243 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+r"""
+04c_Adiciona_nDSM_DGT.py
+
+Calcula o nDSM (MDS - MDT, LiDAR DGT 2025, 50 cm) para a área do ortomosaico de
+uma folha M888 e acrescenta-o como ÚLTIMA banda do ortomosaico (01_Cria_ortomosaico.py).
+Serve para qualquer folha e qualquer número de bandas do ortomosaico:
+  - ortomosaico RGBI (4 bandas) -> R, G, B, NIR, nDSM  (como a fase C da 126)
+  - ortomosaico RGB  (3 bandas) -> R, G, B, nDSM       (como a fase E da 126)
+
+Segue a MESMA codificação usada na folha 126 (126_nDSM_5bandas_v2.tif / 126_RGB_nDSM.tif), para os
+modelos da fase nDSM poderem ser aplicados sem diferenças de escala:
+  - nDSM em metros limitado a [0, 40] m;
+  - reamostragem bilinear para a grelha exata do ortomosaico (0,5 m);
+  - ND = round(nDSM / 40 x 255), 8 bits sem sinal;
+  - NoData tratado como na 126 (CopyRaster com nodata_value="").
+
+Entradas da DGT (tal como saem do descarregamento):
+  OUTPUT_FOLDER\MDS-50cm.vrt  + pasta MDS-50cm\ com os tifs (em ETRS89/PT-TM06)
+  OUTPUT_FOLDER\MDT-50cm.vrt  + pasta MDT-50cm\ com os tifs
+O MDS e o MDT passam das margens do ortomosaico: o script só usa a área do
+ortomosaico (+ margem), não processa os 374 tifs inteiros.
+Se o ArcGIS não conseguir ler o .vrt, usa os tifs da pasta que tocam na área.
+
+Passos:
+  1. Área de trabalho = extensão do ortomosaico, passada para ETRS89, + margem.
+  2. nDSM = MDS - MDT nessa área (em ETRS89, float, metros).
+  3. Reprojeção para o sistema do ortomosaico (WGS84 Militares IGeoE) com a
+     transformação ETRS_1989_To_WGS_1984 (equivalente à usada na 126).
+  4. Limite [0, 40] m, realinhamento bilinear à grelha do ortomosaico, 0-255.
+  5. Bandas do ortomosaico + nDSM -> ficheiro final (3+1 ou 4+1 bandas).
+  6. Verificação.
+
+Configuração: alterar apenas o bloco CONFIG abaixo.
+Correr com o Python do ArcGIS Pro:  python 04c_Adiciona_nDSM_DGT.py
+"""
+import glob
+import os
+
+import arcpy
+from arcpy.sa import Raster, Int, Con
+
+# ======================================================================
+#  CONFIGURAÇÃO — alterar só aqui (use r"..." nos caminhos)
+# ======================================================================
+CONFIG = {
+    # ortomosaico criado pelo 01_Cria_ortomosaico.py (3 bandas RGB ou 4 bandas RGBI)
+    "orto": r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\235.tif",
+
+    # pasta de descarregamento da DGT (com MDS-50cm.vrt, MDT-50cm.vrt e as pastas)
+    "pasta_dgt": r"D:\Users\Cap_Almeida\Projeto\235\DGT2025\OUTPUT_FOLDER",
+    "mds": "MDS-50cm",      # nome do .vrt / da pasta do MDS
+    "mdt": "MDT-50cm",      # nome do .vrt / da pasta do MDT
+
+    # sistema dos dados da DGT (ETRS89 / PT-TM06 = EPSG 3763)
+    "epsg_dgt": 3763,
+    # transformação ETRS89 -> WGS84 Militares IGeoE (dá a mesma posição que a usada na 126)
+    "transformacao": "ETRS_1989_To_WGS_1984",
+
+    # margem (m) à volta do ortomosaico ao recortar o MDS/MDT (evita bordos sem dados)
+    "margem": 100.0,
+
+    # pasta de trabalho para os ficheiros intermédios e o resultado final
+    "pasta_saida": r"D:\Users\Cap_Almeida\Projeto\235\nDSM",
+    "nome_saida": "235_RGB_nDSM.tif",
+
+    # limite de altura (m) — tem de ser igual ao da 126 (40 m)
+    "cap_altura": 40.0,
+
+    # pontos de amostra para a verificação final (X, Y no sistema do ortomosaico)
+    "pontos_verificacao": {
+        # "telhado": (224300.0, 465300.0),
+        # "estrada": (...),
+        # "campo":   (...),
+    },
+
+    "substituir": True,
+}
+
+
+def params_sr(sr):
+    """Parâmetros que definem o sistema de referência (ignora o nome)."""
+    return (sr.GCS.datumName if sr.GCS else None, sr.projectionName,
+            round(sr.centralMeridian, 6), round(sr.latitudeOfOrigin, 6),
+            round(sr.falseEasting, 3), round(sr.falseNorthing, 3),
+            round(sr.scaleFactor, 8), sr.linearUnitName)
+
+
+def area_em_etrs(orto, sr_dgt, transformacao, margem):
+    """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
+    e = arcpy.Describe(orto).extent
+    sr_orto = arcpy.Describe(orto).spatialReference
+    poly = arcpy.Polygon(arcpy.Array([arcpy.Point(e.XMin, e.YMin), arcpy.Point(e.XMin, e.YMax),
+                                      arcpy.Point(e.XMax, e.YMax), arcpy.Point(e.XMax, e.YMin)]),
+                         sr_orto)
+    p = poly.projectAs(sr_dgt, transformacao).extent
+    return arcpy.Extent(p.XMin - margem, p.YMin - margem, p.XMax + margem, p.YMax + margem)
+
+
+def fonte_dgt(pasta_dgt, nome, area, sr_dgt, pasta_saida):
+    """Devolve um raster legível do MDS/MDT: o .vrt, ou um mosaico dos tifs que tocam na área."""
+    vrt = os.path.join(pasta_dgt, nome + ".vrt")
+    if arcpy.Exists(vrt):
+        try:
+            r = arcpy.Raster(vrt)
+            _ = r.meanCellWidth
+            print(f"  {nome}: a usar {vrt}")
+            return vrt
+        except Exception as ex:
+            print(f"  {nome}: o ArcGIS não leu o .vrt ({ex}) -> a usar os tifs da pasta")
+
+    tifs = glob.glob(os.path.join(pasta_dgt, nome, "*.tif"))
+    if not tifs:
+        raise SystemExit(f"Não há tifs em {os.path.join(pasta_dgt, nome)}")
+    usados = []
+    for t in tifs:
+        e = arcpy.Describe(t).extent
+        if not (e.XMax < area.XMin or e.XMin > area.XMax or e.YMax < area.YMin or e.YMin > area.YMax):
+            usados.append(t)
+    if not usados:
+        raise SystemExit(f"Nenhum tif de {nome} toca na área do ortomosaico - confirme o sistema.")
+    print(f"  {nome}: a juntar {len(usados)} de {len(tifs)} tifs...")
+    nome_mosaico = f"{nome.replace('-', '_')}_area.tif"
+    with arcpy.EnvManager(extent=area):
+        arcpy.management.MosaicToNewRaster(usados, pasta_saida, nome_mosaico, sr_dgt,
+                                           "32_BIT_FLOAT", None, 1, "FIRST")
+    return os.path.join(pasta_saida, nome_mosaico)
+
+
+def main():
+    cfg = CONFIG
+    orto = cfg["orto"]
+    cap = float(cfg["cap_altura"])
+    pasta = cfg["pasta_saida"]
+
+    if not arcpy.Exists(orto):
+        raise SystemExit(f"O ortomosaico não existe: {orto}")
+
+    arcpy.CheckOutExtension("Spatial")
+    arcpy.env.overwriteOutput = bool(cfg["substituir"])
+    arcpy.env.parallelProcessingFactor = "100%"
+    os.makedirs(pasta, exist_ok=True)
+
+    r_orto = arcpy.Raster(orto)
+    if r_orto.pixelType != "U8":
+        raise SystemExit(f"O ortomosaico não é de 8 bits ({r_orto.pixelType}); "
+                         "a 126 era 8 bits - confirme antes de continuar.")
+    sr = r_orto.spatialReference
+    sr_dgt = arcpy.SpatialReference(cfg["epsg_dgt"])
+    transf = cfg["transformacao"]
+    print(f"Ortomosaico: {orto}")
+    print(f"  {r_orto.bandCount} bandas, {r_orto.pixelType}, célula {r_orto.meanCellWidth} m, "
+          f"sistema {sr.name}\n")
+
+    # 1. área de trabalho em ETRS89
+    area = area_em_etrs(orto, sr_dgt, transf, cfg["margem"])
+    print(f"Área de trabalho (ETRS89): {area.XMin:.0f} {area.YMin:.0f} {area.XMax:.0f} {area.YMax:.0f}")
+
+    mds = fonte_dgt(cfg["pasta_dgt"], cfg["mds"], area, sr_dgt, pasta)
+    mdt = fonte_dgt(cfg["pasta_dgt"], cfg["mdt"], area, sr_dgt, pasta)
+    for nome, f in (("MDS", mds), ("MDT", mdt)):
+        s = arcpy.Describe(f).spatialReference
+        if params_sr(s) != params_sr(sr_dgt):
+            raise SystemExit(f"O {nome} não está em ETRS89/PT-TM06 ({s.name}); ajuste 'epsg_dgt'.")
+
+    ndsm_etrs = os.path.join(pasta, "nDSM_m_ETRS89.tif")
+    projetado = os.path.join(pasta, "nDSM_m_projetado.tif")
+    limitado = os.path.join(pasta, "nDSM_m_limitado.tif")
+    alinhado = os.path.join(pasta, "nDSM_m_alinhado.tif")
+    nd8 = os.path.join(pasta, "nDSM_8bits.tif")
+    saida = os.path.join(pasta, cfg["nome_saida"])
+
+    # 2. nDSM = MDS - MDT, só na área do ortomosaico (grelha da DGT)
+    print("\nA calcular nDSM = MDS - MDT na área do ortomosaico...")
+    with arcpy.EnvManager(extent=area, snapRaster=mdt, cellSize=mdt, outputCoordinateSystem=sr_dgt):
+        (Raster(mds) - Raster(mdt)).save(ndsm_etrs)
+
+    # 3. reprojeção para o sistema do ortomosaico
+    print(f"A reprojetar para {sr.name} ({transf})...")
+    with arcpy.EnvManager(snapRaster=orto):
+        arcpy.management.ProjectRaster(ndsm_etrs, projetado, sr, "BILINEAR",
+                                       r_orto.meanCellWidth, transf)
+
+    # 4. limite [0, cap], grelha do ortomosaico, 0-255 (igual à 126)
+    print(f"A limitar a [0, {cap:g}] m...")
+    r0 = Raster(projetado)
+    Con(r0 > cap, cap, Con(r0 < 0, 0, r0)).save(limitado)
+
+    with arcpy.EnvManager(snapRaster=orto, extent=orto, cellSize=orto, outputCoordinateSystem=sr):
+        print("A realinhar à grelha do ortomosaico (bilinear)...")
+        celula = f"{r_orto.meanCellWidth} {r_orto.meanCellHeight}"
+        arcpy.management.Resample(limitado, alinhado, celula, "BILINEAR")
+
+        print("A converter para 0-255...")
+        r = Raster(alinhado)
+        nd = Int(Con(r > cap, cap, Con(r < 0, 0, r)) / cap * 255 + 0.5)
+        arcpy.management.CopyRaster(nd, nd8, pixel_type="8_BIT_UNSIGNED",
+                                    nodata_value="", scale_pixel_value="NONE")
+
+        # 5. bandas do ortomosaico + nDSM
+        print("A juntar as bandas do ortomosaico com o nDSM...")
+        arcpy.management.CompositeBands([orto, nd8], saida)
+
+    # 6. verificação
+    b = arcpy.Raster(saida)
+    e, eo = b.extent, r_orto.extent
+    ok = lambda c: "OK" if c else "FALHA"
+    alinhada = (abs(e.XMin - eo.XMin) < 1e-6 and abs(e.YMax - eo.YMax) < 1e-6 and
+                b.width == r_orto.width and b.height == r_orto.height)
+    print("\n" + "=" * 60 + "\nVERIFICAÇÃO\n" + "=" * 60)
+    print(f"Saída: {saida}")
+    print(f"Grelha: {e.XMin:.1f} {e.YMin:.1f} {e.XMax:.1f} {e.YMax:.1f}, "
+          f"{b.width} x {b.height} px, célula {b.meanCellWidth} m")
+    print(f"Bandas: {b.bandCount} (esperado {r_orto.bandCount + 1}) "
+          f"[{ok(b.bandCount == r_orto.bandCount + 1)}]")
+    print(f"Tipo de píxel: {b.pixelType} [{ok(b.pixelType == 'U8')}]")
+    print(f"Sistema: {b.spatialReference.name} [{ok(params_sr(b.spatialReference) == params_sr(sr))}]")
+    print(f"Grelha alinhada com o ortomosaico: [{ok(alinhada)}]")
+    try:
+        arcpy.management.CalculateStatistics(saida)
+        nome_banda = arcpy.Describe(saida).children[-1].name   # última banda = nDSM
+        banda = arcpy.Raster(os.path.join(saida, nome_banda))
+        print(f"Banda nDSM ({nome_banda}): NoData={banda.noDataValue}, mín={banda.minimum}, "
+              f"máx={banda.maximum} (compare com a banda 5 da 126)")
+    except Exception as ex:
+        print(f"(não foi possível ler as estatísticas da banda nDSM: {ex})")
+
+    pontos = cfg["pontos_verificacao"]
+    if pontos:
+        print(f"\nAmostra (banda {b.bandCount} = nDSM):")
+        for nome, (x, y) in pontos.items():
+            v = arcpy.management.GetCellValue(saida, f"{x} {y}", str(b.bandCount)).getOutput(0)
+            if v not in ("NoData", ""):
+                print(f"  {nome:<10} ({x}, {y}): DN={v} -> {float(v) * cap / 255:.2f} m")
+            else:
+                print(f"  {nome:<10} ({x}, {y}): NoData")
+
+    print(f"\nConcluído: {saida}")
+
+
+if __name__ == "__main__":
+    main()

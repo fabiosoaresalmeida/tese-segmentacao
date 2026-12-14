@@ -28,8 +28,10 @@ Passos:
      (e não um canal alfa ou uma banda repetida), numa amostra de janelas.
   1. Área de trabalho = extensão do ortomosaico, passada para ETRS89, + margem.
   2. nDSM = MDS - MDT nessa área (em ETRS89, float, metros).
-  3. Reprojeção para o sistema do ortomosaico (WGS84 Militares IGeoE) com a
-     transformação ETRS_1989_To_WGS_1984 (equivalente à usada na 126).
+  3. Reprojeção para o sistema do ortomosaico, seja ele qual for (ex.: WGS84
+     Militares IGeoE nas folhas 126/113, Datum Lisboa / Portuguese National Grid
+     na 235). A transformação é a do CONFIG se servir para esse par de sistemas;
+     senão, a primeira da lista que o ArcGIS propõe (a de defeito).
   4. Limite [0, 40] m, realinhamento bilinear à grelha do ortomosaico, 0-255.
   5. Bandas do ortomosaico + nDSM -> ficheiro final (3+1 ou 4+1 bandas).
   6. Verificação.
@@ -61,7 +63,11 @@ CONFIG = {
 
     # sistema dos dados da DGT (ETRS89 / PT-TM06 = EPSG 3763)
     "epsg_dgt": 3763,
-    # transformação ETRS89 -> WGS84 Militares IGeoE (dá a mesma posição que a usada na 126)
+    # transformação ETRS89 -> sistema do ortomosaico.
+    # "ETRS_1989_To_WGS_1984" é a usada nas folhas em WGS84 Militares IGeoE (126, 113).
+    # Se não servir para o sistema do ortomosaico (ex.: Datum Lisboa), o script usa
+    # a primeira da lista do ArcGIS e imprime a lista; para forçar outra (ex.: uma
+    # NTv2), escreva aqui o nome exato. None = usar sempre a primeira da lista.
     "transformacao": "ETRS_1989_To_WGS_1984",
 
     # margem (m) à volta do ortomosaico ao recortar o MDS/MDT (evita bordos sem dados)
@@ -156,6 +162,28 @@ def verificar_banda4(orto, r_orto, n_janelas):
     print()
 
 
+def escolher_transformacao(sr_dgt, sr_orto, pedida):
+    """Transformação ETRS89 -> sistema do ortomosaico: a pedida, se for válida para
+    este par de sistemas; senão a primeira da lista do ArcGIS."""
+    if sr_dgt.GCS.datumName == sr_orto.GCS.datumName:
+        print("Mesmo datum (ETRS89) -> sem transformação.")
+        return ""
+    lista = list(arcpy.ListTransformations(sr_dgt, sr_orto))
+    print(f"Transformações ETRS89 -> {sr_orto.GCS.datumName} disponíveis:")
+    for i, t in enumerate(lista[:15]):
+        print(f"  {i}: {t}")
+    if len(lista) > 15:
+        print(f"  ... (+{len(lista) - 15})")
+    if pedida and pedida in lista:
+        escolhida = pedida
+    else:
+        if pedida:
+            print(f"  '{pedida}' não serve para este sistema -> a usar a primeira da lista.")
+        escolhida = lista[0] if lista else ""
+    print(f"Transformação usada: {escolhida or '(nenhuma)'}\n")
+    return escolhida
+
+
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
     """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
     e = arcpy.Describe(orto).extent
@@ -163,7 +191,7 @@ def area_em_etrs(orto, sr_dgt, transformacao, margem):
     poly = arcpy.Polygon(arcpy.Array([arcpy.Point(e.XMin, e.YMin), arcpy.Point(e.XMin, e.YMax),
                                       arcpy.Point(e.XMax, e.YMax), arcpy.Point(e.XMax, e.YMin)]),
                          sr_orto)
-    p = poly.projectAs(sr_dgt, transformacao).extent
+    p = (poly.projectAs(sr_dgt, transformacao) if transformacao else poly.projectAs(sr_dgt)).extent
     return arcpy.Extent(p.XMin - margem, p.YMin - margem, p.XMax + margem, p.YMax + margem)
 
 
@@ -217,7 +245,6 @@ def main():
                          "a 126 era 8 bits - confirme antes de continuar.")
     sr = r_orto.spatialReference
     sr_dgt = arcpy.SpatialReference(cfg["epsg_dgt"])
-    transf = cfg["transformacao"]
     print(f"Ortomosaico: {orto}")
     print(f"  {r_orto.bandCount} bandas, {r_orto.pixelType}, célula {r_orto.meanCellWidth} m, "
           f"sistema {sr.name}\n")
@@ -228,7 +255,8 @@ def main():
     elif r_orto.bandCount not in (3, 4):
         raise SystemExit(f"Ortomosaico com {r_orto.bandCount} bandas: esperava 3 (RGB) ou 4 (RGBI).")
 
-    # 1. área de trabalho em ETRS89
+    # 1. transformação e área de trabalho em ETRS89
+    transf = escolher_transformacao(sr_dgt, sr, cfg["transformacao"])
     area = area_em_etrs(orto, sr_dgt, transf, cfg["margem"])
     print(f"Área de trabalho (ETRS89): {area.XMin:.0f} {area.YMin:.0f} {area.XMax:.0f} {area.YMax:.0f}")
 
@@ -260,7 +288,7 @@ def main():
         (Raster(mds) - Raster(mdt)).save(ndsm_etrs)
 
     # 3. reprojeção para o sistema do ortomosaico
-    print(f"A reprojetar para {sr.name} ({transf})...")
+    print(f"A reprojetar para {sr.name} ({transf or 'sem transformação'})...")
     with arcpy.EnvManager(snapRaster=orto):
         arcpy.management.ProjectRaster(ndsm_etrs, projetado, sr, "BILINEAR",
                                        r_orto.meanCellWidth, transf)

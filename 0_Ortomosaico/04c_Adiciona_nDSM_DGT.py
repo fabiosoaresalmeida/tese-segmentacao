@@ -196,6 +196,52 @@ def resumo(f, rotulo):
         print(f"    [{rotulo}] sem estatísticas ({ex})")
 
 
+def tem_valores(f):
+    """True se o raster tiver pelo menos um píxel com valor."""
+    try:
+        arcpy.management.CalculateStatistics(f)
+        return arcpy.Raster(f).maximum is not None
+    except Exception:
+        return False
+
+
+def reprojetar_por_pontos(origem, saida, sr_origem, sr_destino, transf, celula, pasta, n=11):
+    """Reprojeta com Warp (polinómio de 2.ª ordem), usando uma grelha n x n de pontos de
+    controlo transformados com projectAs (a mesma transformação). Numa folha de
+    16 x 10 km o polinómio reproduz a transformação ao centímetro; o erro é impresso."""
+    e = arcpy.Describe(origem).extent
+    src, dst = [], []
+    for i in range(n):
+        for j in range(n):
+            x = e.XMin + (e.XMax - e.XMin) * i / (n - 1)
+            y = e.YMin + (e.YMax - e.YMin) * j / (n - 1)
+            g = arcpy.PointGeometry(arcpy.Point(x, y), sr_origem)
+            q = (g.projectAs(sr_destino, transf) if transf else g.projectAs(sr_destino)).firstPoint
+            src.append((x, y))
+            dst.append((q.X, q.Y))
+
+    # erro do polinómio de 2.ª ordem nos próprios pontos (para reportar)
+    a = np.array(src, dtype=np.float64)
+    b = np.array(dst, dtype=np.float64)
+    xm, ym = a[:, 0].mean(), a[:, 1].mean()
+    u, v = a[:, 0] - xm, a[:, 1] - ym
+    A = np.column_stack([np.ones_like(u), u, v, u * u, u * v, v * v])
+    coef, *_ = np.linalg.lstsq(A, b, rcond=None)
+    res = np.hypot(*(A @ coef - b).T)
+    print(f"    {n * n} pontos de controlo; erro do polinómio: médio {res.mean() * 100:.2f} cm, "
+          f"máximo {res.max() * 100:.2f} cm")
+
+    pts_src = ";".join(f"'{x} {y}'" for x, y in src)
+    pts_dst = ";".join(f"'{x} {y}'" for x, y in dst)
+    tmp = os.path.join(pasta, "nDSM_m_warp.tif")
+    with arcpy.EnvManager(cellSize=celula, outputCoordinateSystem=None, snapRaster=None, extent=None):
+        arcpy.management.Warp(origem, pts_src, pts_dst, tmp, "POLYORDER2", "BILINEAR")
+    arcpy.management.DefineProjection(tmp, sr_destino)
+    if arcpy.Exists(saida):
+        arcpy.management.Delete(saida)
+    arcpy.management.Rename(tmp, saida)
+
+
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
     """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
     e = arcpy.Describe(orto).extent
@@ -306,6 +352,15 @@ def main():
         arcpy.management.ProjectRaster(ndsm_etrs, projetado, sr, "BILINEAR",
                                        r_orto.meanCellWidth, transf)
     resumo(projetado, "reprojetado")
+    if not tem_valores(projetado):
+        # O Project Raster pode devolver um raster vazio com transformações compostas
+        # (ex.: Datum Lisboa com meridiano de Lisboa). Alternativa: Warp com pontos
+        # de controlo calculados com a mesma transformação (projectAs funciona).
+        print("  O Project Raster devolveu um raster vazio -> a reprojetar por pontos de controlo (Warp)...")
+        reprojetar_por_pontos(ndsm_etrs, projetado, sr_dgt, sr, transf, r_orto.meanCellWidth, pasta)
+        resumo(projetado, "reprojetado (Warp)")
+        if not tem_valores(projetado):
+            raise SystemExit("A reprojeção continua vazia - os intermédios ficam para análise.")
 
     # 4. limite [0, cap], grelha do ortomosaico, 0-255 (igual à 126)
     print(f"A limitar a [0, {cap:g}] m...")

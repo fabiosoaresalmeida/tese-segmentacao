@@ -329,11 +329,14 @@ def main():
     print(f"Sistema: {b.spatialReference.name} [{ok(params_sr(b.spatialReference) == params_sr(sr))}]")
     print(f"Grelha alinhada com o ortomosaico: [{ok(alinhada)}]")
     try:
-        arcpy.management.CalculateStatistics(saida)
-        nome_banda = arcpy.Describe(saida).children[-1].name   # última banda = nDSM
-        banda = arcpy.Raster(os.path.join(saida, nome_banda))
-        print(f"Banda nDSM ({nome_banda}): NoData={banda.noDataValue}, mín={banda.minimum}, "
-              f"máx={banda.maximum} (compare com a banda nDSM da 126)")
+        tmp = os.path.join(pasta, "tmp_banda_nDSM.tif")
+        arcpy.sa.ExtractBand(saida, [b.bandCount]).save(tmp)
+        arcpy.management.CalculateStatistics(tmp)
+        banda = arcpy.Raster(tmp)
+        print(f"Banda nDSM (banda {b.bandCount}): mín={banda.minimum}, máx={banda.maximum}, "
+              f"média={banda.mean:.2f} (~{banda.mean * cap / 255:.1f} m; 126: 16,2 / 113: 26,5)")
+        del banda
+        arcpy.management.Delete(tmp)
     except Exception as ex:
         print(f"(não foi possível ler as estatísticas da banda nDSM: {ex})")
 

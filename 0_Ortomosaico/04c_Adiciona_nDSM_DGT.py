@@ -28,8 +28,10 @@ Passos:
      (e não um canal alfa ou uma banda repetida), numa amostra de janelas.
   1. Área de trabalho = extensão do ortomosaico, passada para ETRS89, + margem.
   2. nDSM = MDS - MDT nessa área (em ETRS89, float, metros).
-  3. Reprojeção para o sistema do ortomosaico (WGS84 Militares IGeoE) com a
-     transformação ETRS_1989_To_WGS_1984 (equivalente à usada na 126).
+  3. Reprojeção para o sistema do ortomosaico, seja ele qual for (ex.: WGS84
+     Militares IGeoE nas folhas 126/113, Datum Lisboa / Portuguese National Grid
+     na 235). A transformação é a do CONFIG se servir para esse par de sistemas;
+     senão, a primeira da lista que o ArcGIS propõe (a de defeito).
   4. Limite [0, 40] m, realinhamento bilinear à grelha do ortomosaico, 0-255.
   5. Bandas do ortomosaico + nDSM -> ficheiro final (3+1 ou 4+1 bandas).
   6. Verificação.
@@ -61,7 +63,11 @@ CONFIG = {
 
     # sistema dos dados da DGT (ETRS89 / PT-TM06 = EPSG 3763)
     "epsg_dgt": 3763,
-    # transformação ETRS89 -> WGS84 Militares IGeoE (dá a mesma posição que a usada na 126)
+    # transformação ETRS89 -> sistema do ortomosaico.
+    # "ETRS_1989_To_WGS_1984" é a usada nas folhas em WGS84 Militares IGeoE (126, 113).
+    # Se não servir para o sistema do ortomosaico (ex.: Datum Lisboa), o script usa
+    # a primeira da lista do ArcGIS e imprime a lista; para forçar outra (ex.: uma
+    # NTv2), escreva aqui o nome exato. None = usar sempre a primeira da lista.
     "transformacao": "ETRS_1989_To_WGS_1984",
 
     # margem (m) à volta do ortomosaico ao recortar o MDS/MDT (evita bordos sem dados)
@@ -156,6 +162,86 @@ def verificar_banda4(orto, r_orto, n_janelas):
     print()
 
 
+def escolher_transformacao(sr_dgt, sr_orto, pedida):
+    """Transformação ETRS89 -> sistema do ortomosaico: a pedida, se for válida para
+    este par de sistemas; senão a primeira da lista do ArcGIS."""
+    if sr_dgt.GCS.datumName == sr_orto.GCS.datumName:
+        print("Mesmo datum (ETRS89) -> sem transformação.")
+        return ""
+    lista = list(arcpy.ListTransformations(sr_dgt, sr_orto))
+    print(f"Transformações ETRS89 -> {sr_orto.GCS.datumName} disponíveis:")
+    for i, t in enumerate(lista[:15]):
+        print(f"  {i}: {t}")
+    if len(lista) > 15:
+        print(f"  ... (+{len(lista) - 15})")
+    if pedida and pedida in lista:
+        escolhida = pedida
+    else:
+        if pedida:
+            print(f"  '{pedida}' não serve para este sistema -> a usar a primeira da lista.")
+        escolhida = lista[0] if lista else ""
+    print(f"Transformação usada: {escolhida or '(nenhuma)'}\n")
+    return escolhida
+
+
+def resumo(f, rotulo):
+    """Imprime a extensão e o mínimo/máximo de um raster intermédio (diagnóstico)."""
+    try:
+        arcpy.management.CalculateStatistics(f)
+        r = arcpy.Raster(f)
+        e = r.extent
+        print(f"    [{rotulo}] X {e.XMin:.0f}-{e.XMax:.0f} | Y {e.YMin:.0f}-{e.YMax:.0f} | "
+              f"mín {r.minimum} | máx {r.maximum} | {r.width}x{r.height} px")
+    except Exception as ex:
+        print(f"    [{rotulo}] sem estatísticas ({ex})")
+
+
+def tem_valores(f):
+    """True se o raster tiver pelo menos um píxel com valor."""
+    try:
+        arcpy.management.CalculateStatistics(f)
+        return arcpy.Raster(f).maximum is not None
+    except Exception:
+        return False
+
+
+def reprojetar_por_pontos(origem, saida, sr_origem, sr_destino, transf, celula, pasta, n=11):
+    """Reprojeta com Warp (polinómio de 2.ª ordem), usando uma grelha n x n de pontos de
+    controlo transformados com projectAs (a mesma transformação). Numa folha de
+    16 x 10 km o polinómio reproduz a transformação ao centímetro; o erro é impresso."""
+    e = arcpy.Describe(origem).extent
+    src, dst = [], []
+    for i in range(n):
+        for j in range(n):
+            x = e.XMin + (e.XMax - e.XMin) * i / (n - 1)
+            y = e.YMin + (e.YMax - e.YMin) * j / (n - 1)
+            g = arcpy.PointGeometry(arcpy.Point(x, y), sr_origem)
+            q = (g.projectAs(sr_destino, transf) if transf else g.projectAs(sr_destino)).firstPoint
+            src.append((x, y))
+            dst.append((q.X, q.Y))
+
+    # erro do polinómio de 2.ª ordem nos próprios pontos (para reportar)
+    a = np.array(src, dtype=np.float64)
+    b = np.array(dst, dtype=np.float64)
+    xm, ym = a[:, 0].mean(), a[:, 1].mean()
+    u, v = a[:, 0] - xm, a[:, 1] - ym
+    A = np.column_stack([np.ones_like(u), u, v, u * u, u * v, v * v])
+    coef, *_ = np.linalg.lstsq(A, b, rcond=None)
+    res = np.hypot(*(A @ coef - b).T)
+    print(f"    {n * n} pontos de controlo; erro do polinómio: médio {res.mean() * 100:.2f} cm, "
+          f"máximo {res.max() * 100:.2f} cm")
+
+    pts_src = ";".join(f"'{x} {y}'" for x, y in src)
+    pts_dst = ";".join(f"'{x} {y}'" for x, y in dst)
+    tmp = os.path.join(pasta, "nDSM_m_warp.tif")
+    with arcpy.EnvManager(cellSize=celula, outputCoordinateSystem=None, snapRaster=None, extent=None):
+        arcpy.management.Warp(origem, pts_src, pts_dst, tmp, "POLYORDER2", "BILINEAR")
+    arcpy.management.DefineProjection(tmp, sr_destino)
+    if arcpy.Exists(saida):
+        arcpy.management.Delete(saida)
+    arcpy.management.Rename(tmp, saida)
+
+
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
     """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
     e = arcpy.Describe(orto).extent
@@ -163,7 +249,7 @@ def area_em_etrs(orto, sr_dgt, transformacao, margem):
     poly = arcpy.Polygon(arcpy.Array([arcpy.Point(e.XMin, e.YMin), arcpy.Point(e.XMin, e.YMax),
                                       arcpy.Point(e.XMax, e.YMax), arcpy.Point(e.XMax, e.YMin)]),
                          sr_orto)
-    p = poly.projectAs(sr_dgt, transformacao).extent
+    p = (poly.projectAs(sr_dgt, transformacao) if transformacao else poly.projectAs(sr_dgt)).extent
     return arcpy.Extent(p.XMin - margem, p.YMin - margem, p.XMax + margem, p.YMax + margem)
 
 
@@ -217,7 +303,6 @@ def main():
                          "a 126 era 8 bits - confirme antes de continuar.")
     sr = r_orto.spatialReference
     sr_dgt = arcpy.SpatialReference(cfg["epsg_dgt"])
-    transf = cfg["transformacao"]
     print(f"Ortomosaico: {orto}")
     print(f"  {r_orto.bandCount} bandas, {r_orto.pixelType}, célula {r_orto.meanCellWidth} m, "
           f"sistema {sr.name}\n")
@@ -228,7 +313,8 @@ def main():
     elif r_orto.bandCount not in (3, 4):
         raise SystemExit(f"Ortomosaico com {r_orto.bandCount} bandas: esperava 3 (RGB) ou 4 (RGBI).")
 
-    # 1. área de trabalho em ETRS89
+    # 1. transformação e área de trabalho em ETRS89
+    transf = escolher_transformacao(sr_dgt, sr, cfg["transformacao"])
     area = area_em_etrs(orto, sr_dgt, transf, cfg["margem"])
     print(f"Área de trabalho (ETRS89): {area.XMin:.0f} {area.YMin:.0f} {area.XMax:.0f} {area.YMax:.0f}")
 
@@ -258,28 +344,42 @@ def main():
     print("\nA calcular nDSM = MDS - MDT na área do ortomosaico...")
     with arcpy.EnvManager(extent=area, snapRaster=mdt, cellSize=mdt, outputCoordinateSystem=sr_dgt):
         (Raster(mds) - Raster(mdt)).save(ndsm_etrs)
+    resumo(ndsm_etrs, "nDSM ETRS89")
 
     # 3. reprojeção para o sistema do ortomosaico
-    print(f"A reprojetar para {sr.name} ({transf})...")
+    print(f"A reprojetar para {sr.name} ({transf or 'sem transformação'})...")
     with arcpy.EnvManager(snapRaster=orto):
         arcpy.management.ProjectRaster(ndsm_etrs, projetado, sr, "BILINEAR",
                                        r_orto.meanCellWidth, transf)
+    resumo(projetado, "reprojetado")
+    if not tem_valores(projetado):
+        # O Project Raster pode devolver um raster vazio com transformações compostas
+        # (ex.: Datum Lisboa com meridiano de Lisboa). Alternativa: Warp com pontos
+        # de controlo calculados com a mesma transformação (projectAs funciona).
+        print("  O Project Raster devolveu um raster vazio -> a reprojetar por pontos de controlo (Warp)...")
+        reprojetar_por_pontos(ndsm_etrs, projetado, sr_dgt, sr, transf, r_orto.meanCellWidth, pasta)
+        resumo(projetado, "reprojetado (Warp)")
+        if not tem_valores(projetado):
+            raise SystemExit("A reprojeção continua vazia - os intermédios ficam para análise.")
 
     # 4. limite [0, cap], grelha do ortomosaico, 0-255 (igual à 126)
     print(f"A limitar a [0, {cap:g}] m...")
     r0 = Raster(projetado)
     Con(r0 > cap, cap, Con(r0 < 0, 0, r0)).save(limitado)
+    resumo(limitado, "limitado")
 
     with arcpy.EnvManager(snapRaster=orto, extent=orto, cellSize=orto, outputCoordinateSystem=sr):
         print("A realinhar à grelha do ortomosaico (bilinear)...")
         celula = f"{r_orto.meanCellWidth} {r_orto.meanCellHeight}"
         arcpy.management.Resample(limitado, alinhado, celula, "BILINEAR")
+        resumo(alinhado, "alinhado")
 
         print("A converter para 0-255...")
         r = Raster(alinhado)
         nd = Int(Con(r > cap, cap, Con(r < 0, 0, r)) / cap * 255 + 0.5)
         arcpy.management.CopyRaster(nd, nd8, pixel_type="8_BIT_UNSIGNED",
                                     nodata_value="", scale_pixel_value="NONE")
+        resumo(nd8, "8 bits")
 
         # 5. bandas do ortomosaico + nDSM
         print("A juntar as bandas do ortomosaico com o nDSM...")
@@ -300,12 +400,20 @@ def main():
     print(f"Tipo de píxel: {b.pixelType} [{ok(b.pixelType == 'U8')}]")
     print(f"Sistema: {b.spatialReference.name} [{ok(params_sr(b.spatialReference) == params_sr(sr))}]")
     print(f"Grelha alinhada com o ortomosaico: [{ok(alinhada)}]")
+    ndsm_ok = False
     try:
-        arcpy.management.CalculateStatistics(saida)
-        nome_banda = arcpy.Describe(saida).children[-1].name   # última banda = nDSM
-        banda = arcpy.Raster(os.path.join(saida, nome_banda))
-        print(f"Banda nDSM ({nome_banda}): NoData={banda.noDataValue}, mín={banda.minimum}, "
-              f"máx={banda.maximum} (compare com a banda nDSM da 126)")
+        tmp = os.path.join(pasta, "tmp_banda_nDSM.tif")
+        arcpy.sa.ExtractBand(saida, [b.bandCount]).save(tmp)
+        arcpy.management.CalculateStatistics(tmp)
+        banda = arcpy.Raster(tmp)
+        print(f"Banda nDSM (banda {b.bandCount}): mín={banda.minimum}, máx={banda.maximum}, "
+              f"média={banda.mean:.2f} (~{banda.mean * cap / 255:.1f} m; 126: 16,2 / 113: 26,5)")
+        ndsm_ok = bool(banda.maximum) and banda.maximum > 0
+        if not ndsm_ok:
+            print("  FALHA: a banda do nDSM está toda a 0 - o MDS/MDT não cobre a área "
+                  "ou a reprojeção falhou. Os intermédios ficam para análise.")
+        del banda
+        arcpy.management.Delete(tmp)
     except Exception as ex:
         print(f"(não foi possível ler as estatísticas da banda nDSM: {ex})")
 
@@ -320,7 +428,7 @@ def main():
                 print(f"  {nome:<10} ({x}, {y}): NoData")
 
     if cfg["apagar_intermedios"]:
-        if b.bandCount == r_orto.bandCount + 1 and alinhada:
+        if b.bandCount == r_orto.bandCount + 1 and alinhada and ndsm_ok:
             print("\nA apagar os ficheiros intermédios...")
             for f in [ndsm_etrs, projetado, limitado, alinhado, nd8] + mosaicos:
                 if arcpy.Exists(f):

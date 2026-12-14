@@ -69,7 +69,11 @@ CONFIG = {
 
     # pasta de trabalho para os ficheiros intermédios e o resultado final
     "pasta_saida": r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\nDSM",
-    "nome_saida": "235_RGB_nDSM.tif",
+    # nome do ficheiro final. None = automático, a partir do nome do ortomosaico:
+    #   3 bandas -> <folha>_RGB_nDSM.tif      (ex.: 235_RGB_nDSM.tif)
+    #   4 bandas -> <folha>_RGBNIR_nDSM.tif   (ex.: 113_RGBNIR_nDSM.tif)
+    # Para forçar um nome, escreva-o aqui (ex.: "113_nDSM_5bandas.tif").
+    "nome_saida": None,
 
     # limite de altura (m) — tem de ser igual ao da 126 (40 m)
     "cap_altura": 40.0,
@@ -242,7 +246,13 @@ def main():
     limitado = os.path.join(pasta, "nDSM_m_limitado.tif")
     alinhado = os.path.join(pasta, "nDSM_m_alinhado.tif")
     nd8 = os.path.join(pasta, "nDSM_8bits.tif")
-    saida = os.path.join(pasta, cfg["nome_saida"])
+    nome_saida = cfg["nome_saida"]
+    if not nome_saida:
+        folha = os.path.splitext(os.path.basename(orto))[0]
+        sufixo = {3: "RGB", 4: "RGBNIR"}[r_orto.bandCount]
+        nome_saida = f"{folha}_{sufixo}_nDSM.tif"
+    saida = os.path.join(pasta, nome_saida)
+    print(f"Ficheiro final: {nome_saida}")
 
     # 2. nDSM = MDS - MDT, só na área do ortomosaico (grelha da DGT)
     print("\nA calcular nDSM = MDS - MDT na área do ortomosaico...")

@@ -43,3 +43,17 @@ MODELO: unet_r50  (UNET, backbone RESNET50, batch sizes a tentar [8, 4, 2])
   learning rate: 0.0002
   paragem antecipada: STOP_TRAINING
   batch 8 - início: 2026-12-11 00:08:30
+  OK com batch 8 - 2609.0 min
+  classes no modelo: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  bandas usadas (ExtractBands): [0, 1, 2]
+  métricas no .emd: 6.9710e-01
+  métricas de validação: D:\DL\Modelos\126_ocupacao_RGB\unet_r50\model_metrics.html
+==============================================================================
+RESUMO
+  deeplabv3_r50   OK                     batch 8    1197.8 min
+  samlora         saltado (já existia)   batch -     min
+  unet_r50        OK                     batch 8    2609.0 min
+Tempo total: 63.45 h
+
+PRÓXIMO PASSO: Classify Pixels Using Deep Learning nas 3 ortofotos de teste
+(126-I-3, 126-II-4, 126-IV-3) e avaliação com rotulos_teste.shp

@@ -31,6 +31,7 @@ Passos:
   4. Limite [0, 40] m, realinhamento bilinear à grelha do ortomosaico, 0-255.
   5. Bandas do ortomosaico + nDSM -> ficheiro final (3+1 ou 4+1 bandas).
   6. Verificação.
+  7. Apaga os ficheiros intermédios (se CONFIG["apagar_intermedios"] = True).
 
 Configuração: alterar apenas o bloco CONFIG abaixo.
 Correr com o Python do ArcGIS Pro:  python 04c_Adiciona_nDSM_DGT.py
@@ -49,7 +50,7 @@ CONFIG = {
     "orto": r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\235.tif",
 
     # pasta de descarregamento da DGT (com MDS-50cm.vrt, MDT-50cm.vrt e as pastas)
-    "pasta_dgt": r"D:\Users\Cap_Almeida\Projeto\235\DGT2025\OUTPUT_FOLDER",
+    "pasta_dgt": r"D:\Users\Cap_Almeida\Projeto\Cartograma\235_ortos_dgt",
     "mds": "MDS-50cm",      # nome do .vrt / da pasta do MDS
     "mdt": "MDT-50cm",      # nome do .vrt / da pasta do MDT
 
@@ -62,7 +63,7 @@ CONFIG = {
     "margem": 100.0,
 
     # pasta de trabalho para os ficheiros intermédios e o resultado final
-    "pasta_saida": r"D:\Users\Cap_Almeida\Projeto\235\nDSM",
+    "pasta_saida": r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\nDSM",
     "nome_saida": "235_RGB_nDSM.tif",
 
     # limite de altura (m) — tem de ser igual ao da 126 (40 m)
@@ -76,6 +77,11 @@ CONFIG = {
     },
 
     "substituir": True,
+
+    # apagar os tifs intermédios no fim (nDSM em metros, reprojetado, limitado,
+    # alinhado, 8 bits e, se usados, os mosaicos MDS/MDT da área).
+    # Só apaga depois de o ficheiro final estar criado e verificado.
+    "apagar_intermedios": True,
 }
 
 
@@ -159,6 +165,8 @@ def main():
 
     mds = fonte_dgt(cfg["pasta_dgt"], cfg["mds"], area, sr_dgt, pasta)
     mdt = fonte_dgt(cfg["pasta_dgt"], cfg["mdt"], area, sr_dgt, pasta)
+    # mosaicos criados pelo script (só se o .vrt não foi lido) - nunca os dados da DGT
+    mosaicos = [f for f in (mds, mdt) if os.path.dirname(f) == pasta]
     for nome, f in (("MDS", mds), ("MDT", mdt)):
         s = arcpy.Describe(f).spatialReference
         if params_sr(s) != params_sr(sr_dgt):
@@ -222,7 +230,7 @@ def main():
         nome_banda = arcpy.Describe(saida).children[-1].name   # última banda = nDSM
         banda = arcpy.Raster(os.path.join(saida, nome_banda))
         print(f"Banda nDSM ({nome_banda}): NoData={banda.noDataValue}, mín={banda.minimum}, "
-              f"máx={banda.maximum} (compare com a banda 5 da 126)")
+              f"máx={banda.maximum} (compare com a banda nDSM da 126)")
     except Exception as ex:
         print(f"(não foi possível ler as estatísticas da banda nDSM: {ex})")
 
@@ -235,6 +243,19 @@ def main():
                 print(f"  {nome:<10} ({x}, {y}): DN={v} -> {float(v) * cap / 255:.2f} m")
             else:
                 print(f"  {nome:<10} ({x}, {y}): NoData")
+
+    if cfg["apagar_intermedios"]:
+        if b.bandCount == r_orto.bandCount + 1 and alinhada:
+            print("\nA apagar os ficheiros intermédios...")
+            for f in [ndsm_etrs, projetado, limitado, alinhado, nd8] + mosaicos:
+                if arcpy.Exists(f):
+                    try:
+                        arcpy.management.Delete(f)
+                        print(f"  apagado: {os.path.basename(f)}")
+                    except Exception as ex:
+                        print(f"  não foi possível apagar {os.path.basename(f)}: {ex}")
+        else:
+            print("\nVerificação com FALHA: os intermédios ficam para análise.")
 
     print(f"\nConcluído: {saida}")
 

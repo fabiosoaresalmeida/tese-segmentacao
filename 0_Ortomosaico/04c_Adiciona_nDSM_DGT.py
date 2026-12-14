@@ -184,6 +184,18 @@ def escolher_transformacao(sr_dgt, sr_orto, pedida):
     return escolhida
 
 
+def resumo(f, rotulo):
+    """Imprime a extensão e o mínimo/máximo de um raster intermédio (diagnóstico)."""
+    try:
+        arcpy.management.CalculateStatistics(f)
+        r = arcpy.Raster(f)
+        e = r.extent
+        print(f"    [{rotulo}] X {e.XMin:.0f}-{e.XMax:.0f} | Y {e.YMin:.0f}-{e.YMax:.0f} | "
+              f"mín {r.minimum} | máx {r.maximum} | {r.width}x{r.height} px")
+    except Exception as ex:
+        print(f"    [{rotulo}] sem estatísticas ({ex})")
+
+
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
     """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
     e = arcpy.Describe(orto).extent
@@ -286,28 +298,33 @@ def main():
     print("\nA calcular nDSM = MDS - MDT na área do ortomosaico...")
     with arcpy.EnvManager(extent=area, snapRaster=mdt, cellSize=mdt, outputCoordinateSystem=sr_dgt):
         (Raster(mds) - Raster(mdt)).save(ndsm_etrs)
+    resumo(ndsm_etrs, "nDSM ETRS89")
 
     # 3. reprojeção para o sistema do ortomosaico
     print(f"A reprojetar para {sr.name} ({transf or 'sem transformação'})...")
     with arcpy.EnvManager(snapRaster=orto):
         arcpy.management.ProjectRaster(ndsm_etrs, projetado, sr, "BILINEAR",
                                        r_orto.meanCellWidth, transf)
+    resumo(projetado, "reprojetado")
 
     # 4. limite [0, cap], grelha do ortomosaico, 0-255 (igual à 126)
     print(f"A limitar a [0, {cap:g}] m...")
     r0 = Raster(projetado)
     Con(r0 > cap, cap, Con(r0 < 0, 0, r0)).save(limitado)
+    resumo(limitado, "limitado")
 
     with arcpy.EnvManager(snapRaster=orto, extent=orto, cellSize=orto, outputCoordinateSystem=sr):
         print("A realinhar à grelha do ortomosaico (bilinear)...")
         celula = f"{r_orto.meanCellWidth} {r_orto.meanCellHeight}"
         arcpy.management.Resample(limitado, alinhado, celula, "BILINEAR")
+        resumo(alinhado, "alinhado")
 
         print("A converter para 0-255...")
         r = Raster(alinhado)
         nd = Int(Con(r > cap, cap, Con(r < 0, 0, r)) / cap * 255 + 0.5)
         arcpy.management.CopyRaster(nd, nd8, pixel_type="8_BIT_UNSIGNED",
                                     nodata_value="", scale_pixel_value="NONE")
+        resumo(nd8, "8 bits")
 
         # 5. bandas do ortomosaico + nDSM
         print("A juntar as bandas do ortomosaico com o nDSM...")

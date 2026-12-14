@@ -24,6 +24,8 @@ ortomosaico (+ margem), não processa os 374 tifs inteiros.
 Se o ArcGIS não conseguir ler o .vrt, usa os tifs da pasta que tocam na área.
 
 Passos:
+  0. Se o ortomosaico tiver 4 bandas, confirma que a 4.ª é infravermelho próximo
+     (e não um canal alfa ou uma banda repetida), numa amostra de janelas.
   1. Área de trabalho = extensão do ortomosaico, passada para ETRS89, + margem.
   2. nDSM = MDS - MDT nessa área (em ETRS89, float, metros).
   3. Reprojeção para o sistema do ortomosaico (WGS84 Militares IGeoE) com a
@@ -38,6 +40,9 @@ Correr com o Python do ArcGIS Pro:  python 04c_Adiciona_nDSM_DGT.py
 """
 import glob
 import os
+import random
+
+import numpy as np
 
 import arcpy
 from arcpy.sa import Raster, Int, Con
@@ -82,6 +87,11 @@ CONFIG = {
     # alinhado, 8 bits e, se usados, os mosaicos MDS/MDT da área).
     # Só apaga depois de o ficheiro final estar criado e verificado.
     "apagar_intermedios": True,
+
+    # confirmação automática da 4.ª banda (só se o ortomosaico tiver 4 bandas):
+    # pára se a 4.ª banda parecer um canal alfa ou uma cópia de R, G ou B.
+    "verificar_banda4": True,
+    "n_janelas_amostra": 30,     # janelas aleatórias de 512 x 512 px
 }
 
 
@@ -91,6 +101,55 @@ def params_sr(sr):
             round(sr.centralMeridian, 6), round(sr.latitudeOfOrigin, 6),
             round(sr.falseEasting, 3), round(sr.falseNorthing, 3),
             round(sr.scaleFactor, 8), sr.linearUnitName)
+
+
+def verificar_banda4(orto, r_orto, n_janelas):
+    """Confirma, numa amostra de janelas, que a 4.ª banda é NIR (como no 02_Verifica).
+    Pára se parecer canal alfa ou banda repetida; avisa se o NDVI for pouco plausível."""
+    print("A confirmar que a 4.ª banda é infravermelho próximo (amostra)...")
+    e, cel = r_orto.extent, r_orto.meanCellWidth
+    lado = 512
+    ncols, nrows = r_orto.width, r_orto.height
+    random.seed(1)
+    blocos = []
+    for _ in range(n_janelas):
+        c0 = random.randint(0, max(0, ncols - lado))
+        l0 = random.randint(0, max(0, nrows - lado))
+        canto = arcpy.Point(e.XMin + c0 * cel, e.YMax - (l0 + lado) * cel)
+        a = arcpy.RasterToNumPyArray(orto, canto, min(lado, ncols), min(lado, nrows))
+        a = a.reshape(a.shape[0], -1)[:4].astype(np.float64)
+        validos = a.sum(axis=0) > 0              # 4 bandas a 0 = sem informação
+        if validos.any():
+            blocos.append(a[:, validos])
+    if not blocos:
+        raise SystemExit("A amostra só tem píxeis sem informação - verifique o ortomosaico.")
+    a = np.concatenate(blocos, axis=1)
+    r, g, b, n = a
+    distintos = np.unique(n).size
+    corr = [float(np.corrcoef(n, x)[0, 1]) if x.std() > 0 and n.std() > 0 else float("nan")
+            for x in (r, g, b)]
+    ndvi = (n - r) / np.maximum(n + r, 1)
+    p5, p50, p95 = np.percentile(ndvi, [5, 50, 95])
+    acima = float((ndvi > 0.3).mean() * 100)
+
+    print(f"  píxeis amostrados: {a.shape[1]:,}")
+    print(f"  banda 4: {distintos} valores distintos, média {n.mean():.1f}")
+    print(f"  correlação com R / G / B: {corr[0]:.3f} / {corr[1]:.3f} / {corr[2]:.3f}")
+    print(f"  NDVI p5 / p50 / p95: {p5:.2f} / {p50:.2f} / {p95:.2f}; acima de 0,3: {acima:.1f} %")
+    print("  (referência 126: 256 valores, correlação 0,63-0,71, NDVI p50 0,22, 36,7 % acima de 0,3)")
+
+    if distintos <= 3:
+        raise SystemExit("A 4.ª banda tem só {} valores ({}): parece um canal ALFA (máscara), "
+                         "não NIR. Use só as 3 bandas RGB.".format(distintos, np.unique(n)[:3]))
+    if max([abs(c) for c in corr if c == c] or [0]) > 0.98:
+        raise SystemExit("A 4.ª banda é praticamente igual a R, G ou B: parece uma banda repetida, "
+                         "não NIR. Use só as 3 bandas RGB.")
+    if p95 < 0.2:
+        print("  AVISO: NDVI muito baixo para uma banda NIR (pouca vegetação ou banda estranha). "
+              "Confirme visualmente antes de usar.")
+    else:
+        print("  -> 4.ª banda compatível com infravermelho próximo [OK]")
+    print()
 
 
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
@@ -158,6 +217,12 @@ def main():
     print(f"Ortomosaico: {orto}")
     print(f"  {r_orto.bandCount} bandas, {r_orto.pixelType}, célula {r_orto.meanCellWidth} m, "
           f"sistema {sr.name}\n")
+
+    # 0. confirmação da 4.ª banda (NIR)
+    if r_orto.bandCount == 4 and cfg["verificar_banda4"]:
+        verificar_banda4(orto, r_orto, int(cfg["n_janelas_amostra"]))
+    elif r_orto.bandCount not in (3, 4):
+        raise SystemExit(f"Ortomosaico com {r_orto.bandCount} bandas: esperava 3 (RGB) ou 4 (RGBI).")
 
     # 1. área de trabalho em ETRS89
     area = area_em_etrs(orto, sr_dgt, transf, cfg["margem"])

@@ -13,6 +13,9 @@ Funcionamento:
      bandas, tipo de píxel e resolução (pára com uma mensagem se não tiverem).
   4. Cria a pasta de saída, se não existir, e grava o mosaico com o nome da
      folha (ex.: <pasta de saída>\\113.tif).
+  5. Se os tiles não tiverem sistema de coordenadas definido (ex.: folha 289),
+     pára e explica; com CONFIG["sistema_se_desconhecido"] preenchido, atribui
+     esse sistema ao mosaico (só o define, não reprojeta; os tiles não mudam).
 
 Configuração: alterar apenas o bloco CONFIG abaixo.
 Correr com o Python do ArcGIS Pro:  python 01_Cria_ortomosaico.py
@@ -41,6 +44,13 @@ CONFIG = {
 
     # substituir o mosaico se já existir
     "substituir": True,
+
+    # só para tiles SEM sistema de coordenadas definido: sistema a atribuir ao mosaico.
+    # Pode ser o caminho de um raster/shapefile já nesse sistema (ex.: o 126.tif para
+    # WGS84 Militares IGeoE) ou um código WKID (ex.: 20790 = Datum Lisboa / Portuguese
+    # National Grid). None = parar e pedir. Não reprojeta: só diz em que sistema estão
+    # as coordenadas que os tiles já têm.
+    "sistema_se_desconhecido": None,
 }
 
 # tipos de píxel do arcpy.Raster -> valores aceites pelo MosaicToNewRaster
@@ -61,6 +71,16 @@ def detetar_folha(pasta_tifs):
         raise SystemExit(f"Não consegui detetar o número da folha no nome da pasta '{nome}'. "
                          "Indique-o em CONFIG['folha'].")
     return m.group(1)
+
+
+def sistema_desconhecido(sr):
+    return sr is None or sr.name in ("", "Unknown") or getattr(sr, "type", "") == "Unknown"
+
+
+def descrever_sistema(sr):
+    print(f"\nSistema: {sr.name} | {sr.projectionName} | datum {sr.GCS.datumName}")
+    print(f"Meridiano central {sr.centralMeridian} | latitude de origem {sr.latitudeOfOrigin} | "
+          f"falso E/N {sr.falseEasting} {sr.falseNorthing} | fator {sr.scaleFactor}")
 
 
 def main():
@@ -100,9 +120,33 @@ def main():
     if problemas:
         raise SystemExit(f"\nTiles com características diferentes do primeiro: {problemas}")
 
-    print(f"\nSistema: {sr_ref.name} | {sr_ref.projectionName} | datum {sr_ref.GCS.datumName}")
-    print(f"Meridiano central {sr_ref.centralMeridian} | latitude de origem {sr_ref.latitudeOfOrigin} | "
-          f"falso E/N {sr_ref.falseEasting} {sr_ref.falseNorthing} | fator {sr_ref.scaleFactor}")
+    sr_definir = None
+    if not sistema_desconhecido(sr_ref):
+        descrever_sistema(sr_ref)
+    else:
+        base = os.path.splitext(lista_tifs[0])[0]
+        extras = [x for x in (".prj", ".tfw", ".tifw", ".tif.aux.xml", ".tif.xml", ".aux.xml")
+                  if os.path.exists(base + x) or os.path.exists(lista_tifs[0] + x)]
+        print("\nSistema: NÃO DEFINIDO nos tiles (Unknown).")
+        print(f"  ficheiros auxiliares junto do 1.º tile: {extras or 'nenhum'}")
+        if not cfg["sistema_se_desconhecido"]:
+            raise SystemExit(
+                "\nOs tiles não têm sistema de coordenadas. As coordenadas (falsa origem 200 000 / "
+                "300 000) servem tanto para WGS84 Militares IGeoE como para Datum Lisboa / "
+                "Portuguese National Grid, que diferem dezenas a centenas de metros.\n"
+                "Confirme o sistema (metadados das ortos, ou sobrepondo um tile a dados de "
+                "referência da folha) e indique-o em CONFIG['sistema_se_desconhecido'].")
+        valor = cfg["sistema_se_desconhecido"]
+        if isinstance(valor, int) or str(valor).isdigit():
+            sr_definir = arcpy.SpatialReference(int(valor))
+        else:
+            if not arcpy.Exists(valor):
+                raise SystemExit(f"Não existe: {valor}")
+            sr_definir = arcpy.Describe(valor).spatialReference
+            if sistema_desconhecido(sr_definir):
+                raise SystemExit(f"O ficheiro de referência também não tem sistema: {valor}")
+        print(f"  -> vai ser atribuído ao mosaico (sem reprojetar): {sr_definir.name}")
+        descrever_sistema(sr_definir)
 
     tipo = TIPOS_PIXEL.get(ref.pixelType)
     if tipo is None:
@@ -122,12 +166,16 @@ def main():
         input_rasters=lista_tifs,
         output_location=pasta_saida,
         raster_dataset_name_with_extension=nome_saida,
-        coordinate_system_for_the_raster=sr_ref,
+        coordinate_system_for_the_raster=sr_ref if sr_definir is None else "",
         pixel_type=tipo,
         cellsize=ref.meanCellWidth,
         number_of_bands=ref.bandCount,
         mosaic_method=cfg["metodo_mosaico"],
     )
+
+    if sr_definir is not None:
+        arcpy.management.DefineProjection(caminho_saida, sr_definir)
+        print(f"Sistema atribuído ao mosaico: {sr_definir.name}")
 
     e = arcpy.Describe(caminho_saida).extent
     print(f"Mosaico criado: {caminho_saida}")

@@ -18,8 +18,9 @@ prepara um ortomosaico da 178 na mesma escala e na mesma grelha das outras folha
      (X 216 000-232 000, Y 410 000-420 000).
   2. Reamostra para 0,5 m (bilinear por defeito). Não acrescenta detalhe: põe os
      objetos com o mesmo número de píxeis que tinham nos treinos.
-  3. Dá ao sistema de coordenadas o nome do da 126 (só o nome: confirma primeiro
-     que os parâmetros são iguais; não há reprojeção).
+  3. Dá ao sistema de coordenadas o nome do da 126, só se os parâmetros forem
+     exatamente iguais (não há reprojeção). Se forem diferentes, imprime as
+     diferenças e mantém o sistema da 178.
   4. Verifica: grelha 32 000 x 20 000 px a 0,5 m, extensão, bandas, tipo de píxel,
      sistema, e compara com o mosaico de 1 m em janelas aleatórias (média de 2 x 2
      píxeis de 0,5 m contra o píxel de 1 m).
@@ -157,10 +158,19 @@ def main():
         else:
             sr_ref = arcpy.Describe(cfg["sr_referencia"]).spatialReference
             if params_sr(sr_ref) != params_sr(sr):
-                raise SystemExit(f"O sistema da 178 não tem os mesmos parâmetros que o da 126 "
-                                 f"('{sr.name}' vs '{sr_ref.name}'): rever antes de continuar.")
-            sr_final = sr_ref
-            print(f"  sistema com os mesmos parâmetros da 126 -> vai ficar com o nome '{sr_ref.name}'")
+                # Não pára: mostra as diferenças e mantém o sistema da própria 178.
+                # (Visto na 178: o "unnamed" tem o ponto central da Melriça com todas as
+                # casas decimais, o 90032629 da 126 tem-no arredondado a 5 casas.)
+                print(f"  O sistema da 178 NÃO tem exatamente os parâmetros do da 126:")
+                nomes = ("datum", "projeção", "meridiano central", "latitude de origem",
+                         "falso E", "falso N", "fator de escala", "unidade")
+                for nome, a_, b_ in zip(nomes, params_sr(sr), params_sr(sr_ref)):
+                    marca = "" if a_ == b_ else "   <- diferente"
+                    print(f"    {nome:<19} 178: {a_!s:<22} 126: {b_!s:<22}{marca}")
+                print("  -> o sistema da 178 fica como está (não se copia o nome da 126).")
+            else:
+                sr_final = sr_ref
+                print(f"  sistema com os mesmos parâmetros da 126 -> vai ficar com o nome '{sr_ref.name}'")
 
     recorte = os.path.join(pasta, "178_1m_recorte_tmp.tif")
     limites_txt = f"{x0} {y0} {x1} {y1}"

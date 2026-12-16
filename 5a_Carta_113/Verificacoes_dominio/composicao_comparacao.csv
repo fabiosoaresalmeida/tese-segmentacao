@@ -1,0 +1,50 @@
+﻿tema;classe;geometria;unidade_relativo;relativo_126;relativo_113;diferenca_113_menos_126
+construcoes;A_Azenha;poligono;% area folha;0,0001;0,0001;-0,0000
+construcoes;A_Bombeiros;poligono;% area folha;0,0011;0,0005;-0,0005
+construcoes;A_Cais_de_acesso_ferroviario;poligono;% area folha;0,0013;0,0000;-0,0013
+construcoes;A_Cais_fluvial;poligono;% area folha;0,0052;0,0000;-0,0052
+construcoes;A_Camara_municipal;poligono;% area folha;0,0007;0,0013;0,0006
+construcoes;A_Campo_de_futebol;poligono;% area folha;0,0039;0,0104;0,0065
+construcoes;A_Campo_de_jogos;poligono;% area folha;0,0773;0,1063;0,0290
+construcoes;A_Capela;poligono;% area folha;0,0064;0,0019;-0,0045
+construcoes;A_Casa;poligono;% area folha;1,7250;1,7719;0,0469
+construcoes;A_Cemiterio;poligono;% area folha;0,0388;0,0292;-0,0096
+construcoes;A_Central_electrica;poligono;% area folha;0,0008;0,0000;-0,0008
+construcoes;A_Construcoes_desportivas;poligono;% area folha;0,0037;0,0056;0,0019
+construcoes;A_Cruz_vermelha_portuguesa;poligono;% area folha;0,0004;0,0002;-0,0002
+construcoes;A_Edificio_de_central_electrica;poligono;% area folha;0,0007;0,0000;-0,0007
+construcoes;A_Edificio_militar;poligono;% area folha;0,0007;0,0000;-0,0007
+construcoes;A_Estacao_em_caminho_de_ferro;poligono;% area folha;0,0007;0,0000;-0,0007
+construcoes;A_Estufa;poligono;% area folha;0,0095;0,0446;0,0351
+construcoes;A_GNR;poligono;% area folha;0,0006;0,0006;0,0001
+construcoes;A_Grande_construcao;poligono;% area folha;0,0404;0,1307;0,0903
+construcoes;A_Hospital;poligono;% area folha;0,0003;0,0000;-0,0003
+construcoes;A_Igreja;poligono;% area folha;0,0007;0,0011;0,0004
+construcoes;A_Igreja_matriz;poligono;% area folha;0,0052;0,0041;-0,0012
+construcoes;A_Junta_de_freguesia;poligono;% area folha;0,0027;0,0018;-0,0009
+construcoes;A_Limite_de_ETAR;poligono;% area folha;0,0198;0,0113;-0,0085
+construcoes;A_Limite_de_depositos;poligono;% area folha;0,0006;0,0000;-0,0006
+construcoes;A_Limite_de_tanque;poligono;% area folha;0,0003;0,0008;0,0004
+construcoes;A_Moinho_em_ruinas;poligono;% area folha;0,0000;0,0000;0,0000
+construcoes;A_Piscina;poligono;% area folha;0,0004;0,0015;0,0012
+construcoes;A_Ruinas;poligono;% area folha;0,0412;0,0344;-0,0068
+construcoes;A_Subestacao;poligono;% area folha;0,0231;0,0023;-0,0207
+construcoes;A_Tribunal;poligono;% area folha;0,0008;0,0008;-0,0000
+hidrografia;A_Albufeira;poligono;% area folha;2,8272;0,6776;-2,1496
+hidrografia;A_Lagoa;poligono;% area folha;0,0033;0,0380;0,0347
+hidrografia;A_Rio_de_duas_margens;poligono;% area folha;0,1586;0,3076;0,1489
+rede_viaria;L_Acesso_auto;linha;km/km2;1,3182;1,8381;0,5199
+rede_viaria;L_Arruamento;linha;km/km2;0,6845;0,6520;-0,0324
+rede_viaria;L_Auto_estrada;linha;km/km2;0,1156;0,2517;0,1360
+rede_viaria;L_Caminho_a_pe_posto;linha;km/km2;0,7189;1,0395;0,3206
+rede_viaria;L_Caminho_carreteiro;linha;km/km2;5,0179;3,0509;-1,9670
+rede_viaria;L_Caminho_de_ferro_via_larga_unica;linha;km/km2;0,1372;0,0000;-0,1372
+rede_viaria;L_Estrada_estreita;linha;km/km2;1,2683;0,7796;-0,4886
+rede_viaria;L_Estrada_larga;linha;km/km2;0,7293;0,6936;-0,0357
+vegetacao;A_Arvoredo_denso;poligono;% area folha;13,8826;33,7810;19,8985
+vegetacao;A_Arvoredo_esparso;poligono;% area folha;2,3394;4,8687;2,5293
+vegetacao;A_Jardim_ou_horta;poligono;% area folha;0,0000;0,2577;0,2577
+vegetacao;A_Mato_denso_ou_arbustos;poligono;% area folha;8,7297;9,5007;0,7711
+vegetacao;A_Pomar;poligono;% area folha;1,0106;0,5746;-0,4361
+vegetacao;A_Pomar_vinha;poligono;% area folha;10,5308;0,2662;-10,2646
+vegetacao;A_Vinha;poligono;% area folha;27,9298;2,5660;-25,3638

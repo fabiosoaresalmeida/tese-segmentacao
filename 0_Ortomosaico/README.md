@@ -7,6 +7,7 @@ Scripts de construção, verificação e análise do ortomosaico da folha 126 da
 ```
 ortomosaico/
 ├── 01_Cria_ortomosaico.py      fusão das 16 ortofotos num único raster
+├── 01b_Prepara_ortomosaico_178_05m.py  só folha 178: recorte à folha e reamostragem de 1 m para 0,5 m
 ├── 02_Verifica_ortomosaico.py  verificação do mosaico e identificação da 4.ª banda
 ├── 04_Adiciona_MDS.py          MDS (8 bits) como 5.ª banda do ortomosaico
 ├── 04b_Adiciona_nDSM_RGB.py    ortomosaico RGB + nDSM (4 bandas, sem o NIR)
@@ -32,6 +33,7 @@ O ortomosaico com o nDSM (fase C) foi criado diretamente no ArcGIS Pro, sem scri
 | N.º | Script | Entradas | Saídas |
 |---|---|---|---|
 | 01 | `01_Cria_ortomosaico.py` | 16 ortofotos (`126-I-1.tif` … `126-IV-4.tif`) | `126.tif` |
+| 01b | `01b_Prepara_ortomosaico_178_05m.py` | `178.tif` (1 m, com margem de 5 m) | `178_05m.tif` (0,5 m, recortado à folha) — só para a folha 178 |
 | 02 | `02_Verifica_ortomosaico.py` | `126.tif`, uma ortofoto de referência | relatório na consola |
 | 04 | `04_Adiciona_MDS.py` | `126.tif`, MDS da DGT (`.vrt`) | `126_MDS.tif` (5 bandas), `126_MDS_escala.txt` |
 | 04b | `04b_Adiciona_nDSM_RGB.py` | `Ortomosaico_RGB/126.tif`, `126_nDSM_5bandas_v2.tif` | `126_RGB_nDSM.tif` (4 bandas) |

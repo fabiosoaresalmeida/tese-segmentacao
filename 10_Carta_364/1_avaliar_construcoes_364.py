@@ -635,6 +635,11 @@ def limpar_referencia(ref):
         arcpy.management.SelectLayerByAttribute(lyr, "NEW_SELECTION", f"{campo} NOT IN ({lista})")
     arcpy.management.CopyFeatures(lyr, saida)
     arcpy.management.Delete(lyr)
+    # so na 364 (shapes convertidas de DGN): apaga poligonos com geometria exatamente igual
+    # (ex.: A_Pista_de_aterragem repetida), que contariam como edificios por detetar (FN)
+    n_antes = contar(saida)
+    arcpy.management.DeleteIdentical(saida, [arcpy.Describe(saida).shapeFieldName])
+    log(f"   duplicados (geometria igual) apagados: {n_antes - contar(saida)}")
     log(f"   referencia limpa: {contar(saida)} de {sum(contagem.values())} poligonos -> {saida}")
     return saida
 

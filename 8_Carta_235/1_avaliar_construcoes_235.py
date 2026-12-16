@@ -20,14 +20,12 @@ Antes de comecar:
   3. VETORES: se a shapefile dos edificios (e a zona de avaliacao, se existir) nao
      estiver no sistema do ortomosaico, e projetada para ele, e o script informa.
   4. BANDAS: so avalia os modelos treinados com o mesmo numero de bandas do
-     ortomosaico (sem nDSM: os modelos da fase A, com 4 bandas).
+     ortomosaico (sem nDSM: so os modelos de 3 bandas RGB).
 
 Folha 235 (decisao a partir do 0_verificar_dominio_126_235.py):
-  - ORTOS ORIGINAIS, SEM CALIBRACAO: a diferenca radiometrica 235 vs 126 esta dentro
-    da variacao interna da 126, e a paisagem e muito diferente (vinha 28% -> 0,5%),
-    o que desaconselha a correspondencia de histogramas.
-  - ATENCAO: a 235 so tem RGB (3 bandas). Os modelos de 4 bandas sao ignorados; para a
-    235 usar a pasta 99_RGB_vs_NIR (NIR medio ou modelo treinado so com RGB).
+  - ORTOS ORIGINAIS, SEM CALIBRACAO (confirmar com o 0_verificar_dominio_126_235.py).
+  - A 235 SO TEM RGB (0,5 m, em Datum Lisboa / Portuguese National Grid, como a sua
+    cartografia): usa-se o 235.tif original e so modelos de 3 bandas.
   - METRICAS POR BLOCO: alem do total, as metricas sao calculadas em cada bloco da
     mesma grelha GRELHA_BLOCOS x GRELHA_BLOCOS do 0_verificar (mesmos nomes, ex.
     235_bloco_L4C4), e juntadas a radiometria de cada bloco (media e EMD vs 126),
@@ -99,12 +97,16 @@ PASTA_VERIFICACAO = r"D:\Users\Cap_Almeida\Projeto\235\Verificacoes_dominio"
 SR_SE_PRECISO = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif"
 TOLERANCIA_PIXEL = 0.01        # diferenca relativa tolerada no tamanho do pixel (1 %)
 
-# --- modelos (fase A, 4 bandas)
-PASTA_MODELOS = r"D:\DL\Modelos\126_construcoes"   # (antes 126_original)
+# --- modelos SO RGB (3 bandas): a 235 nao tem NIR
+# Uma ou mais pastas de modelos. 126_construcoes_rgb_e50_pa: os 4 da fase C (ate 50 epocas,
+# paragem antecipada); 126_construcoes_rgb: o U-Net ResNet-152 de 20 epocas da experiencia
+# 99_RGB_vs_NIR. Os nomes das pastas dos modelos distinguem-se pela data do treino.
+PASTA_MODELOS = [r"D:\DL\Modelos\126_construcoes_rgb_e50_pa",
+                 r"D:\DL\Modelos\126_construcoes_rgb"]
 # Inicio do nome das pastas dos modelos a avaliar. Lista vazia = todos os da pasta.
 MODELOS = ["unet_resnet50", "unet_resnet152", "deeplab_resnet101", "samlora_vit_l"]
 
-PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_construcoes"
+PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_construcoes_rgb"
 
 # --- processador
 VRAM_MIN_GB = 12               # GPU com menos memoria livre do que isto -> CPU
@@ -832,7 +834,8 @@ def main():
     ref_teste, ref_marg = preparar_referencia(ref, zonas)
 
     # 4. modelos compativeis
-    dlpks = sorted(glob.glob(os.path.join(PASTA_MODELOS, "**", "*.dlpk"), recursive=True))
+    pastas = [PASTA_MODELOS] if isinstance(PASTA_MODELOS, str) else list(PASTA_MODELOS)
+    dlpks = sorted(f for p in pastas for f in glob.glob(os.path.join(p, "**", "*.dlpk"), recursive=True))
     if MODELOS:
         dlpks = [f for f in dlpks if any(os.path.basename(os.path.dirname(f)).lower().startswith(p.lower())
                                          for p in MODELOS)]

@@ -70,7 +70,7 @@ ESTRADAS_LARGURA = {
     "Caminho_carreteiro": 2.5,
     "Caminho_a_pe_posto": 1.5,
     "Caminho_de_ferro_via_larga_unica": 3.5,
-    "Estrada_com_separador": 7.0,   # NOVA na 235 - confirmado: 7 m
+    "Estrada_com_separador": 7.0,   # nova face a 126 (confirmado na 113): 7 m
 }
 ESTRADAS_LARGURA_DEFEITO = 3.0
 
@@ -85,10 +85,10 @@ VEG_MAP = {
     "A_Arvoredo_denso": 4,
     "A_Arvoredo_esparso": 5,
     "A_Mato_denso_ou_arbustos": 6,
-    "A_Jardim_ou_horta": 8,          # NOVA na 235: Ignorar (sem classe no treino)
+    "A_Jardim_ou_horta": 8,          # nao existe na 126: Ignorar (regra da 113)
 }
 AGUA_MAP = {"A_Albufeira": 7, "A_Rio_de_duas_margens": 7, "A_Lagoa": 7,
-            "A_Vala_larga": 7}       # NOVA na 235
+            "A_Vala_larga": 7}       # nao existe na 126 (regra da 113)
 IGNORE = 8
 SEM_REPR = 9
 
@@ -191,7 +191,7 @@ def keep_fields(fc, keep=("classe",)):
     try:
         arcpy.management.DeleteField(fc, drop)
     except Exception:
-        # algum campo nao pode ser apagado (ex.: 'wd1' nas estradas da 235): apagar um a um e
+        # algum campo nao pode ser apagado (ex.: 'wd1' nas estradas da 113): apagar um a um e
         # deixar os que nao der; nao interferem, so o campo 'classe' e usado
         ficaram = []
         for campo in drop:

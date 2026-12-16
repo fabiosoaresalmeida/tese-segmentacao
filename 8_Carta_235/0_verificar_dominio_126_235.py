@@ -4,7 +4,7 @@
 
 Verificações antes de decidir calibrar as ortos da 235:
 
-  1. RADIOMETRIA - histogramas e estatísticas por banda (R, G, B e NIR) das ortos da 126
+  1. RADIOMETRIA - histogramas e estatísticas por banda (R, G e B; a 235 nao tem NIR) das ortos da 126
      e da 235, e distâncias entre histogramas.
      Critério: compara a diferença 235 vs 126 com a VARIAÇÃO INTERNA da 126
      (cada orto da 126 vs restantes ortos da 126). Se a 235 cair dentro dessa
@@ -52,7 +52,7 @@ ORTOS = {
 }
 
 # Bandas a analisar (1 = primeira banda do raster) e respetivos nomes
-BANDAS = [1, 2, 3]                    # a 235 so tem RGB (sem NIR)
+BANDAS = [1, 2, 3]                    # a 235 so tem RGB (sem NIR); na 126 le as bandas 1-3
 NOMES_BANDAS = ["R", "G", "B"]
 
 # Valor de NoData: pixels com TODAS as bandas iguais a este valor são ignorados

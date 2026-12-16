@@ -72,7 +72,7 @@ ORTOMOSAICO = r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\235.tif"     # orig
 EIXOS_ORIGINAL = r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\l_vias.shp"
 TRANSFORMACAO = "Lisbon_Lisbon_To_WGS_1984_2"    # a mesma da 126 (40a / 41)
 CAMPO_SOURCE = "source"
-PASTA_AVAL = r"D:\DL\Avaliacao\235_RViaria"
+PASTA_AVAL = r"D:\DL\Avaliacao\235_RViaria_RGB"
 PASTA_VERIFICACAO = r"D:\Users\Cap_Almeida\Projeto\235\Verificacoes_dominio"  # None = sem radiometria
 
 MIN_GPU_LIVRE_GB = 6.0
@@ -80,20 +80,17 @@ MAX_FRACAO_VIA = 0.30   # acima disto o bloco classificado e suspeito: nao vetor
 
 VIAS = ["Auto_estrada", "Estrada_larga", "Estrada_estreita", "Arruamento",
         "Acesso_auto", "Caminho_carreteiro", "Caminho_a_pe_posto",
-        "Estrada_com_separador"]                 # nova na 235 (nao existe na 126)
+        "Estrada_com_separador"]                 # nao existe na 126 (regra da 113)
 FERROVIA = ["Caminho_de_ferro_via_larga_unica"]
 
 MODELOS = {
-    "mtre_rede_viaria": dict(
-        pasta=r"D:\DL\Modelos\126_RViaria\mtre_rede_viaria_resnet50_b8_lrauto_treino_20261016_2357",
+    # SO RGB (3 bandas): a 235 nao tem NIR. Nao ha U-Net da rede viaria treinado so com RGB.
+    "mtre_rede_viaria_rgb": dict(
+        pasta=r"D:\DL\Modelos\126_RViaria_RGB\mtre_rede_viaria_rgb_resnet50_b8_lrauto_treino_20261129_2012",
         referencia=VIAS,
     ),
-    "unet_rede_viaria": dict(
-        pasta=r"D:\DL\Modelos\126_RViaria_Resnet50\unet_resnet50_rede_binario_b8_binario_lrlim_treino_20261102_1429",
-        referencia=VIAS,
-    ),
-    "mtre_ferrovia": dict(
-        pasta=r"D:\DL\Modelos\126_RViaria\mtre_ferrovia_resnet50_b8_lrauto_treino_20261017_0209",
+    "mtre_ferrovia_rgb": dict(
+        pasta=r"D:\DL\Modelos\126_RViaria_RGB\mtre_ferrovia_rgb_resnet50_b8_lrauto_treino_20261130_1308",
         referencia=FERROVIA,
     ),
 }
@@ -117,7 +114,7 @@ LARGURA = {
     "Caminho_carreteiro": 2.5,
     "Caminho_a_pe_posto": 1.5,
     "Caminho_de_ferro_via_larga_unica": 3.5,
-    "Estrada_com_separador": 7.0,   # NOVA na 235 - confirmado: 7 m (como a estrada larga)
+    "Estrada_com_separador": 7.0,   # nova face a 126 (confirmado na 113): 7 m, como a estrada larga
 }
 DESVIO_EIXO = 0.75
 LARGURA_MIN = 1.0

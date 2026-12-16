@@ -242,6 +242,23 @@ def reprojetar_por_pontos(origem, saida, sr_origem, sr_destino, transf, celula, 
     arcpy.management.Rename(tmp, saida)
 
 
+def verificar_cobertura(fontes, area, pasta_dgt):
+    """Pára se o MDS/MDT não cobrir a área do ortomosaico (ex.: pasta_dgt de outra folha)."""
+    for nome, f in fontes.items():
+        e = arcpy.Describe(f).extent
+        ix = min(e.XMax, area.XMax) - max(e.XMin, area.XMin)
+        iy = min(e.YMax, area.YMax) - max(e.YMin, area.YMin)
+        frac = max(0.0, ix) * max(0.0, iy) / ((area.XMax - area.XMin) * (area.YMax - area.YMin))
+        print(f"  {nome}: X {e.XMin:.0f}-{e.XMax:.0f} | Y {e.YMin:.0f}-{e.YMax:.0f} "
+              f"-> cobre {frac * 100:.1f} % da área")
+        if frac == 0:
+            raise SystemExit(
+                f"\nO {nome} não cobre a área do ortomosaico. Confirme se 'pasta_dgt' aponta "
+                f"para os dados desta folha:\n  {pasta_dgt}")
+        if frac < 0.99:
+            print(f"  AVISO: o {nome} só cobre parte da área; o nDSM fica a 0 no resto.")
+
+
 def area_em_etrs(orto, sr_dgt, transformacao, margem):
     """Extensão do ortomosaico passada para o sistema da DGT, com margem."""
     e = arcpy.Describe(orto).extent
@@ -320,6 +337,7 @@ def main():
 
     mds = fonte_dgt(cfg["pasta_dgt"], cfg["mds"], area, sr_dgt, pasta)
     mdt = fonte_dgt(cfg["pasta_dgt"], cfg["mdt"], area, sr_dgt, pasta)
+    verificar_cobertura({"MDS": mds, "MDT": mdt}, area, cfg["pasta_dgt"])
     # mosaicos criados pelo script (só se o .vrt não foi lido) - nunca os dados da DGT
     mosaicos = [f for f in (mds, mdt) if os.path.dirname(f) == pasta]
     for nome, f in (("MDS", mds), ("MDT", mdt)):

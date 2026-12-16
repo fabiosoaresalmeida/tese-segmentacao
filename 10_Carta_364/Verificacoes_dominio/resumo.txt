@@ -1,0 +1,41 @@
+RESUMO - verificações 126 (referência) vs 364 (alvo)
+======================================================================
+
+1. RADIOMETRIA
+EMD = distância entre histogramas em níveis digitais (0 = iguais).
+Critério: a diferença 364 vs 126 está dentro da variação interna da 126?
+
+Banda R:
+  variação interna 126: EMD 2.9 a 19.0 (mediana 7.8)
+  mosaico 364 vs 126: EMD 31.5 | dif. média +31.5 ND | razão desvio 1.00 -> FORA da variação interna
+  ortos/blocos 364 dentro da variação interna da 126: 2/16
+Banda G:
+  variação interna 126: EMD 1.5 a 17.8 (mediana 5.7)
+  mosaico 364 vs 126: EMD 25.7 | dif. média +25.7 ND | razão desvio 1.01 -> FORA da variação interna
+  ortos/blocos 364 dentro da variação interna da 126: 2/16
+Banda B:
+  variação interna 126: EMD 1.6 a 15.5 (mediana 6.2)
+  mosaico 364 vs 126: EMD 40.2 | dif. média +40.2 ND | razão desvio 0.87 -> FORA da variação interna
+  ortos/blocos 364 dentro da variação interna da 126: 0/16
+
+Variação interna da 364 (todas as bandas): EMD máx 31.3. Se for muito maior
+que a da 126, convém uniformizar as ortos da 364 entre si antes de outra coisa.
+
+2. COMPOSIÇÃO DA PAISAGEM (maiores diferenças)
+Polígonos em % da área da folha; linhas em km/km2; pontos em n/km2.
+  vegetacao    A_Vinha                           27.93 ->     9.35  (-18.58 % area folha)
+  vegetacao    A_Pomar_vinha                     10.53 ->     1.17  (-9.36 % area folha)
+  vegetacao    A_Mato_denso_ou_arbustos           8.73 ->     1.61  (-7.12 % area folha)
+  vegetacao    A_Arvoredo_esparso                 2.34 ->     6.57  (+4.23 % area folha)
+  hidrografia  A_Albufeira                        2.83 ->     0.00  (-2.83 % area folha)
+  vegetacao    A_Arvoredo_denso                  13.88 ->    11.69  (-2.19 % area folha)
+  vegetacao    A_Pomar                            1.01 ->     3.15  (+2.14 % area folha)
+  rede_viaria  L_Caminho_carreteiro               5.02 ->     3.68  (-1.33 km/km2)
+  hidrografia  A_Rio_de_duas_margens              0.16 ->     1.35  (+1.19 % area folha)
+  rede_viaria  L_Estrada_estreita                 1.27 ->     0.56  (-0.71 km/km2)
+
+LEITURA
+- Radiometria dentro da variação interna: calibrar deve ter pouco efeito.
+- Radiometria fora + paisagem semelhante: histogram matching é defensável.
+- Radiometria fora + paisagem diferente: preferir PIF (alvos pseudo-invariantes).
+- Resultados piores na 364 com radiometria semelhante: o problema não é radiométrico.

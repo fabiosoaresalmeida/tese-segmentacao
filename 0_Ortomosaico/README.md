@@ -11,6 +11,7 @@ ortomosaico/
 ├── 02_Verifica_ortomosaico.py  verificação do mosaico e identificação da 4.ª banda
 ├── 04_Adiciona_MDS.py          MDS (8 bits) como 5.ª banda do ortomosaico
 ├── 04b_Adiciona_nDSM_RGB.py    ortomosaico RGB + nDSM (4 bandas, sem o NIR)
+├── 04c_Adiciona_nDSM_DGT.py    nDSM calculado do MDS/MDT da DGT como última banda (qualquer folha)
 └── 05_analisar_ortos.py        estatísticas por ortofoto e sugestão das áreas de teste
 ```
 
@@ -37,6 +38,7 @@ O ortomosaico com o nDSM (fase C) foi criado diretamente no ArcGIS Pro, sem scri
 | 02 | `02_Verifica_ortomosaico.py` | `126.tif`, uma ortofoto de referência | relatório na consola |
 | 04 | `04_Adiciona_MDS.py` | `126.tif`, MDS da DGT (`.vrt`) | `126_MDS.tif` (5 bandas), `126_MDS_escala.txt` |
 | 04b | `04b_Adiciona_nDSM_RGB.py` | `Ortomosaico_RGB/126.tif`, `126_nDSM_5bandas_v2.tif` | `126_RGB_nDSM.tif` (4 bandas) |
+| 04c | `04c_Adiciona_nDSM_DGT.py` | ortomosaico de uma folha (3 ou 4 bandas), MDS e MDT da DGT (`.vrt`) | `<folha>_RGB_nDSM.tif` ou `<folha>_RGBNIR_nDSM.tif` |
 | 05 | `05_analisar_ortos.py` | ortofotos, camada de edifícios filtrada | `ortos_grelha.shp`, `ortos_grelha_relatorio.txt`, `ortos_grelha_estatisticas.csv` |
 
 ### Descrição dos passos
@@ -106,10 +108,53 @@ Entre o voo (2015), os vetores (2018) e o LiDAR (2024) passaram vários anos, po
 
 A distribuição contínua exclui um canal alfa, as correlações moderadas excluem uma banda duplicada e o NDVI confirma que a 4.ª banda é infravermelho próximo. A banda foi mantida como entrada dos modelos.
 
+## Outras folhas (teste noutras regiões)
+
+Para avaliar os modelos fora da folha 126 foram preparados os ortomosaicos de outras folhas com o `01`, o `02` e o `04c` (nDSM com a mesma codificação da 126: 0–40 m → 0–255, 8 bits). As ortofotos de cada folha vêm em formatos diferentes, e o sistema de coordenadas indicado nos ficheiros nem sempre é o das coordenadas.
+
+| Folha | Bandas | Resolução de origem | Sistema usado | nDSM (04c) | Notas |
+|---|---|---|---|---|---|
+| 113 | R, G, B, NIR | 0,5 m | WGS84 Militares IGeoE (90032629) | Project Raster | ficheiro final `113_nDSM_5bandas.tif` |
+| 130 | R, G, B, NIR | 0,5 m | WGS84 Militares IGeoE (90032629) | Project Raster | 4.ª banda confirmada como NIR |
+| 178 | R, G, B | 1 m, margem de 5 m | WGS84 Militares IGeoE, parâmetros exatos ("unnamed") | Project Raster | recortada e reamostrada para 0,5 m com o `01b` |
+| 235 | R, G, B | 0,5 m | Datum Lisboa / Portuguese National Grid | Warp | — |
+| 289 | R, G, B | 0,5 m | Datum Lisboa / Portuguese National Grid | Warp | tiles sem sistema; atribuído no `01` (ver abaixo) |
+| 364 | R, G, B | 0,5 m, margem de 5 m | WGS84 Militares IGeoE, parâmetros exatos ("unnamed") | Project Raster | mosaico com a margem (32 020 × 20 020 px) |
+| 442 | R, G, B | 0,5 m, margem de 5 m | Datum Lisboa / Portuguese National Grid | Warp | ortofotos de 2007 com o sistema errado nos ficheiros (ver abaixo) |
+
+"Warp" quer dizer que o *Project Raster* devolveu um raster vazio (acontece com o Datum Lisboa com meridiano de Lisboa) e o `04c` reprojetou o nDSM com *Warp*, usando 121 pontos de controlo transformados com `Lisbon_To_ETRS_1989_4` e um polinómio de 2.ª ordem (erro máximo de 3 a 4 cm).
+
+### Folha 289 – tiles sem sistema de coordenadas
+
+Os tiles não têm sistema definido (Unknown). As coordenadas (falsa origem 200 000 / 300 000) servem tanto para WGS84 Militares IGeoE como para Datum Lisboa; na zona da 289 os dois diferem cerca de 0,8 m. Pela comparação de um tile com o MDS da DGT foi escolhido o Datum Lisboa, atribuído ao mosaico pelo `01` com `CONFIG["sistema_se_desconhecido"]` (caminho do `235.tif`). O `02` mostra a linha do sistema como AVISO.
+
+### Folha 442 – ortofotos de 2007 com o sistema errado
+
+As ortofotos da 442 (`442-*_2007.tif`, voo de 2007) vêm marcadas como WGS84 Militares IGeoE ("unnamed", com um GCS não normalizado: `GCS_World_Geodetic_System_1984`, código 0, unidade angular "unknown"), mas as **coordenadas são Datum Lisboa**:
+
+- o nDSM feito com o sistema dos ficheiros ficou desviado alguns metros em relação à orto;
+- a cartografia de referência da 442 está em Datum Lisboa (Portuguese National Grid) e não coincidia com a orto;
+- um recorte de 2 × 2 km da orto, com o sistema redefinido para Portuguese National Grid (*Define Projection*, sem reprojetar), coincidiu com a cartografia de referência e com o World Imagery.
+
+Correção (manual, sem script):
+
+```python
+lisboa = arcpy.Describe(r"...\235\Ortomosaico\235.tif").spatialReference
+arcpy.management.DefineProjection(r"...\442\Ortomosaico\442.tif", lisboa)
+```
+
+seguida de nova corrida do `04c` (que usou o *Warp*). Depois disso, a orto, o nDSM e a cartografia de referência coincidem. Os tiles mantêm o sistema errado: se o `01` voltar a ser corrido na 442, é preciso repetir o *Define Projection*, e o `02` dá FALHA na linha do sistema.
+
+Entre a orto (2007), o LiDAR (2024) e a cartografia de referência passaram muitos anos, por isso há edifícios e árvores que existem numa fonte e não noutra; os resultados da 442 devem ser lidos com isso em conta.
+
+### Sistemas WGS84 Militares IGeoE com parâmetros diferentes
+
+O sistema `90032629_WGS_84_WGS84_Militares_IgeoE` (126, 113, 130) tem o ponto central da Melriça arredondado (meridiano −8,13311°, latitude 39,66825°). Nas folhas 178, 364 e 442 o sistema "unnamed" tem os valores completos (−8,13310861°, 39,66825833°). A diferença na latitude de origem equivale a cerca de 0,9 m em Y. O efeito sobre o alinhamento do nDSM nas folhas 126, 113 e 130 não foi medido.
+
 ## Requisitos
 
 - ArcGIS Pro 3.6 (ArcPy, NumPy).
-- Scripts 04 e 04b: extensão Spatial Analyst.
+- Scripts 04, 04b e 04c: extensão Spatial Analyst.
 - Script 05: nenhuma extensão adicional.
 
 ## Utilização

@@ -162,6 +162,15 @@ def verificar_banda4(orto, r_orto, n_janelas):
     print()
 
 
+def transformacao_funciona(sr_origem, sr_destino, transf):
+    """True se projectAs aceitar a transformação para este par de sistemas."""
+    try:
+        p = arcpy.PointGeometry(arcpy.Point(0, 0), sr_origem).projectAs(sr_destino, transf)
+        return p is not None and p.firstPoint is not None
+    except Exception:
+        return False
+
+
 def escolher_transformacao(sr_dgt, sr_orto, pedida):
     """Transformação ETRS89 -> sistema do ortomosaico: a pedida, se for válida para
     este par de sistemas; senão a primeira da lista do ArcGIS."""
@@ -175,6 +184,11 @@ def escolher_transformacao(sr_dgt, sr_orto, pedida):
     if len(lista) > 15:
         print(f"  ... (+{len(lista) - 15})")
     if pedida and pedida in lista:
+        escolhida = pedida
+    elif pedida and not lista and transformacao_funciona(sr_dgt, sr_orto, pedida):
+        # Às vezes o ListTransformations devolve uma lista vazia (visto na folha 442),
+        # embora a transformação exista: testa-a num ponto e usa-a.
+        print(f"  (lista vazia, mas '{pedida}' funciona para este par de sistemas)")
         escolhida = pedida
     else:
         if pedida:

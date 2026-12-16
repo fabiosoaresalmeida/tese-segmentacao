@@ -1,0 +1,41 @@
+RESUMO - verificações 126 (referência) vs 178 (alvo)
+======================================================================
+
+1. RADIOMETRIA
+EMD = distância entre histogramas em níveis digitais (0 = iguais).
+Critério: a diferença 178 vs 126 está dentro da variação interna da 126?
+
+Banda R:
+  variação interna 126: EMD 2.9 a 19.0 (mediana 7.8)
+  mosaico 178 vs 126: EMD 13.8 | dif. média -13.5 ND | razão desvio 0.94 -> DENTRO da variação interna
+  ortos/blocos 178 dentro da variação interna da 126: 10/16
+Banda G:
+  variação interna 126: EMD 1.5 a 17.8 (mediana 5.7)
+  mosaico 178 vs 126: EMD 17.9 | dif. média -17.9 ND | razão desvio 0.92 -> FORA da variação interna
+  ortos/blocos 178 dentro da variação interna da 126: 7/16
+Banda B:
+  variação interna 126: EMD 1.6 a 15.5 (mediana 6.2)
+  mosaico 178 vs 126: EMD 17.0 | dif. média -17.0 ND | razão desvio 0.90 -> FORA da variação interna
+  ortos/blocos 178 dentro da variação interna da 126: 4/16
+
+Variação interna da 178 (todas as bandas): EMD máx 43.8. Se for muito maior
+que a da 126, convém uniformizar as ortos da 178 entre si antes de outra coisa.
+
+2. COMPOSIÇÃO DA PAISAGEM (maiores diferenças)
+Polígonos em % da área da folha; linhas em km/km2; pontos em n/km2.
+  vegetacao    A_Arvoredo_denso                  13.88 ->    47.08  (+33.20 % area folha)
+  vegetacao    A_Vinha                           27.93 ->     1.37  (-26.56 % area folha)
+  vegetacao    A_Pomar_vinha                     10.53 ->     0.89  (-9.64 % area folha)
+  hidrografia  A_Albufeira                        2.83 ->     0.00  (-2.83 % area folha)
+  construcoes  A_Casa                             1.73 ->     2.88  (+1.16 % area folha)
+  rede_viaria  L_Arruamento                       0.68 ->     1.76  (+1.08 km/km2)
+  rede_viaria  L_Caminho_carreteiro               5.02 ->     4.31  (-0.71 km/km2)
+  rede_viaria  L_Acesso_auto                      1.32 ->     0.65  (-0.67 km/km2)
+  vegetacao    A_Arvoredo_esparso                 2.34 ->     2.83  (+0.49 % area folha)
+  rede_viaria  L_Estrada_estreita                 1.27 ->     0.79  (-0.47 km/km2)
+
+LEITURA
+- Radiometria dentro da variação interna: calibrar deve ter pouco efeito.
+- Radiometria fora + paisagem semelhante: histogram matching é defensável.
+- Radiometria fora + paisagem diferente: preferir PIF (alvos pseudo-invariantes).
+- Resultados piores na 178 com radiometria semelhante: o problema não é radiométrico.

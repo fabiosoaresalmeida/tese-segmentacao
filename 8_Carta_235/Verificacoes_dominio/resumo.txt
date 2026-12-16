@@ -1,0 +1,41 @@
+RESUMO - verificações 126 (referência) vs 235 (alvo)
+======================================================================
+
+1. RADIOMETRIA
+EMD = distância entre histogramas em níveis digitais (0 = iguais).
+Critério: a diferença 235 vs 126 está dentro da variação interna da 126?
+
+Banda R:
+  variação interna 126: EMD 2.9 a 19.0 (mediana 7.8)
+  mosaico 235 vs 126: EMD 4.8 | dif. média -1.9 ND | razão desvio 1.07 -> DENTRO da variação interna
+  ortos/blocos 235 dentro da variação interna da 126: 12/16
+Banda G:
+  variação interna 126: EMD 1.5 a 17.8 (mediana 5.7)
+  mosaico 235 vs 126: EMD 6.4 | dif. média -5.7 ND | razão desvio 1.08 -> DENTRO da variação interna
+  ortos/blocos 235 dentro da variação interna da 126: 11/16
+Banda B:
+  variação interna 126: EMD 1.6 a 15.5 (mediana 6.2)
+  mosaico 235 vs 126: EMD 7.0 | dif. média -7.0 ND | razão desvio 1.04 -> DENTRO da variação interna
+  ortos/blocos 235 dentro da variação interna da 126: 10/16
+
+Variação interna da 235 (todas as bandas): EMD máx 32.1. Se for muito maior
+que a da 126, convém uniformizar as ortos da 235 entre si antes de outra coisa.
+
+2. COMPOSIÇÃO DA PAISAGEM (maiores diferenças)
+Polígonos em % da área da folha; linhas em km/km2; pontos em n/km2.
+  vegetacao    A_Vinha                           27.93 ->     0.52  (-27.41 % area folha)
+  vegetacao    A_Arvoredo_denso                  13.88 ->    20.46  (+6.58 % area folha)
+  vegetacao    A_Pomar                            1.01 ->     5.81  (+4.80 % area folha)
+  vegetacao    A_Pomar_vinha                     10.53 ->     6.20  (-4.33 % area folha)
+  hidrografia  A_Albufeira                        2.83 ->     0.05  (-2.77 % area folha)
+  vegetacao    A_Arvoredo_esparso                 2.34 ->     3.84  (+1.50 % area folha)
+  rede_viaria  L_Caminho_carreteiro               5.02 ->     3.62  (-1.40 km/km2)
+  rede_viaria  L_Estrada_estreita                 1.27 ->     0.35  (-0.92 km/km2)
+  vegetacao    A_Mato_denso_ou_arbustos           8.73 ->     7.99  (-0.74 % area folha)
+  construcoes  A_Casa                             1.73 ->     1.51  (-0.22 % area folha)
+
+LEITURA
+- Radiometria dentro da variação interna: calibrar deve ter pouco efeito.
+- Radiometria fora + paisagem semelhante: histogram matching é defensável.
+- Radiometria fora + paisagem diferente: preferir PIF (alvos pseudo-invariantes).
+- Resultados piores na 235 com radiometria semelhante: o problema não é radiométrico.

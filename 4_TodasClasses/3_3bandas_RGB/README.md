@@ -2,7 +2,7 @@
 
 Treino e avaliação do modelo com **todas as classes** (vegetação, água, sem representação, construções, vias e ferrovia) usando só o ortomosaico **RGB de 3 bandas**. O objetivo é comparar com o mesmo modelo de 4 bandas (RGB + NIR) da pasta `1_4bandas_NIR`.
 
-O ortomosaico RGB é `D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif` (bandas 1-3 do `126.tif`). É o mesmo usado em `6_RGB_vs_NIR` e em `2_RedeViaria/MTRE_RGB`.
+O ortomosaico RGB é `D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif` (bandas 1-3 do `126.tif`). É o mesmo usado em `99_RGB_vs_NIR` e em `2_RedeViaria/MTRE_RGB`.
 
 ## Equivalência com o modelo de 4 bandas
 

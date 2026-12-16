@@ -33,7 +33,7 @@ PASTA_SCRIPTS = os.path.dirname(os.path.abspath(__file__))   # esta pasta (4_3ba
 PASTA_CONSTRUCOES = os.path.dirname(PASTA_SCRIPTS)            # 1_Construcoes, com as subpastas das fases
 
 # Ortomosaico de 4 bandas (R, G, B, NIR) e o RGB criado a partir dele (bandas 1-3).
-# O RGB e o mesmo da experiencia 6_RGB_vs_NIR: se ja existir, e reutilizado.
+# O RGB e o mesmo da experiencia 99_RGB_vs_NIR: se ja existir, e reutilizado.
 ORTO_4BANDAS = os.path.join(PROJETO, "126", "Ortomosaico", "126.tif")
 ORTO_RGB = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126.tif")
 

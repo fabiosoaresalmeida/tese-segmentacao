@@ -4,7 +4,7 @@ r"""
 
   126_RGB = bandas 1-3 do 126.tif (8 bits, mesma grelha, pixel e sistema)
 
-E o mesmo ficheiro do 6_RGB_vs_NIR e do MTRE_RGB. Se ja existir, so o verifica:
+E o mesmo ficheiro do 99_RGB_vs_NIR e do MTRE_RGB. Se ja existir, so o verifica:
   - 3 bandas de 8 bits, mesmo pixel, sistema e extensao do 126.tif;
   - bandas 1-3 iguais as do 126.tif numa amostra central de 500 x 500 px.
 

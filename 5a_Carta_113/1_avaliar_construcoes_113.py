@@ -1,5 +1,5 @@
 r"""
-1_avaliar_construcoes_235.py  (ArcGIS Pro 3.6)
+1_avaliar_construcoes_113.py  (ArcGIS Pro 3.6)
 
 Avaliacao dos modelos de edificios ja treinados numa AREA NOVA (outro ortomosaico),
 para medir a capacidade de generalizacao. Usa as mesmas metricas e o mesmo
@@ -22,18 +22,14 @@ Antes de comecar:
   4. BANDAS: so avalia os modelos treinados com o mesmo numero de bandas do
      ortomosaico (sem nDSM: os modelos da fase A, com 4 bandas).
 
-Folha 235 (decisao a partir do 0_verificar_dominio_126_235.py):
-  - ORTOS ORIGINAIS, SEM CALIBRACAO: a diferenca radiometrica 235 vs 126 esta dentro
-    da variacao interna da 126, e a paisagem e muito diferente (vinha 28% -> 0,5%),
-    o que desaconselha a correspondencia de histogramas.
-  - ATENCAO: a 235 so tem RGB (3 bandas). Os modelos de 4 bandas sao ignorados; para a
-    235 usar a pasta 6_RGB_vs_NIR (NIR medio ou modelo treinado so com RGB).
+Folha 113 (decisao a partir do 0_verificar_dominio_126_113.py):
+  - ORTOS ORIGINAIS, SEM CALIBRACAO (como na 235; confirmar com o 0_verificar_dominio_126_113.py).
   - METRICAS POR BLOCO: alem do total, as metricas sao calculadas em cada bloco da
     mesma grelha GRELHA_BLOCOS x GRELHA_BLOCOS do 0_verificar (mesmos nomes, ex.
-    235_bloco_L4C4), e juntadas a radiometria de cada bloco (media e EMD vs 126),
+    113_bloco_L4C4), e juntadas a radiometria de cada bloco (media e EMD vs 126),
     para ver se os blocos mais escuros (fora da variacao da 126) tem piores resultados.
     A classificacao e feita uma so vez no ortomosaico inteiro.
-  - LIMPEZA DA REFERENCIA: com LIMPAR_REFERENCIA = True, a a_constr da 235 e limpa
+  - LIMPEZA DA REFERENCIA: com LIMPAR_REFERENCIA = True, a a_constr da 113 e limpa
     aqui com a mesma regra do 03_Limpar_Constr_Projt.py (palavras em PALAVRAS_EXCLUIR
     no campo source). Os poligonos fora ou no limite do ortomosaico ficam fora da
     avaliacao pela selecao da area (COMPLETELY_WITHIN), como no 03. O log mostra as
@@ -53,7 +49,7 @@ metricas_por_area.csv, metricas_por_bloco.csv, tabela_comparativa.txt, log_avali
 classificacoes\<modelo>\, poligonos.gdb e, se for preciso, os dados projetados.
 
 Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro FECHADO):
-    python "D:\Users\Cap_Almeida\Projeto\Python\5_Carta_235\1_avaliar_construcoes_235.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\5a_Carta_113\1_avaliar_construcoes_113.py"
 """
 import os
 import csv
@@ -73,8 +69,8 @@ import numpy as np
 # CONFIGURACAO
 # ============================================================
 # --- area nova
-ORTOMOSAICO_NOVO = r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\235.tif"   # original, sem calibracao
-REFERENCIA_NOVA  = r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\a_constr.shp"
+ORTOMOSAICO_NOVO = r"D:\Users\Cap_Almeida\Projeto\113\Ortomosaico\113.tif"   # original, sem calibracao
+REFERENCIA_NOVA  = r"D:\Users\Cap_Almeida\Projeto\M888_SHP\113_2018_5\a_constr.shp"
 ZONA_AVALIACAO   = None        # None = todo o ortomosaico (+ blocos); ou shapefile com poligonos
 CAMPO_NOME       = "NOME"      # campo com o nome de cada poligono da zona (se existir)
 NOME_REFERENCIA  = "edicao"
@@ -92,7 +88,7 @@ PALAVRAS_EXCLUIR = ["campo", "limite", "piscina", "electrica"]
 GRELHA_BLOCOS = 4              # 0 = nao calcular por bloco
 BLOCO_LEITURA = 4096
 # pasta de saida do 0_verificar_dominio (None = sem radiometria na tabela dos blocos)
-PASTA_VERIFICACAO = r"D:\Users\Cap_Almeida\Projeto\235\Verificacoes_dominio"
+PASTA_VERIFICACAO = r"D:\Users\Cap_Almeida\Projeto\113\Verificacoes_dominio"
 
 # --- sistema para onde projetar o ortomosaico, SO se ele nao estiver num sistema
 #     projetado em metros (dataset de onde copiar o sistema; por exemplo o de treino)
@@ -104,7 +100,7 @@ PASTA_MODELOS = r"D:\DL\Modelos\126_construcoes"   # (antes 126_original)
 # Inicio do nome das pastas dos modelos a avaliar. Lista vazia = todos os da pasta.
 MODELOS = ["unet_resnet50", "unet_resnet152", "deeplab_resnet101", "samlora_vit_l"]
 
-PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_construcoes"
+PASTA_AVALIACAO = r"D:\DL\Avaliacao\113_construcoes"
 
 # --- processador
 VRAM_MIN_GB = 12               # GPU com menos memoria livre do que isto -> CPU
@@ -641,7 +637,7 @@ def limpar_referencia(ref):
 # ------------------------------------------------------------------ blocos (grelha do 0_verificar)
 def blocos_grelha(orto):
     """Blocos da grelha GRELHA_BLOCOS x GRELHA_BLOCOS, com a MESMA divisao do
-    0_verificar_dominio_126_235.py (limites nos multiplos do bloco de leitura).
+    0_verificar_dominio_126_113.py (limites nos multiplos do bloco de leitura).
     Devolve lista de dict(nome, r0, r1, c0, c1, fc) - linhas/colunas do array (linha 0 = topo)."""
     r = arcpy.Raster(orto)
     W, H, G = r.width, r.height, GRELHA_BLOCOS

@@ -125,7 +125,7 @@ FERROVIA = ["Caminho_de_ferro_via_larga_unica"]
 # Ortomosaico de 5 bandas (R, G, B, NIR, nDSM) e modelos treinados com ele (2_5bandas_nDSM/43)
 ORTO_NDSM = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126_ndsm\126_nDSM_5bandas_v2.tif"
 PASTA_MODELOS_NDSM = r"D:\DL\Modelos\126_RViaria_nDSM"
-# Ortomosaico RGB de 3 bandas (6_RGB_vs_NIR/1_preparar_ortos.py) e modelos treinados com ele (3_3bandas_RGB/43)
+# Ortomosaico RGB de 3 bandas (99_RGB_vs_NIR/1_preparar_ortos.py) e modelos treinados com ele (3_3bandas_RGB/43)
 ORTO_RGB = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"
 PASTA_MODELOS_RGB = r"D:\DL\Modelos\126_RViaria_RGB"
 # Ortomosaico RGB + nDSM de 4 bandas (0_Ortomosaico/04b) e modelos treinados com ele (4_4bandas_RGB_nDSM/43)

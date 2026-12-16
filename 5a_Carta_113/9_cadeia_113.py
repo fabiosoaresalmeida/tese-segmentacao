@@ -18,7 +18,7 @@ r"""
 Tudo fica registado em log_cadeia_113.txt (nesta pasta) e nos logs de cada script.
 
 Correr numa SEGUNDA janela do Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
-    cd D:\Users\Cap_Almeida\Projeto\Python\5_Carta_113
+    cd D:\Users\Cap_Almeida\Projeto\Python\5a_Carta_113
     python 9_cadeia_113.py
 NAO fechar essa janela. Numa maquina virtual por ambiente remoto: DESLIGAR a ligacao
 (fechar a janela do Ambiente de Trabalho Remoto), NUNCA "Terminar sessao".

@@ -3,7 +3,7 @@ r"""
 3_3bandas_RGB/42_Export_RViaria_rgb.py
 Export Training Data For Deep Learning (Classified Tiles), chips 512, a partir do
 ortomosaico RGB de 3 bandas (bandas 1-3 do 126.tif, criado pelo
-6_RGB_vs_NIR/1_preparar_ortos.py), para treinar o Multi-Task Road Extractor só com RGB
+99_RGB_vs_NIR/1_preparar_ortos.py), para treinar o Multi-Task Road Extractor só com RGB
 e comparar com o MTRE de 4 bandas (RGB + NIR). Dois conjuntos binários:
   - rede_viaria: via pavimentada + não pavimentada
   - ferrovia:    caminho de ferro
@@ -35,7 +35,7 @@ arcpy.env.overwriteOutput = True
 # ---------------------------------------------------------------------------
 # CONFIGURAÇÃO
 # ---------------------------------------------------------------------------
-ORTO_RGB = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"   # 6_RGB_vs_NIR/1_preparar_ortos.py
+ORTO_RGB = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif"   # 99_RGB_vs_NIR/1_preparar_ortos.py
 ORTO_4B = r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif"     # só para as verificações
 N_BANDAS = 3
 

@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 r"""
-9_cadeia_235.py - corre SEM VIGILANCIA a avaliacao da folha 235 (varios dias).
+9_cadeia_rgb.py - corre SEM VIGILANCIA a experiencia "NIR medio vs treino so RGB"
+(U-Net R152 das construcoes): preparar ortos, exportar chips RGB, treinar, avaliar.
 
 1. VERIFICACOES no arranque (feitas logo, enquanto ainda esta ao computador):
-   - todos os scripts e o comum_235.py existem;
+   - todos os scripts, o comum_rgb.py e os scripts originais (07, 08, 09, 1_avaliar) existem;
    - nenhum script tem MODO_TESTE = True;
-   - o ortomosaico e a cartografia da 235 existem.
+   - os ortomosaicos 126 e 235 e o modelo R152 de 4 bandas existem.
    Se alguma falhar, a cadeia NAO arranca e diz porque.
 2. ESPERA que o treino em curso termine (processo ESPERAR_PID, ver no nvidia-smi a linha
    "...arcgispro-py3\python.exe") e depois mais ESPERA_FINAL_S, para a GPU libertar a memoria.
@@ -15,11 +16,11 @@ r"""
    refaz o que faltou. Depois passa ao seguinte.
 4. Mantem o Windows ACORDADO enquanto corre (nao suspende nem hiberna; o ecra pode desligar).
 
-Tudo fica registado em log_cadeia_235.txt (nesta pasta) e nos logs de cada script.
+Tudo fica registado em log_cadeia_rgb.txt (nesta pasta) e nos logs de cada script.
 
 Correr numa SEGUNDA janela do Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
-    cd D:\Users\Cap_Almeida\Projeto\Python\5_Carta_235
-    python 9_cadeia_235.py
+    cd D:\Users\Cap_Almeida\Projeto\Python\99_RGB_vs_NIR
+    python 9_cadeia_rgb.py
 NAO fechar essa janela. Numa maquina virtual por ambiente remoto: DESLIGAR a ligacao
 (fechar a janela do Ambiente de Trabalho Remoto), NUNCA "Terminar sessao".
 """
@@ -32,33 +33,36 @@ from datetime import datetime
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 
-# ATENCAO: a 235 so tem RGB (3 bandas). Os modelos atuais (4 bandas) sao ignorados pelos
-# scripts de avaliacao. Para avaliar construcoes na 235 usar a pasta 6_RGB_vs_NIR.
 # =============================== CONFIGURACAO ===============================
 SCRIPTS = [
-    "1_avaliar_construcoes_235.py",    # construcoes (o mais longo: ~1-2 dias)
-    "2_avaliar_rviaria_235.py",        # rede viaria (~10-12 h)
-    "3b_avaliar_ocupacao_235.py",      # ocupacao do solo (TTA)
+    "1_preparar_ortos.py",             # 126 RGB, 126 NIR medio, 235 NIR medio (minutos)
+    "2_exportar_chips_rgb.py",         # chips RGB com o 07 (horas, CPU)
+    "3_treinar_rgb.py",                # U-Net R152 RGB com o 08 (~14 h, GPU)
+    "4_avaliar_126.py",                # 126: NIR real vs NIR medio vs RGB, com o 09 (~2 h)
+    "5_avaliar_235_A_nir_medio.py",    # 235, solucao A (~0,5-1 dia)
+    "6_avaliar_235_B_rgb.py",          # 235, solucao B (~0,5-1 dia)
 ]
-# ja corridos: 0_verificar_dominio_126_235.py e 3a_rotulos_ocupacao_235.py
+# cada passo verifica se ja esta feito (ortos, chips, modelo) e salta-o; as avaliacoes
+# reaproveitam as classificacoes ja feitas
 
-ESPERAR_PID = None          # PID do treino em curso (nvidia-smi); None = nao esperar
+ESPERAR_PID = None          # PID de um processo a esperar (ex.: o treino em curso); None = nao esperar
 INTERVALO_S = 300           # verificar de 5 em 5 minutos
-ESPERA_FINAL_S = 180        # margem depois do fim do treino
+ESPERA_FINAL_S = 180        # margem depois do fim desse processo
 TENTATIVAS = 2              # cada script corre no maximo 2 vezes se falhar
 
 # ficheiros que tem de existir antes de arrancar
 FICHEIROS_NECESSARIOS = [
-    os.path.join(PASTA, "comum_235.py"),
+    os.path.join(PASTA, "comum_rgb.py"),
+    os.path.join(PASTA, "avaliar_235_comum.py"),
+    r"D:\Users\Cap_Almeida\Projeto\126\Ortomosaico\126.tif",
     r"D:\Users\Cap_Almeida\Projeto\235\Ortomosaico\235.tif",
-    r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\a_constr.shp",
-    r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\l_vias.shp",
-    r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\a_vegetacao.shp",
-    r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\a_hidro.shp",
+    r"D:\DL\Modelos\126_construcoes\unet_resnet152_b8_20261024_050812",
     r"D:\Users\Cap_Almeida\Projeto\235\Verificacoes_dominio\radiometria_por_orto.csv",
-    r"D:\Users\Cap_Almeida\Projeto\235\235_OcupacaoSolo\rotulos_ocupacao\rotulos_ocupacao.shp",
 ]
-LOG = os.path.join(PASTA, "log_cadeia_235.txt")
+# scripts originais que tem de existir (procurados como no comum_rgb.py)
+ORIGINAIS = ["07_exportar_chips.py", "08_treinar_modelos.py", "09_avaliar_modelos.py",
+             "1_avaliar_construcoes_235.py"]
+LOG = os.path.join(PASTA, "log_cadeia_rgb.txt")
 # ============================================================================
 
 
@@ -103,6 +107,11 @@ def verificacoes():
     for f in FICHEIROS_NECESSARIOS:
         if not os.path.exists(f):
             erros.append(f"nao existe {f}")
+    sys.path.insert(0, PASTA)
+    import comum_rgb
+    for o in ORIGINAIS:
+        if not any(os.path.exists(os.path.join(d, o)) for d in comum_rgb.PASTAS_SCRIPTS):
+            erros.append(f"nao encontrei o script original {o} em {comum_rgb.PASTAS_SCRIPTS}")
     if ESPERAR_PID is not None and not processo_ativo(ESPERAR_PID):
         erros.append(f"o processo {ESPERAR_PID} nao esta a correr (confirmar o PID no nvidia-smi, "
                      f"ou ESPERAR_PID = None se o treino ja acabou)")
@@ -116,7 +125,7 @@ def main():
         return
     acordado = manter_acordado(True)
     log("=" * 60)
-    log(f"Cadeia 235 | {len(SCRIPTS)} scripts: {SCRIPTS} | python: {sys.executable}")
+    log(f"Cadeia RGB vs NIR medio | {len(SCRIPTS)} scripts: {SCRIPTS} | python: {sys.executable}")
     log(f"Verificacoes OK | Windows mantido acordado: {'sim' if acordado else 'NAO (verificar energia)'}")
 
     if ESPERAR_PID is not None:

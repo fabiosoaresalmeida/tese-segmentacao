@@ -2,7 +2,7 @@
 
 Treino e avaliação do Multi-Task Road Extractor (MTRE) com o ortomosaico RGB de 3 bandas
 (`D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif`, bandas 1-3 do `126.tif`, criado pelo
-`6_RGB_vs_NIR/1_preparar_ortos.py`), para medir o contributo do NIR em relação aos MTRE de 4 bandas
+`99_RGB_vs_NIR/1_preparar_ortos.py`), para medir o contributo do NIR em relação aos MTRE de 4 bandas
 (`1_4bandas_NIR`):
 
 | Modelo RGB | Modelo de 4 bandas equivalente |

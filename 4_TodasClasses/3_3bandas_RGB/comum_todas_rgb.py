@@ -30,7 +30,7 @@ PASTAS_SCRIPTS = [os.path.join(TODAS, "1_4bandas_NIR"), TODAS,
 # ortomosaicos
 ORTO_126 = os.path.join(PROJETO, "126", "Ortomosaico", "126.tif")              # 4 bandas
 ORTO_126_RGB = os.path.join(PROJETO, "126", "Ortomosaico_RGB", "126.tif")      # bandas 1-3 do 126.tif
-# (o mesmo RGB do 6_RGB_vs_NIR e do MTRE_RGB; o 1_preparar_orto_rgb.py so o cria se faltar)
+# (o mesmo RGB do 99_RGB_vs_NIR e do MTRE_RGB; o 1_preparar_orto_rgb.py so o cria se faltar)
 
 # rotulos e mascara (do 52, os mesmos do modelo de 4 bandas)
 SEP = os.path.join(PROJETO, "126", "126_TodasClasses", "52_separacao")

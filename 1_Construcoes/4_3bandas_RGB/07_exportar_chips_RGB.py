@@ -8,7 +8,7 @@ r"""
    ortomosaico e a pasta de saida: edificios de treino, mascara, zona de teste, campo
    de classe, 256 px, passo 128, 0,5 m - iguais as fases A e C.
 
-Se o ortomosaico RGB ou os chips ja existirem (por exemplo, da experiencia 6_RGB_vs_NIR),
+Se o ortomosaico RGB ou os chips ja existirem (por exemplo, da experiencia 99_RGB_vs_NIR),
 sao reutilizados e verificados.
 
 Correr no Python Command Prompt do ArcGIS Pro, na pasta 1_Construcoes\4_3bandas_RGB:

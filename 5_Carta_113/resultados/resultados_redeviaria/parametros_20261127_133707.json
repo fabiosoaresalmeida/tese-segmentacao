@@ -1,0 +1,45 @@
+{
+  "corrida": "20261127_133707",
+  "folha": "113",
+  "ortomosaico": "D:\\Users\\Cap_Almeida\\Projeto\\113\\Ortomosaico\\113.tif",
+  "eixos": "D:\\Users\\Cap_Almeida\\Projeto\\M888_SHP\\113_2018_5\\l_vias.shp",
+  "transformacao": "Lisbon_Lisbon_To_WGS_1984_2",
+  "modo_teste": false,
+  "versoes": [
+    "bruto",
+    "pos",
+    "centerline"
+  ],
+  "tolerancias": [
+    2.0,
+    3.0,
+    5.0
+  ],
+  "espessura_max": 20.0,
+  "troco_min": 10.0,
+  "margem_espelho_m": 32.0,
+  "janela_suave": 3,
+  "abertura_px": 1,
+  "area_min_m2": 50.0,
+  "buraco_max_m2": 8.0,
+  "dangle_m": 15.0,
+  "travessa_max_m": 20.0,
+  "angulo_travessa": 30.0,
+  "colinear_min": 150.0,
+  "suave_m": 12.0,
+  "extender_m": 20.0,
+  "simplificar_m": 1.0,
+  "batch_inferencia": 2,
+  "padding_max": 128,
+  "larguras": {
+    "Auto_estrada": 11.0,
+    "Estrada_larga": 7.0,
+    "Estrada_estreita": 4.0,
+    "Arruamento": 5.0,
+    "Acesso_auto": 3.0,
+    "Caminho_carreteiro": 2.5,
+    "Caminho_a_pe_posto": 1.5,
+    "Caminho_de_ferro_via_larga_unica": 3.5,
+    "Estrada_com_separador": 7.0
+  }
+}

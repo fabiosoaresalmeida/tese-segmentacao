@@ -68,20 +68,14 @@ ARGS_V2_TTA = "padding 64;batch_size 4;predict_background False;test_time_augmen
 # Modelos: (rotulo, pasta do modelo, mapa previsao -> codigo da referencia, argumentos)
 # Com TTA, como na ultima avaliacao da 126 (D:\DL\Avaliacao\126_ocupacao_TTA).
 MODELOS = [
-    # sem TTA -> PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_ocupacao"
-    # ("samlora_v1",       r"D:\DL\Modelos\126_ocupacao_samlora\samlora", {0: 9}, ARGS_V1),
-    # ("unet_r50_v2",      r"D:\DL\Modelos\126_ocupacao_2v\unet_r50", {}, ARGS_V2),
-    # ("deeplabv3_r50_v2", r"D:\DL\Modelos\126_ocupacao_2v\deeplabv3_r50", {}, ARGS_V2),
-    # ("pspnet_r50_v2",    r"D:\DL\Modelos\126_ocupacao_2v\pspnet_r50", {}, ARGS_V2),
-
-    # com TTA -> PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_ocupacao_TTA"
-    ("samlora_v1_tta",       r"D:\DL\Modelos\126_ocupacao_samlora\samlora", {0: 9}, ARGS_V1_TTA),
-    ("unet_r50_v2_tta",      r"D:\DL\Modelos\126_ocupacao_2v\unet_r50", {}, ARGS_V2_TTA),
-    ("deeplabv3_r50_v2_tta", r"D:\DL\Modelos\126_ocupacao_2v\deeplabv3_r50", {}, ARGS_V2_TTA),
-    ("pspnet_r50_v2_tta",    r"D:\DL\Modelos\126_ocupacao_2v\pspnet_r50", {}, ARGS_V2_TTA),
+    # SO RGB (3 bandas): a 235 nao tem NIR. Versao 2 das classes (sem mapa), com TTA,
+    # como no 3_OcupaSolo/3_3bandas_RGB/30_avaliar_ocupacao_TTA.py
+    ("deeplabv3_r50_rgb_tta", r"D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50", {}, ARGS_V2_TTA),
+    ("samlora_rgb_tta",       r"D:\DL\Modelos\126_ocupacao_RGB\samlora", {}, ARGS_V2_TTA),
+    ("unet_r50_rgb_tta",      r"D:\DL\Modelos\126_ocupacao_RGB\unet_r50", {}, ARGS_V2_TTA),
 ]
 
-PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_ocupacao_TTA"
+PASTA_AVALIACAO = r"D:\DL\Avaliacao\235_ocupacao_RGB_TTA"
 
 # Classes, exclusoes e agrupamentos (iguais ao 30)
 CLASSES = {1: "Vinha", 2: "Pomar_vinha", 3: "Pomar", 4: "Arvoredo_denso",

@@ -32,13 +32,13 @@ from datetime import datetime
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
 
-# ATENCAO: a 235 so tem RGB (3 bandas). Os modelos atuais (4 bandas) sao ignorados pelos
-# scripts de avaliacao. Para avaliar construcoes na 235 usar a pasta 99_RGB_vs_NIR.
 # =============================== CONFIGURACAO ===============================
 SCRIPTS = [
     "1_avaliar_construcoes_235.py",    # construcoes (o mais longo: ~1-2 dias)
+    "1b_cobertura_construcoes_235.py", # cobertura 10-50 % e IoU 0,3 (minutos; usa a gdb do 1)
     "2_avaliar_rviaria_235.py",        # rede viaria (~10-12 h)
     "3b_avaliar_ocupacao_235.py",      # ocupacao do solo (TTA)
+    "3c_agregacoes_ocupacao_235.py",   # agregacoes de classes (segundos; usa as matrizes do 3b)
 ]
 # ja corridos: 0_verificar_dominio_126_235.py e 3a_rotulos_ocupacao_235.py
 
@@ -57,6 +57,14 @@ FICHEIROS_NECESSARIOS = [
     r"D:\Users\Cap_Almeida\Projeto\M888_SHP\235_2020_5\a_hidro.shp",
     r"D:\Users\Cap_Almeida\Projeto\235\Verificacoes_dominio\radiometria_por_orto.csv",
     r"D:\Users\Cap_Almeida\Projeto\235\235_OcupacaoSolo\rotulos_ocupacao\rotulos_ocupacao.shp",
+    # modelos so RGB
+    r"D:\DL\Modelos\126_construcoes_rgb_e50_pa",
+    r"D:\DL\Modelos\126_construcoes_rgb",
+    r"D:\DL\Modelos\126_RViaria_RGB\mtre_rede_viaria_rgb_resnet50_b8_lrauto_treino_20261129_2012",
+    r"D:\DL\Modelos\126_RViaria_RGB\mtre_ferrovia_rgb_resnet50_b8_lrauto_treino_20261130_1308",
+    r"D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50",
+    r"D:\DL\Modelos\126_ocupacao_RGB\samlora",
+    r"D:\DL\Modelos\126_ocupacao_RGB\unet_r50",
 ]
 LOG = os.path.join(PASTA, "log_cadeia_235.txt")
 # ============================================================================

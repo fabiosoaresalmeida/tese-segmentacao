@@ -122,6 +122,8 @@ Para avaliar os modelos fora da folha 126 foram preparados os ortomosaicos de ou
 | 364 | R, G, B | 0,5 m, margem de 5 m | WGS84 Militares IGeoE, parâmetros exatos ("unnamed") | Project Raster | mosaico com a margem (32 020 × 20 020 px) |
 | 442 | R, G, B | 0,5 m, margem de 5 m | Datum Lisboa / Portuguese National Grid | Warp | ortofotos de 2007 com o sistema errado nos ficheiros (ver abaixo) |
 
+Nas folhas 178 e 364 (sistema "unnamed" igual ao que a 442 trazia) a orto foi comparada com a cartografia de referência e coincide: ao contrário da 442, as coordenadas estão mesmo em WGS84 Militares IGeoE.
+
 "Warp" quer dizer que o *Project Raster* devolveu um raster vazio (acontece com o Datum Lisboa com meridiano de Lisboa) e o `04c` reprojetou o nDSM com *Warp*, usando 121 pontos de controlo transformados com `Lisbon_To_ETRS_1989_4` e um polinómio de 2.ª ordem (erro máximo de 3 a 4 cm).
 
 ### Folha 289 – tiles sem sistema de coordenadas

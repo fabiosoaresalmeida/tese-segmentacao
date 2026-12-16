@@ -82,7 +82,9 @@ VIAS = ["Auto_estrada", "Estrada_larga", "Estrada_estreita", "Arruamento",
         "Acesso_auto", "Caminho_carreteiro", "Caminho_a_pe_posto",
         "Estrada_com_separador"]                 # nao existe na 126 (regra da 113)
 FERROVIA = ["Caminho_de_ferro_via_larga_unica",
-            "Caminho_de_ferro_via_larga_dupla"]   # dupla: nao existe na 126 (regra da 364)
+            "Caminho_de_ferro_via_larga_dupla",   # dupla: nao existe na 126 (regra da 364)
+            "Caminho_de_ferro_via_estreita",      # so na 442
+            "Linha_de_metro"]                     # so na 442
 
 MODELOS = {
     # SO RGB (3 bandas): a 442 nao tem NIR. Nao ha U-Net da rede viaria treinado so com RGB.
@@ -116,6 +118,8 @@ LARGURA = {
     "Caminho_a_pe_posto": 1.5,
     "Caminho_de_ferro_via_larga_unica": 3.5,
     "Caminho_de_ferro_via_larga_dupla": 3.5,   # regra da 364: mesma largura da via unica
+    "Caminho_de_ferro_via_estreita": 3.5,      # so na 442: mesma largura da via unica
+    "Linha_de_metro": 3.5,                     # so na 442: mesma largura da via unica
     "Estrada_com_separador": 7.0,   # nova face a 126 (confirmado na 113): 7 m, como a estrada larga
 }
 DESVIO_EIXO = 0.75

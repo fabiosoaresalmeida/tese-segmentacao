@@ -71,6 +71,8 @@ ESTRADAS_LARGURA = {
     "Caminho_a_pe_posto": 1.5,
     "Caminho_de_ferro_via_larga_unica": 3.5,
     "Caminho_de_ferro_via_larga_dupla": 3.5,   # regra da 364: mesma largura da via unica
+    "Caminho_de_ferro_via_estreita": 3.5,      # so na 442: mesma largura da via unica
+    "Linha_de_metro": 3.5,                     # so na 442: mesma largura da via unica
     "Estrada_com_separador": 7.0,   # nova face a 126 (confirmado na 113): 7 m
 }
 ESTRADAS_LARGURA_DEFEITO = 3.0
@@ -89,7 +91,10 @@ VEG_MAP = {
     "A_Jardim_ou_horta": 8,          # nao existe na 126: Ignorar (regra da 113)
 }
 AGUA_MAP = {"A_Albufeira": 7, "A_Rio_de_duas_margens": 7, "A_Lagoa": 7,
-            "A_Vala_larga": 7}       # nao existe na 126 (regra da 113)
+            "A_Vala_larga": 7,       # nao existe na 126 (regra da 113)
+            "A_Limite_de_marinha": 7,              # so na 442: salinas -> Agua
+            "A_Limite_de_cobre_e_descobre": 8}     # so na 442: entre-mares -> Ignorar
+#   (as de classe 8 da hidrografia passam para a camada Ignorar, que ganha a agua)
 # regra da 364: A_Clareira (vegetacao) e A_Limite_de_arrozal (hidrografia) ficam de proposito fora
 # dos mapeamentos -> caem em Sem_representacao (o aviso "sem classe" e esperado).
 IGNORE = 8
@@ -232,9 +237,16 @@ def main():
     for fc in (veg, agua):
         keep_fields(fc)
 
-    # --- Ignorar: construções + estradas, dissolvido (sem sobreposições internas)
+    # --- 442: hidrografia mapeada para Ignorar (entre-mares) sai da agua e vai para o Ignorar
+    hid_ign = os.path.join(gdb, "hidro_ignorar")
+    arcpy.analysis.Select(agua, hid_ign, f"classe = {IGNORE}")
+    agua_sem8 = os.path.join(gdb, "agua_sem8")
+    arcpy.analysis.Select(agua, agua_sem8, f"classe <> {IGNORE}")
+    agua = agua_sem8
+
+    # --- Ignorar: construções + estradas (+ entre-mares), dissolvido (sem sobreposições internas)
     ign_m = os.path.join(gdb, "ignorar_merge")
-    arcpy.management.Merge([constr, est], ign_m)
+    arcpy.management.Merge([constr, est, hid_ign], ign_m)
     ign = os.path.join(gdb, "ignorar")
     arcpy.analysis.PairwiseDissolve(ign_m, ign, "classe", multi_part="SINGLE_PART")
 

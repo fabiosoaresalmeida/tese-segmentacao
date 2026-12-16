@@ -82,7 +82,8 @@ NOME_REFERENCIA  = "edicao"
 #     False = a REFERENCIA_NOVA ja esta limpa
 LIMPAR_REFERENCIA = True
 CAMPO_CLASSE = "source"
-PALAVRAS_EXCLUIR = ["campo", "limite", "piscina", "electrica"]
+PALAVRAS_EXCLUIR = ["campo", "limite", "piscina", "electrica",
+                    "tiro"]   # so na 442: A_Carreira_de_tiro (area aberta, como na 178)
 
 # --- metricas por bloco (so com ZONA_AVALIACAO = None)
 #     GRELHA_BLOCOS e BLOCO_LEITURA iguais ao GRELHA e BLOCO do 0_verificar_dominio

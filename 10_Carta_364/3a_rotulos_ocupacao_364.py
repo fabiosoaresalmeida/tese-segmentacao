@@ -70,6 +70,7 @@ ESTRADAS_LARGURA = {
     "Caminho_carreteiro": 2.5,
     "Caminho_a_pe_posto": 1.5,
     "Caminho_de_ferro_via_larga_unica": 3.5,
+    "Caminho_de_ferro_via_larga_dupla": 3.5,   # so na 364: mesma largura da via unica
     "Estrada_com_separador": 7.0,   # nova face a 126 (confirmado na 113): 7 m
 }
 ESTRADAS_LARGURA_DEFEITO = 3.0
@@ -89,6 +90,8 @@ VEG_MAP = {
 }
 AGUA_MAP = {"A_Albufeira": 7, "A_Rio_de_duas_margens": 7, "A_Lagoa": 7,
             "A_Vala_larga": 7}       # nao existe na 126 (regra da 113)
+# 364: A_Clareira (vegetacao) e A_Limite_de_arrozal (hidrografia) ficam de proposito fora
+# dos mapeamentos -> caem em Sem_representacao (o aviso "sem classe" e esperado).
 IGNORE = 8
 SEM_REPR = 9
 

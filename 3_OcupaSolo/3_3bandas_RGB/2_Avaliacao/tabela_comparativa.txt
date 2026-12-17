@@ -1,0 +1,18 @@
+AVALIACAO DOS MODELOS DE OCUPACAO DO SOLO - total das ortos de teste
+Data: 2026-12-17 09:17 | referencia: D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet\rotulos_teste.shp
+
+AGRUPAMENTO: completa  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+--------------------------------------------------------------------------------------------------------------------------------------------
+samlora_rgb_tta         0.801  0.747  0.561  0.678  0.672 |      0.888     0.691     0.285     0.810     0.180     0.759     0.974     0.790
+deeplabv3_r50_rgb_tta   0.771  0.711  0.533  0.638  0.660 |      0.860     0.648     0.234     0.779     0.340     0.725     0.933     0.761
+unet_r50_rgb_tta        0.757  0.697  0.530  0.627  0.664 |      0.869     0.619     0.347     0.780     0.355     0.691     0.918     0.733
+
+AGRUPAMENTO: generalizada  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+----------------------------------------------------------------------------------------------------------------------------------
+samlora_rgb_tta         0.833  0.770  0.573  0.729  0.674 |      0.918     0.285     0.810     0.180     0.759     0.974     0.790
+deeplabv3_r50_rgb_tta   0.813  0.742  0.551  0.698  0.668 |      0.904     0.234     0.779     0.340     0.725     0.933     0.761
+unet_r50_rgb_tta        0.802  0.727  0.549  0.684  0.675 |      0.901     0.347     0.780     0.355     0.691     0.918     0.733
+
+OA: exatidao global. kappa: coeficiente kappa. mIoU: IoU medio das classes. fwIoU: IoU ponderado pela area de cada classe. F1mac: F1 medio das classes. Excluidos da avaliacao: pixeis da referencia com [0, 8] e fora da zona de teste.

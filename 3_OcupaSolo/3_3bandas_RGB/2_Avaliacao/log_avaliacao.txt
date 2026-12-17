@@ -1,0 +1,81 @@
+[2026-12-17 07:20:40] ============================================================
+[2026-12-17 07:20:40] Avaliacao iniciada | modo_teste=False | forcar_cpu=False | modelos=['deeplabv3_r50_rgb_tta', 'samlora_rgb_tta', 'unet_r50_rgb_tta']
+[2026-12-17 07:20:40] ORTOMOSAICO: D:\Users\Cap_Almeida\Projeto\126\Ortomosaico_RGB\126.tif | 3 bandas | pixel 0.5 m
+[2026-12-17 07:20:41] GPU: 15.6 GB livres -> GPU (verificado antes de cada orto)
+[2026-12-17 07:20:42]    a recortar 126-I-3 com 256 m de contexto
+[2026-12-17 07:21:05]    126-I-3: 37,269,610 pixeis avaliados | excluidos: 2,730,389 Ignorar/residuais, 1 sem referencia
+[2026-12-17 07:21:05]    a recortar 126-II-4 com 256 m de contexto
+[2026-12-17 07:21:27]    126-II-4: 38,060,131 pixeis avaliados | excluidos: 1,939,868 Ignorar/residuais, 1 sem referencia
+[2026-12-17 07:21:28]    a recortar 126-IV-3 com 256 m de contexto
+[2026-12-17 07:21:56]       bordas espelhadas: esquerda 512 px
+[2026-12-17 07:22:04]    126-IV-3: 38,271,455 pixeis avaliados | excluidos: 1,728,544 Ignorar/residuais, 1 sem referencia
+[2026-12-17 07:22:04] MODELO deeplabv3_r50_rgb_tta | D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50\deeplabv3_r50.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-12-17 07:22:04]    bandas: modelo 3 | orto de teste 3
+[2026-12-17 07:22:04]       processador: GPU (GPU com 15.6 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 07:29:21]    126-I-3: classificacao em 7.3 min (GPU)
+[2026-12-17 07:29:23]    126-I-3 | completa: OA=0.847 kappa=0.745 mIoU=0.489 F1macro=0.608
+[2026-12-17 07:29:23]    126-I-3 | generalizada: OA=0.873 kappa=0.773 mIoU=0.526 F1macro=0.638
+[2026-12-17 07:29:23]       processador: GPU (GPU com 15.6 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 07:34:30]    126-II-4: classificacao em 5.1 min (GPU)
+[2026-12-17 07:34:32]    126-II-4 | completa: OA=0.735 kappa=0.664 mIoU=0.551 F1macro=0.680
+[2026-12-17 07:34:32]    126-II-4 | generalizada: OA=0.833 kappa=0.729 mIoU=0.584 F1macro=0.697
+[2026-12-17 07:34:32]       processador: GPU (GPU com 15.6 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 07:39:45]    126-IV-3: classificacao em 5.2 min (GPU)
+[2026-12-17 07:39:47]    126-IV-3 | completa: OA=0.731 kappa=0.636 mIoU=0.398 F1macro=0.524
+[2026-12-17 07:39:47]    126-IV-3 | generalizada: OA=0.736 kappa=0.642 mIoU=0.450 F1macro=0.586
+[2026-12-17 07:39:47]    TOTAL deeplabv3_r50_rgb_tta | completa: OA=0.771 kappa=0.711 mIoU=0.533 fwIoU=0.638 F1macro=0.660
+[2026-12-17 07:39:47]    TOTAL deeplabv3_r50_rgb_tta | generalizada: OA=0.813 kappa=0.742 mIoU=0.551 fwIoU=0.698 F1macro=0.668
+[2026-12-17 07:39:47] MODELO samlora_rgb_tta | D:\DL\Modelos\126_ocupacao_RGB\samlora\samlora.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-12-17 07:39:47]    bandas: modelo 3 | orto de teste 3
+[2026-12-17 07:39:47]       processador: GPU (GPU com 15.6 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 07:54:08]    126-I-3: classificacao em 14.4 min (GPU)
+[2026-12-17 07:54:09]    126-I-3: AVISO previsoes fora das classes avaliadas (% dos pixeis avaliados): 8: 1.46%
+[2026-12-17 07:54:10]    126-I-3 | completa: OA=0.857 kappa=0.764 mIoU=0.473 F1macro=0.563
+[2026-12-17 07:54:10]    126-I-3 | generalizada: OA=0.874 kappa=0.779 mIoU=0.503 F1macro=0.583
+[2026-12-17 07:54:10]       processador: GPU (GPU com 15.0 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 08:08:28]    126-II-4: classificacao em 14.3 min (GPU)
+[2026-12-17 08:08:29]    126-II-4: AVISO previsoes fora das classes avaliadas (% dos pixeis avaliados): 8: 1.24%
+[2026-12-17 08:08:29]    126-II-4 | completa: OA=0.766 kappa=0.705 mIoU=0.596 F1macro=0.720
+[2026-12-17 08:08:29]    126-II-4 | generalizada: OA=0.845 kappa=0.756 mIoU=0.625 F1macro=0.735
+[2026-12-17 08:08:30]       processador: GPU (GPU com 15.0 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 08:22:53]    126-IV-3: classificacao em 14.4 min (GPU)
+[2026-12-17 08:22:53]    126-IV-3: AVISO previsoes fora das classes avaliadas (% dos pixeis avaliados): 8: 0.86%
+[2026-12-17 08:22:54]    126-IV-3 | completa: OA=0.781 kappa=0.690 mIoU=0.426 F1macro=0.533
+[2026-12-17 08:22:54]    126-IV-3 | generalizada: OA=0.782 kappa=0.691 mIoU=0.464 F1macro=0.567
+[2026-12-17 08:22:54]    TOTAL samlora_rgb_tta | completa: OA=0.801 kappa=0.747 mIoU=0.561 fwIoU=0.678 F1macro=0.672
+[2026-12-17 08:22:54]    TOTAL samlora_rgb_tta | generalizada: OA=0.833 kappa=0.770 mIoU=0.573 fwIoU=0.729 F1macro=0.674
+[2026-12-17 08:22:54] MODELO unet_r50_rgb_tta | D:\DL\Modelos\126_ocupacao_RGB\unet_r50\unet_r50.emd | mapa das previsoes: nenhum | padding 64;batch_size 4;predict_background False;test_time_augmentation True
+[2026-12-17 08:22:54]    bandas: modelo 3 | orto de teste 3
+[2026-12-17 08:22:55]       processador: GPU (GPU com 15.0 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 08:41:13]    126-I-3: classificacao em 18.3 min (GPU)
+[2026-12-17 08:41:15]    126-I-3 | completa: OA=0.855 kappa=0.763 mIoU=0.493 F1macro=0.597
+[2026-12-17 08:41:15]    126-I-3 | generalizada: OA=0.886 kappa=0.794 mIoU=0.528 F1macro=0.625
+[2026-12-17 08:41:15]       processador: GPU (GPU com 15.0 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 08:59:23]    126-II-4: classificacao em 18.1 min (GPU)
+[2026-12-17 08:59:25]    126-II-4 | completa: OA=0.726 kappa=0.655 mIoU=0.553 F1macro=0.696
+[2026-12-17 08:59:25]    126-II-4 | generalizada: OA=0.819 kappa=0.711 mIoU=0.584 F1macro=0.713
+[2026-12-17 08:59:25]       processador: GPU (GPU com 15.0 GB livres; minimo para usar a GPU: 12 GB)
+[2026-12-17 09:17:37]    126-IV-3: classificacao em 18.2 min (GPU)
+[2026-12-17 09:17:38]    126-IV-3 | completa: OA=0.692 kappa=0.595 mIoU=0.375 F1macro=0.493
+[2026-12-17 09:17:38]    126-IV-3 | generalizada: OA=0.704 kappa=0.609 mIoU=0.420 F1macro=0.553
+[2026-12-17 09:17:38]    TOTAL unet_r50_rgb_tta | completa: OA=0.757 kappa=0.697 mIoU=0.530 fwIoU=0.627 F1macro=0.664
+[2026-12-17 09:17:38]    TOTAL unet_r50_rgb_tta | generalizada: OA=0.802 kappa=0.727 mIoU=0.549 fwIoU=0.684 F1macro=0.675
+[2026-12-17 09:17:38] AVALIACAO DOS MODELOS DE OCUPACAO DO SOLO - total das ortos de teste
+Data: 2026-12-17 09:17 | referencia: D:\Users\Cap_Almeida\Projeto\126\126_OcupacaoSolo\32_separacao_unet\rotulos_teste.shp
+
+AGRUPAMENTO: completa  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |      Vinha Pomar_vin     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+--------------------------------------------------------------------------------------------------------------------------------------------
+samlora_rgb_tta         0.801  0.747  0.561  0.678  0.672 |      0.888     0.691     0.285     0.810     0.180     0.759     0.974     0.790
+deeplabv3_r50_rgb_tta   0.771  0.711  0.533  0.638  0.660 |      0.860     0.648     0.234     0.779     0.340     0.725     0.933     0.761
+unet_r50_rgb_tta        0.757  0.697  0.530  0.627  0.664 |      0.869     0.619     0.347     0.780     0.355     0.691     0.918     0.733
+
+AGRUPAMENTO: generalizada  (F1 por classe a direita)
+modelo                     OA  kappa   mIoU  fwIoU  F1mac |  Vinha+Pom     Pomar Arvoredo_ Arvoredo_ Mato_dens      Agua Sem_repre
+----------------------------------------------------------------------------------------------------------------------------------
+samlora_rgb_tta         0.833  0.770  0.573  0.729  0.674 |      0.918     0.285     0.810     0.180     0.759     0.974     0.790
+deeplabv3_r50_rgb_tta   0.813  0.742  0.551  0.698  0.668 |      0.904     0.234     0.779     0.340     0.725     0.933     0.761
+unet_r50_rgb_tta        0.802  0.727  0.549  0.684  0.675 |      0.901     0.347     0.780     0.355     0.691     0.918     0.733
+
+OA: exatidao global. kappa: coeficiente kappa. mIoU: IoU medio das classes. fwIoU: IoU ponderado pela area de cada classe. F1mac: F1 medio das classes. Excluidos da avaliacao: pixeis da referencia com [0, 8] e fora da zona de teste.
+[2026-12-17 09:17:38] Avaliacao terminada

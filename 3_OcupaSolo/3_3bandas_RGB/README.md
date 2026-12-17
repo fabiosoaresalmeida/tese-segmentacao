@@ -47,6 +47,36 @@ Tempo total: 32,8 h no 1.º treino e 63,5 h no 2.º. Cada treino tem um par de f
 
 Comparação com 4 bandas (R, G, B, NIR): a exatidão de validação é praticamente a mesma sem o NIR. Na DeepLabV3 é 0,797 contra 0,791, no SAMLoRA 0,791 contra 0,764 (este treinado com o sem representação como 0) e na U-Net 0,697 contra 0,707. A comparação que conta é a do teste (30 TTA e 33).
 
+## Resultados no teste (`2_Avaliacao/`)
+
+Avaliação com TTA (17/12/2026), total das 3 ortos de teste, agrupamento "completa". Entre parênteses, a diferença face ao mesmo modelo com 4 bandas (R, G, B, NIR), com TTA, em pontos:
+
+| Modelo | OA | Kappa | mIoU | fwIoU | F1 macro |
+|---|---|---|---|---|---|
+| SAMLoRA | **0,801** (+2,1) | **0,747** (+2,6) | **0,561** (+2,0) | **0,678** (+2,3) | **0,672** (+1,5) |
+| DeepLabV3 | 0,771 (−0,1) | 0,711 (−0,4) | 0,533 (+0,1) | 0,638 (−0,3) | 0,660 (+0,5) |
+| U-Net | 0,757 (+0,6) | 0,697 (+0,4) | 0,530 (−0,2) | 0,627 (+0,3) | 0,664 (−0,2) |
+
+F1 por classe (entre parênteses, 4 bandas com TTA):
+
+| Classe | SAMLoRA | DeepLabV3 | U-Net |
+|---|---|---|---|
+| Vinha | 0,888 (0,883) | 0,860 (0,868) | 0,869 (0,870) |
+| Pomar e vinha | 0,691 (0,672) | 0,648 (0,681) | 0,619 (0,645) |
+| Pomar | 0,285 (0,155) | 0,234 (0,238) | 0,347 (0,352) |
+| Arvoredo denso | 0,810 (0,783) | 0,779 (0,792) | 0,780 (0,773) |
+| Arvoredo esparso | 0,180 (0,316) | 0,340 (0,273) | 0,355 (0,359) |
+| Mato denso | 0,759 (0,714) | 0,725 (0,709) | 0,691 (0,667) |
+| Água | 0,974 (0,968) | 0,933 (0,937) | 0,918 (0,937) |
+| Sem representação | 0,790 (0,767) | 0,761 (0,747) | 0,733 (0,723) |
+
+No agrupamento "generalizada", a OA sobe para 0,833 (SAMLoRA), 0,813 (DeepLabV3) e 0,802 (U-Net). O SAMLoRA prevê a classe Ignorar (8) em 1,2 % dos píxeis avaliados, que contam como erro.
+
+Leitura:
+- O NIR não faz falta. A DeepLabV3 e a U-Net ficam iguais às de 4 bandas, com diferenças abaixo de 1 ponto, e o SAMLoRA RGB é o melhor modelo individual de todas as combinações de bandas. Também fica à frente do SAMLoRA de 5 bandas (+1,2 de OA, +1,7 de mIoU), que tem a mesma codificação do sem representação. A comparação com o SAMLoRA de 4 bandas mistura o efeito do NIR com o dessa codificação.
+- A exceção é o Arvoredo esparso no SAMLoRA: quase não é previsto (F1 0,180, recall 0,11), contra 0,316 com 4 bandas. Na DeepLabV3 e na U-Net esta classe até sobe ou fica igual.
+- A DeepLabV3 da época 8 (`deeplabv3_r50_anterior_20261205`) não foi avaliada. Para a comparar no teste, descomentar a linha correspondente no 30 TTA.
+
 ## Novo treino da DeepLabV3
 
 O primeiro treino da DeepLabV3 RGB (05/12/2026) parou na época 8 pela paragem antecipada. A melhor época foi a 2, com três épocas de treino útil. O `REFAZER` do 25 treinou-a de novo (10/12/2026) e guardou o modelo antigo em `deeplabv3_r50_anterior_20261205`, para o poder avaliar e comparar (linha comentada no 30 TTA). O novo treino usou a mesma paragem antecipada das outras versões e durou 20 h, como a DeepLabV3 de 4 bandas (21,6 h, 50 épocas), em vez de parar no início. A exatidão de validação passou de 0,654 para 0,797, ao nível das de 4 bandas (0,791) e de 5 bandas (0,780). O primeiro treino foi, portanto, uma paragem prematura e não um limite do RGB.

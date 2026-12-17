@@ -31,6 +31,20 @@ Tudo o resto é igual às outras versões:
 
 Tal como no NIR das versões de 4 e 5 bandas, os pesos da primeira camada para a banda do nDSM não existem no modelo pré-treinado e começam aleatórios. Essa camada é treinável.
 
+## Treino (`1_Resultados_Treino/`)
+
+12–17/12/2026, lote 8, 4 bandas usadas (`ExtractBands [0, 1, 2, 3]`), paragem antecipada `STOP_TRAINING`:
+
+| Modelo | Início | Tempo | Exatidão de validação | RGB | 4 bandas (NIR) | 5 bandas (NIR + nDSM) |
+|---|---|---|---|---|---|---|
+| DeepLabV3 | 12/12 19:42 | 1254,7 min (20,9 h) | 0,785 | 0,797 | 0,791 | 0,780 |
+| SAMLoRA | 13/12 16:37 | 1766,8 min (29,4 h) | 0,780 | 0,791 | 0,764 ¹ | 0,782 |
+| U-Net | 14/12 22:03 | 3436,2 min (57,3 h) | 0,721 | 0,697 | 0,707 | — |
+
+¹ Treinado com o sem representação como 0, por isso só indicativo.
+
+Tempo total: 107,6 h. Na validação, juntar o nDSM ao RGB tira cerca de 1 ponto à DeepLabV3 e ao SAMLoRA e dá +2,4 à U-Net. As diferenças entre combinações de bandas são de 1–2 pontos, e a validação é otimista (os chips sobrepõem-se), por isso a comparação que conta é a do teste.
+
 ## Ordem de execução
 
 | Passo | Script | Tempo |

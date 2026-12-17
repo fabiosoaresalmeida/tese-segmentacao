@@ -69,7 +69,7 @@ ARGS_V2_TTA = "padding 64;batch_size 4;predict_background False;test_time_augmen
 # Com TTA, como na ultima avaliacao da 126 (D:\DL\Avaliacao\126_ocupacao_TTA).
 MODELOS = [
     # SO RGB (3 bandas): a 364 nao tem NIR. Versao 2 das classes (sem mapa), com TTA,
-    # como no 3_OcupaSolo/3_3bandas_RGB/30_avaliar_ocupacao_TTA.py
+    # como no 03_OcupaSolo/3_3bandas_RGB/30_avaliar_ocupacao_TTA.py
     ("deeplabv3_r50_rgb_tta", r"D:\DL\Modelos\126_ocupacao_RGB\deeplabv3_r50", {}, ARGS_V2_TTA),
     ("samlora_rgb_tta",       r"D:\DL\Modelos\126_ocupacao_RGB\samlora", {}, ARGS_V2_TTA),
     ("unet_r50_rgb_tta",      r"D:\DL\Modelos\126_ocupacao_RGB\unet_r50", {}, ARGS_V2_TTA),

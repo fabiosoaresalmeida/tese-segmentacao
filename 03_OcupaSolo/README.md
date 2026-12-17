@@ -12,8 +12,8 @@ Foram comparadas quatro arquiteturas (U-Net, DeepLabV3, PSPNet e SAMLoRA), a inf
 | **5 bandas + TTA** | Ortofotografia + nDSM | os mesmos 2 modelos |
 | **3 bandas (RGB)** | Ortofotografia R, G, B (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) |
 | **3 bandas + TTA** | Ortofotografia R, G, B | os mesmos 3 modelos |
-| **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) — treinados, por avaliar |
-| **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 3 modelos — por avaliar |
+| **RGB + nDSM** | Ortofotografia R, G, B + nDSM (sem o NIR) | DeepLabV3 e U-Net (ResNet-50), SAMLoRA (ViT-B) |
+| **RGB + nDSM + TTA** | Ortofotografia R, G, B + nDSM | os mesmos 3 modelos |
 | **Ensemble** | classificações dos modelos de 4 bandas | maioria, ponderado, especialista, maioria + especialista |
 
 ## Classes
@@ -182,18 +182,21 @@ Total das três ortofotos de teste, agrupamento "completa".
 | | **5** | não | 0,786 | 0,727 | 0,542 | 0,658 | 0,658 |
 | | 5 | sim | 0,789 | 0,731 | 0,544 | 0,661 | 0,660 |
 | SAMLoRA ViT-B | **RGB** | **sim** | **0,801** | **0,747** | **0,561** | **0,678** | **0,672** |
+| | RGB + nDSM | sim | 0,792 | 0,735 | 0,543 | 0,665 | 0,654 |
 | DeepLabV3 ResNet-50 | 4 | não | 0,766 | 0,706 | 0,524 | 0,633 | 0,648 |
 | | 4 | sim | 0,772 | 0,715 | 0,532 | 0,641 | 0,655 |
 | | 5 | não | 0,759 | 0,699 | 0,515 | 0,632 | 0,636 |
 | | 5 | sim | 0,766 | 0,707 | 0,521 | 0,640 | 0,642 |
 | | RGB | sim | 0,771 | 0,711 | 0,533 | 0,638 | 0,660 |
+| | RGB + nDSM | sim | 0,780 | 0,724 | 0,538 | 0,652 | 0,660 |
 | U-Net ResNet-50 | 4 | não | 0,740 | 0,679 | 0,518 | 0,611 | 0,652 |
 | | 4 | sim | 0,751 | 0,693 | 0,532 | 0,624 | 0,666 |
 | | RGB | sim | 0,757 | 0,697 | 0,530 | 0,627 | 0,664 |
+| | RGB + nDSM | sim | 0,769 | 0,713 | 0,537 | 0,643 | 0,667 |
 | PSPNet ResNet-50 | 4 | não | 0,723 | 0,660 | 0,499 | 0,586 | 0,640 |
 | | 4 | sim | 0,728 | 0,667 | 0,505 | 0,593 | 0,645 |
 
-¹ Treinado com o sem representação = 0 (1.º treino); os outros com 9. Bandas: 4 = R, G, B, NIR; 5 = 4 + nDSM; RGB = só R, G, B. Ver "Codificação do sem representação".
+¹ Treinado com o sem representação = 0 (1.º treino); os outros com 9. Bandas: 4 = R, G, B, NIR; 5 = 4 + nDSM; RGB = só R, G, B; RGB + nDSM = R, G, B, nDSM. Ver "Codificação do sem representação".
 
 F1 por classe (sem TTA):
 
@@ -230,6 +233,7 @@ Concordância entre os 4 modelos (exatidão da maioria em cada nível):
 
 - O **SAMLoRA RGB com TTA** é o melhor modelo individual em todas as métricas globais (OA 0,801, mIoU 0,561, F1 macro 0,672). Entre os modelos de 4 bandas, o SAMLoRA foi o melhor em OA e mIoU e a **U-Net** teve o melhor F1 macro com TTA, por ser a melhor nas classes raras (Pomar, Arvoredo esparso).
 - **Sem o NIR** os resultados não pioram. Na DeepLabV3 e na U-Net ficam iguais às 4 bandas (±0,6 pontos), e o SAMLoRA melhora (+2,1 de OA, +2,0 de mIoU face às 4 bandas; +1,2 e +1,7 face às 5 bandas, ambos com o sem representação = 9). A exceção é o Arvoredo esparso no SAMLoRA (F1 0,180 contra 0,316 com 4 bandas), que deixa de ser previsto.
+- **RGB + nDSM** confirma que o nDSM não traz ganho consistente: melhora ligeiramente as redes ResNet (DeepLabV3 +0,5 e U-Net +0,7 pontos de mIoU face ao RGB) e piora o SAMLoRA (−1,8). É o padrão inverso do que se viu ao juntar o nDSM às 4 bandas, por isso estas diferenças são ruído da ordem de 1–2 pontos e não um efeito do nDSM.
 - O **ensemble maioria + especialista** foi o melhor resultado global: +3,5 pontos de mIoU e +4,6 de F1 macro face ao melhor modelo individual sem TTA, sobretudo no Pomar e no Arvoredo esparso.
 - A **concordância** é uma boa medida de confiança: onde os 4 modelos concordam (62 % da área) a exatidão é de 91 %; as zonas com 2 ou menos modelos de acordo (16 %) concentram a revisão na edição.
 - O **TTA** melhorou as métricas globais de todos os modelos (+0,2 a +1,4 pontos de mIoU), sem alterar a ordem entre arquiteturas, com 3 a 4 vezes o tempo de inferência. Por classe nem sempre melhora (o Pomar desceu nos dois SAMLoRA).

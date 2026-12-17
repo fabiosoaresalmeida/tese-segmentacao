@@ -45,6 +45,36 @@ Tal como no NIR das versões de 4 e 5 bandas, os pesos da primeira camada para a
 
 Tempo total: 107,6 h. Na validação, juntar o nDSM ao RGB tira cerca de 1 ponto à DeepLabV3 e ao SAMLoRA e dá +2,4 à U-Net. As diferenças entre combinações de bandas são de 1–2 pontos, e a validação é otimista (os chips sobrepõem-se), por isso a comparação que conta é a do teste.
 
+## Resultados no teste (`2_Avaliacao/`)
+
+Avaliação com TTA (17/12/2026), total das 3 ortos de teste, agrupamento "completa". Entre parênteses, a diferença face ao mesmo modelo só com RGB, com TTA, em pontos:
+
+| Modelo | OA | Kappa | mIoU | fwIoU | F1 macro |
+|---|---|---|---|---|---|
+| SAMLoRA | **0,792** (−0,9) | **0,735** (−1,2) | **0,543** (−1,8) | **0,665** (−1,3) | 0,654 (−1,8) |
+| DeepLabV3 | 0,780 (+0,9) | 0,724 (+1,3) | 0,538 (+0,5) | 0,652 (+1,4) | 0,660 (0,0) |
+| U-Net | 0,769 (+1,2) | 0,713 (+1,6) | 0,537 (+0,7) | 0,643 (+1,6) | **0,667** (+0,3) |
+
+F1 por classe (entre parênteses, só RGB com TTA):
+
+| Classe | SAMLoRA | DeepLabV3 | U-Net |
+|---|---|---|---|
+| Vinha | 0,882 (0,888) | 0,877 (0,860) | 0,882 (0,869) |
+| Pomar e vinha | 0,651 (0,691) | 0,683 (0,648) | 0,673 (0,619) |
+| Pomar | 0,225 (0,285) | 0,189 (0,234) | 0,326 (0,347) |
+| Arvoredo denso | 0,796 (0,810) | 0,798 (0,779) | 0,787 (0,780) |
+| Arvoredo esparso | 0,177 (0,180) | 0,338 (0,340) | 0,316 (0,355) |
+| Mato denso | 0,743 (0,759) | 0,707 (0,725) | 0,693 (0,691) |
+| Água | 0,968 (0,974) | 0,932 (0,933) | 0,922 (0,918) |
+| Sem representação | 0,791 (0,790) | 0,758 (0,761) | 0,739 (0,733) |
+
+No agrupamento "generalizada", a OA é 0,828 (SAMLoRA), 0,818 (DeepLabV3) e 0,808 (U-Net). O SAMLoRA prevê a classe Ignorar (8) em 1,2 % dos píxeis avaliados.
+
+Leitura:
+- O nDSM não traz ganho consistente. Melhora ligeiramente as redes ResNet, sobretudo na Vinha e no Pomar e vinha, e piora o SAMLoRA, que continua a ser o melhor modelo desta combinação, mas fica abaixo do SAMLoRA RGB. Com as 4 bandas tinha acontecido o contrário: o SAMLoRA melhorava e a DeepLabV3 piorava. Diferenças de 1–2 pontos, com sinal que muda de uma experiência para outra, são ruído do treino e não um efeito da banda.
+- O Arvoredo esparso, onde a altura mais devia ajudar, não melhora em nenhum modelo. Os 12 anos entre a ortofotografia (2013) e o nDSM (2025) são a explicação mais provável.
+- Na validação, a U-Net era a que mais ganhava com o nDSM (0,721 contra 0,697). No teste também é a que mais ganha (+0,7 de mIoU), mas o ganho é pequeno.
+
 ## Ordem de execução
 
 | Passo | Script | Tempo |

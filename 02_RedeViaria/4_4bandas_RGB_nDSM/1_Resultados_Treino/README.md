@@ -1,9 +1,15 @@
 # Registos dos treinos – 4 bandas (R, G, B, nDSM)
 
-- `resumo_treinos.csv`: resumo das experiências de `D:\DL\Modelos\126_RViaria_RGB_nDSM`, gravado
-  pelo `43_Treino_RViaria_rgb_ndsm.py` (os dois treinos, ambos concluídos e usados).
-- `epocas_treinos.csv`: épocas dos dois modelos, extraídas do log da consola do 43 (mesmo formato
-  das outras variantes).
+Registos gravados pelo `43_Treino_RViaria_rgb_ndsm.py`. Cada pasta `<modelo>_registo` tem:
+
+- `parametros.json`: configuração do treino, número de chips, número de bandas, modelo de
+  4 bandas equivalente e versões do software;
+- `mensagens.txt`: mensagens do `TrainDeepLearningModel`, com a perda e as métricas por época;
+- `resumo.json`: início, fim, duração, estado, lote e taxa de aprendizagem usada.
+
+`resumo_treinos.csv` é o resumo das experiências de `D:\DL\Modelos\126_RViaria_RGB_nDSM` (os dois
+treinos, ambos concluídos e usados). `epocas_treinos.csv` junta as épocas dos dois modelos
+(mesmo formato das outras variantes).
 
 | Modelo | Épocas | Melhor época (valid_loss) | valid_loss | mIoU | Dice | Taxa de aprendizagem | Duração |
 |---|---|---|---|---|---|---|---|
@@ -13,5 +19,3 @@
 Na ferrovia, o Dice fica abaixo de 0,1 até à época 11 (o modelo prevê só fundo) e só depois
 converge, como nas outras variantes.
 
-Ainda faltam as pastas `<modelo>_registo` (`parametros.json`, `mensagens.txt`, `resumo.json`), que
-estão em `D:\DL\Modelos\126_RViaria_RGB_nDSM`.

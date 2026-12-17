@@ -60,7 +60,7 @@ metricas_por_area.csv, metricas_por_bloco.csv, tabela_comparativa.txt, log_avali
 classificacoes\<modelo>\, poligonos.gdb e, se for preciso, os dados projetados.
 
 Correr no Python Command Prompt do ArcGIS Pro (com o ArcGIS Pro FECHADO):
-    python "D:\Users\Cap_Almeida\Projeto\Python\06_Carta_130\1n_avaliar_construcoes_130_ndsm.py"
+    python "D:\Users\Cap_Almeida\Projeto\Python\06b_Carta_130_ndsm\1n_avaliar_construcoes_130_ndsm.py"
 """
 import os
 import csv

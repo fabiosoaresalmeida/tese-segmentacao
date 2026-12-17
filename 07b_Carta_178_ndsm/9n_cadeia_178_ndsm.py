@@ -4,8 +4,8 @@ r"""
 com nDSM (4 bandas: R, G, B, nDSM): construcoes (1n, 1bn), rede viaria (2n),
 ocupacao do solo (3n) e agregacoes (3c).
 Copia do 9_cadeia_178.py; tambem verifica que o ortomosaico tem 4 bandas e que as pastas
-dos MTRE tem o .emd. Os scripts desta pasta correm na pasta 07_Carta_178 do PC
-(com o comum_178.py e o 3c_agregacoes_ocupacao_178.py).
+dos MTRE tem o .emd. Corre nesta pasta, que tem a sua copia do comum_178.py e do
+3c_agregacoes_ocupacao_178.py.
 
 1. VERIFICACOES no arranque (feitas logo, enquanto ainda esta ao computador):
    - todos os scripts e o comum_178.py existem;
@@ -20,10 +20,10 @@ dos MTRE tem o .emd. Os scripts desta pasta correm na pasta 07_Carta_178 do PC
    refaz o que faltou. Depois passa ao seguinte.
 4. Mantem o Windows ACORDADO enquanto corre (nao suspende nem hiberna; o ecra pode desligar).
 
-Tudo fica registado em log_cadeia_178_ndsm.txt (na pasta 07_Carta_178) e nos logs de cada script.
+Tudo fica registado em log_cadeia_178_ndsm.txt (nesta pasta) e nos logs de cada script.
 
 Correr numa SEGUNDA janela do Python Command Prompt do ArcGIS Pro (ArcGIS Pro FECHADO):
-    cd D:\Users\Cap_Almeida\Projeto\Python\07_Carta_178
+    cd D:\Users\Cap_Almeida\Projeto\Python\07b_Carta_178_ndsm
     python 9n_cadeia_178_ndsm.py
 NAO fechar essa janela. Numa maquina virtual por ambiente remoto: DESLIGAR a ligacao
 (fechar a janela do Ambiente de Trabalho Remoto), NUNCA "Terminar sessao".
@@ -140,8 +140,6 @@ def verificacoes():
 def main():
     erros = verificacoes()
     if erros:
-        if not os.path.exists(os.path.join(PASTA, "comum_178.py")):
-            erros.append("os scripts nDSM tem de estar na pasta 07_Carta_178 (com o comum_178.py)")
         print("A CADEIA NAO ARRANCOU:\n  - " + "\n  - ".join(erros))
         return
     acordado = manter_acordado(True)

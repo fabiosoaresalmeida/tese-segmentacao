@@ -11,9 +11,10 @@ configuração (ortomosaico, modelos e pasta de avaliação), para comparar com 
 | `2n_avaliar_rviaria_235_ndsm.py` | `2_avaliar_rviaria_235.py` | MTRE rede viária e ferrovia de `126_RViaria_RGB_nDSM` (sem U-Net) | `235_RViaria_RGB_nDSM` (sem nDSM: `235_RViaria_RGB`) |
 | `3n_avaliar_ocupacao_235_ndsm.py` | `3b_avaliar_ocupacao_235.py` | deeplabv3_r50_rgb_ndsm, samlora_rgb_ndsm, unet_r50_rgb_ndsm de `126_ocupacao_RGB_nDSM`, com TTA | `235_ocupacao_RGB_nDSM_TTA` (sem nDSM: `235_ocupacao_RGB_TTA`) |
 | `9n_cadeia_235_ndsm.py` | `9_cadeia_235.py` | corre os quatro acima e o `3c_agregacoes_ocupacao_235.py` com a pasta `235_ocupacao_RGB_nDSM_TTA` | `log_cadeia_235_ndsm.txt` |
+| `comum_235.py`, `3c_agregacoes_ocupacao_235.py` | cópias de `08_Carta_235` | funções comuns e agregações (sem alterações) | — |
 
 Notas:
-- No PC, os scripts desta pasta correm na pasta `08_Carta_235`, junto do `comum_235.py` e do
-  `3c_agregacoes_ocupacao_235.py` (como na `05b_Carta_113_ndsm`). Se faltar o `comum_235.py`, o 9n não arranca e diz porquê.
+- A pasta tem a sua cópia do `comum_235.py` e do `3c_agregacoes_ocupacao_235.py` (iguais aos de `08_Carta_235`):
+  os scripts correm dentro desta pasta. Se o `comum_235.py` mudar em `08_Carta_235`, copiá-lo de novo.
 - O 9n verifica, antes de arrancar, que o ortomosaico tem 4 bandas e que as pastas dos MTRE têm o `.emd`.
 - Referência, classes, métricas, pós-processamento e blocos são os de `08_Carta_235`.

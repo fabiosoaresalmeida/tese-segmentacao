@@ -11,9 +11,10 @@ configuração (ortomosaico, modelos e pasta de avaliação), para comparar com 
 | `2n_avaliar_rviaria_289_ndsm.py` | `2_avaliar_rviaria_289.py` | MTRE rede viária e ferrovia de `126_RViaria_RGB_nDSM` (sem U-Net) | `289_RViaria_RGB_nDSM` (sem nDSM: `289_RViaria_RGB`) |
 | `3n_avaliar_ocupacao_289_ndsm.py` | `3b_avaliar_ocupacao_289.py` | deeplabv3_r50_rgb_ndsm, samlora_rgb_ndsm, unet_r50_rgb_ndsm de `126_ocupacao_RGB_nDSM`, com TTA | `289_ocupacao_RGB_nDSM_TTA` (sem nDSM: `289_ocupacao_RGB_TTA`) |
 | `9n_cadeia_289_ndsm.py` | `9_cadeia_289.py` | corre os quatro acima e o `3c_agregacoes_ocupacao_289.py` com a pasta `289_ocupacao_RGB_nDSM_TTA` | `log_cadeia_289_ndsm.txt` |
+| `comum_289.py`, `3c_agregacoes_ocupacao_289.py` | cópias de `09_Carta_289` | funções comuns e agregações (sem alterações) | — |
 
 Notas:
-- No PC, os scripts desta pasta correm na pasta `09_Carta_289`, junto do `comum_289.py` e do
-  `3c_agregacoes_ocupacao_289.py` (como na `05b_Carta_113_ndsm`). Se faltar o `comum_289.py`, o 9n não arranca e diz porquê.
+- A pasta tem a sua cópia do `comum_289.py` e do `3c_agregacoes_ocupacao_289.py` (iguais aos de `09_Carta_289`):
+  os scripts correm dentro desta pasta. Se o `comum_289.py` mudar em `09_Carta_289`, copiá-lo de novo.
 - O 9n verifica, antes de arrancar, que o ortomosaico tem 4 bandas e que as pastas dos MTRE têm o `.emd`.
 - Referência, classes, métricas, pós-processamento e blocos são os de `09_Carta_289`.

@@ -11,9 +11,10 @@ configuração (ortomosaico, modelos e pasta de avaliação), para comparar com 
 | `2n_avaliar_rviaria_130_ndsm.py` | `2_avaliar_rviaria_130.py` | MTRE rede viária e ferrovia de `126_RViaria_nDSM` (sem U-Net) | `130_RViaria_nDSM` (sem nDSM: `130_RViaria`) |
 | `3n_avaliar_ocupacao_130_ndsm.py` | `3b_avaliar_ocupacao_130.py` | deeplabv3_r50_ndsm, samlora_ndsm de `126_ocupacao_nDSM`, com TTA | `130_ocupacao_nDSM_TTA` (sem nDSM: `130_ocupacao_TTA`) |
 | `9n_cadeia_130_ndsm.py` | `9_cadeia_130.py` | corre os quatro acima e o `3c_agregacoes_ocupacao_130.py` com a pasta `130_ocupacao_nDSM_TTA` | `log_cadeia_130_ndsm.txt` |
+| `comum_130.py`, `3c_agregacoes_ocupacao_130.py` | cópias de `06_Carta_130` | funções comuns e agregações (sem alterações) | — |
 
 Notas:
-- No PC, os scripts desta pasta correm na pasta `06_Carta_130`, junto do `comum_130.py` e do
-  `3c_agregacoes_ocupacao_130.py` (como na `05b_Carta_113_ndsm`). Se faltar o `comum_130.py`, o 9n não arranca e diz porquê.
+- A pasta tem a sua cópia do `comum_130.py` e do `3c_agregacoes_ocupacao_130.py` (iguais aos de `06_Carta_130`):
+  os scripts correm dentro desta pasta. Se o `comum_130.py` mudar em `06_Carta_130`, copiá-lo de novo.
 - O 9n verifica, antes de arrancar, que o ortomosaico tem 5 bandas e que as pastas dos MTRE têm o `.emd`.
 - Referência, classes, métricas, pós-processamento e blocos são os de `06_Carta_130`.

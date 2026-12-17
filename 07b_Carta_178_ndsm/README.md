@@ -11,9 +11,10 @@ configuração (ortomosaico, modelos e pasta de avaliação), para comparar com 
 | `2n_avaliar_rviaria_178_ndsm.py` | `2_avaliar_rviaria_178.py` | MTRE rede viária e ferrovia de `126_RViaria_RGB_nDSM` (sem U-Net) | `178_RViaria_RGB_nDSM` (sem nDSM: `178_RViaria`) |
 | `3n_avaliar_ocupacao_178_ndsm.py` | `3b_avaliar_ocupacao_178.py` | deeplabv3_r50_rgb_ndsm, samlora_rgb_ndsm, unet_r50_rgb_ndsm de `126_ocupacao_RGB_nDSM`, com TTA | `178_ocupacao_RGB_nDSM_TTA` (sem nDSM: `178_ocupacao_TTA`) |
 | `9n_cadeia_178_ndsm.py` | `9_cadeia_178.py` | corre os quatro acima e o `3c_agregacoes_ocupacao_178.py` com a pasta `178_ocupacao_RGB_nDSM_TTA` | `log_cadeia_178_ndsm.txt` |
+| `comum_178.py`, `3c_agregacoes_ocupacao_178.py` | cópias de `07_Carta_178` | funções comuns e agregações (sem alterações) | — |
 
 Notas:
-- No PC, os scripts desta pasta correm na pasta `07_Carta_178`, junto do `comum_178.py` e do
-  `3c_agregacoes_ocupacao_178.py` (como na `05b_Carta_113_ndsm`). Se faltar o `comum_178.py`, o 9n não arranca e diz porquê.
+- A pasta tem a sua cópia do `comum_178.py` e do `3c_agregacoes_ocupacao_178.py` (iguais aos de `07_Carta_178`):
+  os scripts correm dentro desta pasta. Se o `comum_178.py` mudar em `07_Carta_178`, copiá-lo de novo.
 - O 9n verifica, antes de arrancar, que o ortomosaico tem 4 bandas e que as pastas dos MTRE têm o `.emd`.
 - Referência, classes, métricas, pós-processamento e blocos são os de `07_Carta_178`.

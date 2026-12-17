@@ -45,6 +45,7 @@ mesma de antes.
 ├── 4_4bandas_RGB_nDSM/                 R, G, B, nDSM (sem NIR)
 │   ├── 42_Export_RViaria_rgb_ndsm.py, 43_Treino_RViaria_rgb_ndsm.py, README.md
 │   ├── 44_avaliar_RGB_nDSM.py          4 bandas e RGB vs RGB + nDSM -> 126_RViaria_RGB_nDSM
+│   ├── 1_Resultados_Treino/            resumo e épocas dos treinos
 │   └── 2_Avaliacao/
 ├── 5_Avaliacao_Figuras/
 │   ├── comum_avaliacao.py              código da avaliação usado por todos os 44 (antigo 44_avaliar_RViaria.py)
